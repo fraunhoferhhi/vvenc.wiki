@@ -53,7 +53,7 @@ Options in *cursive* denote tools that do not increase the encoder search space.
 |SMVD|0|0|3|1|1|
 |UseNonLinearAlfLuma/Chroma||0|0|0|1|
 
-In the following, explicit fast search strategies' configuration is descried for each preset.
+In the following, explicit fast search strategies' configuration is described for each preset.
 
 |Option|faster|fast|medium|slow|slower|
 |:-----|-----:|---:|-----:|---:|-----:|
