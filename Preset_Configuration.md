@@ -15,6 +15,8 @@ cannot be enabled because it is dependent on another deactivated tool.
 The options were derived in an extensive optimization process and adapted to reflect points from a Pareto-Optimal
 set of operating points (with regard to runtime and PSNR-BD-Rate gains vs HEVC).
 
+Options in *cursive* denote tools that do not increase the encoder search space.
+
 |Option|faster|fast|medium|slow|slower|
 |:-----|-----:|---:|-----:|---:|-----:|
 |CTUSize|64|64|128|128|128|
@@ -26,10 +28,10 @@ set of operating points (with regard to runtime and PSNR-BD-Rate gains vs HEVC).
 |MaxMTTHierarchyDepthISliceC|0|1|2|3|3|
 |Affine|0|2|2|2|1|
 |ALF|0|1|1|1|1|
-|BIO|0|1|1|1|1|
+|*BIO*|0|1|1|1|1|
 |CCALF|0|1|1|1|1|
 |DepQuant|0|0|1|1|1|
-|DMVR|1|1|1|1|1|
+|*DMVR*|1|1|1|1|1|
 |EncDbOpt|0|0|2|2|2|
 |Geo|0|0|3|1|1|
 |IMV|0|5|5|1|1|
@@ -43,8 +45,8 @@ set of operating points (with regard to runtime and PSNR-BD-Rate gains vs HEVC).
 |MMVD|0|0|3|3|1|
 |MRL|0|0|1|1|1|
 |MTS|0|0|0|0|1|
-|MTSImplicit|1|1|1|1|0|
-|PROF||1|1|1|1|
+|*MTSImplicit*|1|1|1|1|0|
+|*PROF*||1|1|1|1|
 |SBT|0|0|0|1|1|
 |SbTMVP|0|0|1|1|1|
 |SignHideFlag|1|1|0|0|0|
