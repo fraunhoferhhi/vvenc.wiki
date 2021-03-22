@@ -15,3 +15,7 @@ For up-to date information please see our white-paper.
 * [VVenC v0.2.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.2-r1.pdf)
 * [VVenC v0.1.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.1-v1.pdf)
 
+### Preset configration
+
+Please see the dedicated [[page|Preset_Configuration]] where the preset configuration is discussed in more detail.
+
