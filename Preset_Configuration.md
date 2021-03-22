@@ -1,6 +1,6 @@
 # Preset configuration
 
-## Version 0.3
+## Version 0.3.1
 
 The basic preset configuration resembles a HEVC configuration with most of the VVC tools inherited from HEVC enables,
 such as SAO, TMVP and deblocking filter. Some of the fast tools are enabled for each preset,
@@ -28,7 +28,7 @@ Options in *cursive* denote tools that do not increase the encoder search space.
 |MaxMTTHierarchyDepthISliceC|0|1|2|3|3|
 |Affine|0|2|2|2|1|
 |ALF|0|1|1|1|1|
-|*BIO*|0|1|1|1|1|
+|*BIO*|1|1|1|1|1|
 |CCALF|0|1|1|1|1|
 |DepQuant|0|0|1|1|1|
 |*DMVR*|1|1|1|1|1|
@@ -37,7 +37,7 @@ Options in *cursive* denote tools that do not increase the encoder search space.
 |IMV|0|5|5|1|1|
 |ISP|0|0|3|3|1|
 |JointCbCr|0|0|1|1|1|
-|LFNST|0|0|1|1|1|
+|LFNST|0|1|1|1|1|
 |LMChroma|1|1|1|1|1|
 |LMCSEnable|0|0|1|1|1|
 |MCTF|0|2|2|2|2|
