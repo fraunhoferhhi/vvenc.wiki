@@ -21,7 +21,7 @@ Please see the dedicated [[page|Preset_Configuration]] where the preset configur
 
 ## Publications
 
-In the following, the key publications (including standardization input documents) regarding VVenC and its development and implementation aspects are listed:
+In the following, key publications (including standardization input documents) regarding VVenC and its development and implementation aspects are listed:
 
 * J. Brandenburg et al., "Towards Fast and Efficient VVC Encoding," 2020 IEEE 22nd International Workshop on Multimedia Signal Processing (MMSP), Tampere, Finland, 2020, pp. 1-6.
 * A. Wieckowski et al., “Open optimized VVC encoder (VVenC) and decoder (VVdeC) implementations”, document JVET-T0099, Joint Video Experts Team (JVET), Okt. 2020.
