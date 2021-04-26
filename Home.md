@@ -15,7 +15,14 @@ For up-to date information please see our white-paper.
 * [VVenC v0.2.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.2-r1.pdf)
 * [VVenC v0.1.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.1-v1.pdf)
 
-### Preset configration
+## Preset configration
 
 Please see the dedicated [[page|Preset_Configuration]] where the preset configuration is discussed in more detail.
 
+## Publications
+
+In the following, the key publications (including standardization input documents) regarding VVenC and its development and implementation aspects are listed:
+
+* J. Brandenburg et al., "Towards Fast and Efficient VVC Encoding," 2020 IEEE 22nd International Workshop on Multimedia Signal Processing (MMSP), Tampere, Finland, 2020, pp. 1-6.
+* A. Wieckowski et al., “Open optimized VVC encoder (VVenC) and decoder (VVdeC) implementations”, document JVET-T0099, Joint Video Experts Team (JVET), Okt. 2020.
+* A. Wieckowski et al., “Update on open, optimized VVC implementations VVenC and VVdeC”, document JVET-U0135, Joint Video Experts Team (JVET), Jan. 2021.
