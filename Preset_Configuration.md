@@ -1,10 +1,10 @@
 # Preset configuration
 
-## Version 0.3.1
+## Version 1.0.0
 
 The basic preset configuration resembles a HEVC configuration with most of the VVC tools inherited from HEVC enables,
 such as SAO, TMVP and deblocking filter. Some of the fast tools are enabled for each preset,
-such as Intra-in-Inter speedup (PBIntraFast option). Additionally, screen content specific tools (TS, ChromaTS and BDPCM) are enabled
+such as Intra-in-Inter speedup (PBIntraFast option). Additionally, screen content specific tools (TS, ChromaTS, BDPCM, and IBC) are enabled
 in the smart-mode (=2), meaning they are only enabled for frames detected to be screen-content.
 
 In the following table the VVC specific tool configurations for each preset are described.
@@ -51,6 +51,7 @@ Options in *cursive* denote tools that do not increase the encoder search space.
 |SbTMVP|0|0|1|1|1|
 |SignHideFlag|1|1|0|0|0|
 |SMVD|0|0|3|1|1|
+|TransformSkip|2|2|2|2|2|
 |UseNonLinearAlfLuma/Chroma||0|0|0|1|
 
 In the following, explicit fast search strategies' configuration is described for each preset.
@@ -63,3 +64,4 @@ In the following, explicit fast search strategies' configuration is described fo
 |FastMip|||4|4|1|
 |FastSubPel|1|1|1|1|0|
 |FastIntraTools|0|0|1|0|0|
+|IBCFastMethod|6|4|3|1|1|
