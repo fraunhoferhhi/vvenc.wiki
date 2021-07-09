@@ -59,7 +59,7 @@ In the following, explicit fast search strategies' configuration is described fo
 |Option|faster|fast|medium|slow|slower|
 |:-----|-----:|---:|-----:|---:|-----:|
 |QtbttExtraFast|2|2|2|2|1|
-|ContentBasedFastQtbt|1|1|1|1|0|
+|ContentBasedFastQtbt|1|1|1|0|0|
 |FastMrg|2|2|2|2|1|
 |FastMip|||4|4|1|
 |FastSubPel|1|1|1|1|0|
