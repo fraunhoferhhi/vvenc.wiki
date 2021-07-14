@@ -22,7 +22,7 @@ Please see the dedicated [[page|Preset_Configuration]] where the preset configur
 
 ## Publications
 
-In the following, key publications (including standardization input documents) regarding VVenC and its development and implementation aspects are listed:
+In the following, key publications (including standardization input documents) regarding VVenC, its development and implementation aspects are listed:
 
 * A. Wieckowski et al., "VVenC: An Open And Optimized VVC Encoder Implementation," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), 2021, pp. 1-2.
 * A. Wieckowski et al., “Update on open, optimized VVC implementations VVenC and VVdeC”, document JVET-W0184, Joint Video Experts Team (JVET), Jul. 2021.
