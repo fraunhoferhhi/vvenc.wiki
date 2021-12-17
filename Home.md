@@ -13,7 +13,7 @@ For up-to date information please see our white-paper.
 
 ### Current version
 
-* VVenC v1.3.0: upcoming
+* [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf)
 
 ### Previous versions
 
