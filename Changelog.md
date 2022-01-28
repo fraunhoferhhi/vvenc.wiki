@@ -2,3 +2,92 @@
 * Fixed tiles when QPA is enabled
 * Fixed version prompt in the simple app, and aligned the prompts of simple and FF apps
 * Added encoding for subpicture merging support
+
+# v1.3.0
+* Combined quality improvements and speedup improvements for all presets
+* Introduce string API to set encoder configuration parameters
+* Perceptual QPA improvements for lower bitrates
+* Reduce overall encoder memory consumption
+* Change logging interface to support multiple encoder instances
+* Enable setting of fractional framerate
+* Write HRD timing information per default into the bit-stream
+* Add CRA with constrained RASL encoding (cra_cre), previously **--RPR=2**
+* Added tile support and tile parallelism
+* Experimental: Add pre-analysis to improve single pass rate control (currently expert app
+only)
+
+# v1.2.0
+* Major efficiency improvement for faster, minor speedups for fast and medium
+* Implemented two-pass rate control encoding with separate encoder calls (storing the statistics data in a file)
+* Added support for packed 10 bit YUV
+* Improved single picture rate control
+* Added IDR2 refresh type using IDR_W_RADL instead of IDR_N_LP in the first intra period
+* Various improvements, cleanups and bugfixes
+
+# v1.1.0
+* Speedups:
+  * 20% for faster
+  * 15% for fast
+  * 7% for medium
+* Added BCW
+* Redefined the presets
+* Improved SCC and 2-pass RC accuracy
+* Various bugfixes and improvements
+
+# v1.0.0
+* External interface rewritten to C
+* New tool added: IBC
+* Support for piped raw YUV input
+* Improvements to rate control based on the XPSNR model
+* Various bugfixes
+
+# v0.3.1.0
+* Corrected compatibility with C++17
+* Rate control cleanup (changes to external interface)
+* Added vvencCfgExpert::m_log2MinCodingBlockSize interface variable
+* Added Log2MinCodingBlockSize parameter to the expert app to restrict minimal allowed block size
+* Fixed interaction between LMCS and ISP
+* Fixed motion clipping in DMVR
+* Reduced and defragmented memory usage
+* Adapted and improved fast and faster presets
+* Minor speed-ups to other presets
+
+# v0.3.0.0
+* Minor bugfixes
+* Preset refinement
+* Added HDR parameter support
+* Memory reduction
+* Improved multi-threading
+* Added a mode allowing for RPR switching with constrained drift
+* Additional improvements and speed-ups
+* New parameters: **-aud**, **-vui**, **-hrd**, **-hdr** (controlling the generation of appropriate
+* parameter sets and optimized HDR settings)
+* Changed parameter: **--qpa** (now only 0/1)
+* Lib-interface changed (unified between the apps, now supporting all options available to the expert app)
+
+# v0.2.1.0
+* Harmonization of QPA and 2-pass rate control
+* Memory savings
+* Minor bugfixes
+
+# v0.2.0.0
+* Changed the license to modified 3-clause BSD
+* Bugfixes to AUD and Decoded Picture Hash SEI generation
+* New tools added: Intra Sub-Partitions (ISP), Transform Skip Residual Coding (TSRC),
+* Block-level Differential Pulse Code Modulation (BDPCM)
+* Added 2-pass rate control
+* Added 1-pass rate control support for GOP32
+* Using GOP32 as default in all presets
+* Added slower preset
+* New simple-app parameters: **--refreshsec**, **--internal-bitdepth**, **--passes**, **--segment**
+* Using GNUInstallDirs
+* Using Cmake versioning
+* Added basic tests (“make test”)
+* Added address sanitizer support
+* Many small speed-ups and improvements
+
+# v0.1.0.1
+* Fix for SIMD setting using the simple-app
+
+# v0.1.0.0
+* Initial release
