@@ -56,3 +56,47 @@ speedup of 29x. A summary of all results is shown in the table:
 | medium     | -33.2% | 29x  |  210x
 | slow       | -36.6% | 10x  |   76x
 | slower     | -40.2% | 2.3x |   17x
+
+# Perceptually optimized quantization parameter adaption
+
+To improve the perceived (subjective) coding quality, VVenC supports a low-complexity
+quantization parameter adaptation (QPA) algorithm based on a model of the human visual
+system. To evaluate the quality of the perceptually optimized quantization parameter adaptation
+(PQPA), MS-SSIM YUV is used.
+In Figure 3 the MS-SSIM YUV BD-rate gain of VVenC over the HEVC test model reference software
+HM-16.24 is shown (lower is better). For VTM simulation, common test conditions CTC with
+additional PQPA is used (--PerceptQPA=1). With PQPA enabled, the speedups achieved over HM
+and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
+the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates,
+additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-
+rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the
+medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder
+runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is
+shown in the table:
+
+## HD
+| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
+| :---       | ---:                       | ---:            | ---:            |
+| faster     | -16.1% | 150x | 1200x 
+| fast       | -28.3% | 90x  |  700x
+| medium     | -36.6% | 24x  |  190x
+| slow       | -40.0% | 8.7x |   67x
+| slower     | -42.6% | 1.9x |   15x
+
+## UHD
+| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
+| :---       | ---:                       | ---:            | ---:            |
+| faster     | -14.8% | 190x | 1500x 
+| fast       | -27.2% | 110x |  840x
+| medium     | -37.6% | 32x  |  250x
+| slow       | -40.9% | 12x  |   95x
+| slower     | -44.2% | 2.6x |   20x
+
+## HD4K
+| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
+| :---       | ---:                       | ---:            | ---:            |
+| faster     | -15.4% | 170x | 1300x 
+| fast       | -27.7% | 98x  |  770x
+| medium     | -37.1% | 28x  |  210x
+| slow       | -40.5% | 10x  |   81x
+| slower     | -43.4% | 2.2x |   18x
