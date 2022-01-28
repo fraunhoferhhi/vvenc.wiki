@@ -124,5 +124,17 @@ To support encoding with a predefined target rate instead of fixed QP in which t
 PSNR YUV BD-rate results of both rate control versions for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%. using 8 threads. The BD-rate performance of the two-pass version is almost the same as that of fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%.
 
 
+## Experimental pre-analysis for single-pass rate control
+
+VVenC 1.3.0 includes a new experimental algorithm for look-ahead based single-pass rate
+control, offering improved objective and subjective performance over VVenC's existing single-
+pass rate control method (see the results in Table V and Table VI). This new algorithm can be
+activated using **--LookAhead=1** in the full feature application's command-line, e.g., as follows:
+
+`vvencFFapp options --TargetBitrate=1000000 --NumPasses=1 --LookAhead=1`
+
+The look-ahead duration used by this experimental mode is currently set to match the Intra period,
+causing excessive RAM consumption. Therefore, it is currently disallowed with long Intra periods.
+
 
 
