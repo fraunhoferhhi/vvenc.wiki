@@ -14,13 +14,47 @@ the main encoder command line parameters is shown in the table.
 
 | **Option**        | **Default**           | **Description**  |
 | --- | --- | --- |
-| --help,-h      |  | Show basic help
-| --input <str>      | not set      |   Raw yuv input file (use `-` to read from standard input)
-| --size <wxh> | 1920x1080      |    Input file resolution (width x height)
+| --help,-h       |  | Show basic help
+| --fullhelp      |  | Show full help
+| --input <str>   | not set      |   Raw yuv input file (use `-` to read from standard input)
+| --size <wxh>    | 1920x1080      |    Input file resolution (width x height)
+| --framerate <int> | 60  | Temporal rate of input file. Required for rate control and calculation of output bit-rate. Also recommended with perceptual QP adaptation (see `--qpa` option below).
 | --framescale <int> | 1  | The denominator of the framerate to enable fractional rate specification.
-| --fps <int> | 60/1  | Fractional framerate specification, setting `--framerate` and `--framescale` using a single parameter with a fraction syntax (denominator defaults to `1` if not present).
-| --format <str> |   |
-|  |   |
-|  |   |
-|  |   |
-|  |   |
+| --fps <int>     | 60/1  | Fractional framerate specification, setting `--framerate` and `--framescale` using a single parameter with a fraction syntax (denominator defaults to `1` if not present).
+| --format <str>  | yuv420 | Set input format to YUV 4:2:0 8bit (yuv420) or YUV 4:2:0 10bit (yuv420_10)
+| --output <str>  | not set | Bit-stream output file
+| --preset <str>  | medium | Preset for specific encoding setting (faster, fast, medium, slow, slower)
+| --qp <int>      | 32 | Quantization parameter (0..63)
+| --bitrate <int> | 0 | Bit-rate for rate control (0 constant QP encoding rate control off, otherwise bits per second). Rate control requires correct framerate.
+| --passes <int>  | 2 | Number of passes used for rate control
+| --pass <int>    | not set | Set current rate control pass. If not set, encoder will run both passes one after the other in one call. If set to [1,2], encoder will execute first or second pass only. Requires `--rcstatsfile` to be set (see below).
+| --rcstatsfile <str> | not set | Rate control statistics file, to store or load first pass rate control statistics data.
+| --qpa <int>     | 1  | Perceptual QP adaptation (QPA) to improve subjective video quality (0: off, 1: on)
+| --hdr <str>     | off  | HDR mode of the input signal: SDR (`off`), HDR10 with PQ transfer function and BT.709 color primaries (`pq` or `hdr10`) or BT.2020 color primaries (`pq_2020` or `hdr10_2020`), HLG transfer function and BT.709 color primaries (`hlg`) or BT.2020 color primaries (`hlg_2020`)
+| --threads <int> | Size ≥ 720p: 8 else: 4  | Number of threads (1..N)
+
+### Example usage of vvencapp
+
+Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x144
+pixels, the following call will encode the input file with the medium speedup preset:
+`vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -o str.266`
+
+## How to use the full featured expert mode encoder?
+
+The expert mode encoder (vvencFFapp) is based on the VTM configuration scheme. Most of the
+parameters have been kept similar to VTM, but for some parameters, additional modes are
+available. Furthermore, not supported options have been removed. Example configuration files
+for the expert mode encoder can be found in the cfg sub-directory as seen in the following table.
+
+| **Configuration File** | **Description**  |
+| --- | --- |
+| sequence.cfg |  Sequence specific configuration parameters. Must be always adapted to the input sequence.
+| randomaccess_[faster, fast, medium, slow, slower].cfg | Random access configuration for different presets. Each configuration file corresponds to one of the 5 preset modes.
+| qpa.cfg | Perceptually optimized QPA configuration file.
+| rc1p.cfg | Single pass rate control configuration, overriding default fix QP setup.
+| rc2p.cfg | Two pass rate control configuration, overriding default fix QP setup.
+
+### Example usage of vvencFFapp
+In order to start your first experiments with the expert mode encoder, adapt the
+sequence.cfg configuration file to your input YUV source file and use the following command:
+`vvencFFapp -c randomaccess_medium.cfg -c sequence.cfg`
