@@ -123,6 +123,18 @@ To support encoding with a predefined target rate instead of fixed QP in which t
 
 PSNR YUV BD-rate results of both rate control versions for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%. using 8 threads. The BD-rate performance of the two-pass version is almost the same as that of fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%.
 
+## HD4K
+
+|   | PSNR(YUV) BD-rate vs. Fixed QP | Encoding Time vs. Fixed QP | PSNR(YUV) BD-rate vs. Fixed QP | Encoding Time vs. Fixed QP | PSNR(YUV) BD-rate vs. Fixed QP | Encoding Time vs. Fixed QP
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Preset** <td colspan=2>**1-pass RC**  <td colspan=2>**Look-ahead RC** <td colspan=2>**2-pass RC**
+| **faster** | 7.43% | 113% | 0.50% | 130% | -0.58% | 141%
+| **fast**   | 7.61% | 112% | 1.20% | 121% | -0.08% | 128%
+| **medium** | 6.76% | 128% | 1.55% | 110% |  0.37% | 112%
+| **slow**   | 6.90% | 132% | 1.72% | 106% |  0.52% | 109%
+| **slower** | 6.85% | 132% | 1.67% | 103% |  0.65% | 105%
+
+
 
 ## Experimental pre-analysis for single-pass rate control
 
