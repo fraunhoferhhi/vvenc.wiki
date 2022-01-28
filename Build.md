@@ -1,18 +1,16 @@
-# Getting Started
-
-## How to obtain VVenC?
+# How to obtain VVenC?
 The software is hosted at GitHub under: [https://github.com/fraunhoferhhi/vvenc](https://github.com/fraunhoferhhi/vvenc)
 
 To clone the project use:
 
 `git clone https://github.com/fraunhoferhhi/vvenc`
 
-## How to build VVenc?
+# How to build VVenc?
 The software uses CMake to create platform-specific build files. A working CMake installation is required for building the software. Download CMake from [http://www.cmake.org/](http://www.cmake.org/) and install it.
 
 The following targets are supported: Windows (Visual Studio), Linux (gcc) and MacOS (clang).
 
-### How to build for Windows?
+## How to build for Windows?
 In order to compile the software for Windows, Visual Studio 15 2017 or higher and CMake Version 3.13 or higher are required. Install gnuwin32 that provides make for Windows. To build the software open a command prompt window, change into the project directory and use:
 
 `make install-release`
@@ -20,7 +18,7 @@ In order to compile the software for Windows, Visual Studio 15 2017 or higher an
 This will create the statically linked release version of the encoder applications in the `install/bin/`
 subdirectory.
 
-### How to build for Linux/MacOS?
+## How to build for Linux/MacOS?
 In order to compile the software for Linux, gcc-5.0 or higher and CMake Version 3.13 or higher
 are required. For MacOS Xcode and CMake Version 3.13 or higher are required. To simplify the
 build process a Makefile with predefined targets is available. To build the VVenC encoder
