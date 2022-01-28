@@ -57,6 +57,10 @@ speedup of 29x. A summary of all results is shown in the table:
 | slow       | -36.6% | 10x  |   76x
 | slower     | -40.2% | 2.3x |   17x
 
+Additionally, Figure 2 includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets [14]. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used:
+
+`--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
+
 # Perceptually optimized quantization parameter adaption
 
 To improve the perceived (subjective) coding quality, VVenC supports a low-complexity
@@ -100,3 +104,25 @@ shown in the table:
 | medium     | -37.1% | 28x  |  210x
 | slow       | -40.5% | 10x  |   81x
 | slower     | -43.4% | 2.2x |   18x
+
+Additionally, Figure 4 includes multi-threaded results for the HEVC open-source encoder x265 v3.4 tuned for SSIM at comparable speed presets [14]. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used:
+
+`--preset {0,1,2,3,…,9} --tune ssim --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
+
+# Multi-Threading
+
+In Figure 5 the multi-threading performance scaling is shown for the faster and fast presets for up to 16 threads and up to 32 threads for HD and UHD test sequences respectively (for version 0.3.0.0). Additionally, the scaling for the medium preset for up to 16 threads is given. The advanced threading since version 0.3 greatly improves scaling over earlier versions. It is apparent, that the threading performance is better with the fast and faster presets when utilizing more than 8 cores for HD or 12 for UHD.
+
+While the current multi-threading approach has only minimal influence on the compression performance of less than 1% bit-rate increase for the same visual quality, there are additional options allowing to significantly increase the multi-threading performance.
+
+When operating the encoder in an area where the speedup curve saturates, the multi-threading performance can be improved by setting some additional parameters. For all presets --WaveFrontSynchro=1 can be enabled, which reduces the encoding lag of CTU lines within a picture. Additionally, for medium, slow and slower presets, --CTUSize=64 can be set, allowing it to achieve a scaling similar to the faster and fast presets. Both options are only available in the expert app and come with a gain trade-off. The latter option is enabled by default for the fast and faster preset. Since version 1.3.0, tile parallelism can be enabled by adding --Tiles=CxR to the full featured encoder command line or --tiles CxR to the smple encoder command line. C and R specify the number of tile columns and rows, respectively. Tile parallelism can be beneficial when the threading speedup saturates, especially for low CTU sizes and large resolutions, but it also comes at an efficiency trade-off.
+
+# Rate control
+
+To support encoding with a predefined target rate instead of fixed QP in which the final bitrate is generally unknown beforehand, VVenC includes one- and two-pass rate control. The one-pass rate control uses limited information about the sequence and is intended for applications where encoder latency is a critical factor. On the other hand, two-pass rate control includes the first pass in which the statistics for the encoded sequence are collected. This information is then used in the second pass to improve the rate control performance at a cost of the encoding time increase.
+
+PSNR YUV BD-rate results of both rate control versions for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%. using 8 threads. The BD-rate performance of the two-pass version is almost the same as that of fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%.
+
+
+
+
