@@ -3,7 +3,7 @@
 The encoder project includes two encoder executables, a simple encoder app (**vvencapp**) and a
 full featured expert encoder (**vvencFFapp**).
 
-## How to use the simple encoder app
+# How to use the simple encoder app
 
 The simple encoder app (vvencapp) can be used in one of five predefined presets. Each preset
 represents a different tradeoff between encoder runtime and video quality. In the slowest preset,
@@ -33,13 +33,13 @@ the main encoder command line parameters is shown in the table.
 | --hdr <str>     | off  | HDR mode of the input signal: SDR (`off`), HDR10 with PQ transfer function and BT.709 color primaries (`pq` or `hdr10`) or BT.2020 color primaries (`pq_2020` or `hdr10_2020`), HLG transfer function and BT.709 color primaries (`hlg`) or BT.2020 color primaries (`hlg_2020`)
 | --threads <int> | Size ≥ 720p: 8 else: 4  | Number of threads (1..N)
 
-### Example usage of vvencapp
+## Example usage of vvencapp
 
 Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x144
 pixels, the following call will encode the input file with the medium speedup preset:
 `vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -o str.266`
 
-## How to use the full featured expert mode encoder?
+# How to use the full featured expert mode encoder?
 
 The expert mode encoder (vvencFFapp) is based on the VTM configuration scheme. Most of the
 parameters have been kept similar to VTM, but for some parameters, additional modes are
@@ -54,11 +54,11 @@ for the expert mode encoder can be found in the cfg sub-directory as seen in the
 | rc1p.cfg | Single pass rate control configuration, overriding default fix QP setup.
 | rc2p.cfg | Two pass rate control configuration, overriding default fix QP setup.
 
-### Example usage of vvencFFapp
+## Example usage of vvencFFapp
 In order to start your first experiments with the expert mode encoder, adapt the
 sequence.cfg configuration file to your input YUV source file and use the following command:
 `vvencFFapp -c randomaccess_medium.cfg -c sequence.cfg`
 
-## References
+# References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
 on Multimedia Signal Processing (MMSP 2020), Tampere, Finland, 2020.
