@@ -63,8 +63,8 @@ VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads
 
 ![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3.png)
 
-Additionally, the next plot includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets [14].</br>
-For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used:
+Additionally, the next plot includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets [14].  
+For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
 
 `--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
@@ -72,20 +72,11 @@ For the comparison with VVenC, also x265 was configured to run with 8 threads. B
 
 # Perceptually optimized quantization parameter adaption
 
-To improve the perceived (subjective) coding quality, VVenC supports a low-complexity
-quantization parameter adaptation (QPA) algorithm based on a model of the human visual
-system. To evaluate the quality of the perceptually optimized quantization parameter adaptation
-(PQPA), MS-SSIM YUV is used.
-In Figure 3 the MS-SSIM YUV BD-rate gain of VVenC over the HEVC test model reference software
-HM-16.24 is shown (lower is better). For VTM simulation, common test conditions CTC with
-additional PQPA is used (--PerceptQPA=1). With PQPA enabled, the speedups achieved over HM
-and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
-the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates,
-additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-
-rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the
-medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder
-runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is
-shown in the table:
+To improve the perceived (subjective) coding quality, VVenC supports a low-complexity quantization parameter adaptation (QPA) algorithm based on a model of the human visual system. To evaluate the quality of the perceptually optimized quantization parameter adaptation (PQPA), MS-SSIM YUV is used.  
+
+In Figure 3 the MS-SSIM YUV BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, common test conditions CTC with additional PQPA is used (--PerceptQPA=1). With PQPA enabled, the speedups achieved over HM
+and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates, additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is
+shown in the following table:
 
 ## HD
 | **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
