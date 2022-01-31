@@ -7,6 +7,21 @@ The graph below shows the presets' development over time in multi-threaded opera
 
 ![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3.png)
 
+## Overview
+In July 2020, the Joint Video Experts Team (JVET), a collaborative project of the ITU-T Video Coding Experts Group (VCEG) and ISO/IEC Moving Picture Experts Group (MPEG), has finalized a new video coding standard called Versatile Video Coding (VVC) [^1][^2]. VVC is the successor of the High Efficiency Video Coding (HEVC) standard [^3][^4] and has been released by ITU-T as H.266 and by ISO/IEC as MPEG-I Part 3 (ISO/IEC 23090-3). The new standard targets a 50% bit-rate reduction over HEVC at the same visual quality. In addition, VVC proves to be truly versatile by including tools for efficient coding of video content in emerging applications, e.g. high dynamic range (HDR), adaptive streaming, computer generated content as well as immersive applications like 360 degree video and augmented reality (AR).  
+
+The Fraunhofer Versatile Video Encoder (VVenC) [^5] development was initiated to provide a publicly available, fast and efficient VVC encoder implementation. The VVenC software is based on VTM [^6], with optimizations including software redesign to mitigate performance bottlenecks, extensive SIMD optimizations, improved encoder search algorithms and multi-threading support to exploit parallelization. Additionally, VVenC supports real-world encoder features, including frame-level rate control and perceptually optimized encoding in order to provide a flexible, fast and easy to use video encoding solution for the VVC standard.  
+
+Bit-streams encoded with VVenC can be decoded by any VVC standard compliant decoder, e.g.the fast Fraunhofer Versatile Video Decoder (VVdeC) [^7]. Alternatively, the VTM reference software decoder solution can be used. Resulting encoded raw VVC bitstreams can be encapsulated into multimedia files and used in multimedia pipelines as described in [^8].  
+
+### Features at a glance
+
+* Easy to use encoder implementation with five predefined quality/speed presets.
+* Optimized VVC encoder providing speedups between 17x and 1300x over VTM-14.2 for HD and UHD test sequences depending on the chosen quality/speed preset.
+* Perceptual optimization to improve subjective video quality.
+* Frame-level rate control supporting VBR encoding.
+* Expert mode encoder interface available, allowing fine-grained control of the encoding process.
+
 ## Whitepaper
 
 For up-to date information please see our white-paper.
@@ -41,3 +56,15 @@ In the following, key publications (including standardization input documents) r
 * A. Wieckowski et al., “Update on open, optimized VVC implementations VVenC and VVdeC”, document JVET-U0135, Joint Video Experts Team (JVET), Jan. 2021.
 * A. Wieckowski et al., “Open optimized VVC encoder (VVenC) and decoder (VVdeC) implementations”, document JVET-T0099, Joint Video Experts Team (JVET), Okt. 2020.
 * J. Brandenburg et al., "Towards Fast and Efficient VVC Encoding," 2020 IEEE 22nd International Workshop on Multimedia Signal Processing (MMSP), Tampere, Finland, 2020, pp. 1-6.
+
+References:
+[^1]: B. Bross, Y.-K. Wang, Y. Ye, S. Liu, J. Chen, G. J. Sullivan, and J.-R. Ohm, “Overview of the
+Versatile Video Coding (VVC) Standard and its Applications,” IEEE Transactions on Circuits
+and Systems for Video Technology, doi: 10.1109/TCSVT.2021.3101953, 2021.
+[^2]:
+[^3]:
+[^4]:
+[^5]:
+[^6]:
+[^7]:
+[^8]:
