@@ -57,10 +57,8 @@ speedup of 29x. A summary of all results is shown in the table:
 | slow       | -36.6% | 10x  |   76x
 | slower     | -40.2% | 2.3x |   17x
 
-The following plot whots the PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-14.2). 
-
+The following plot shows the PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-14.2). 
 The Results are given for the 5 preset options: faster, fast, medium, slow and slower. 
-
 VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR YUV:
 
 ![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3.png)
