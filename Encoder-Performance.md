@@ -57,13 +57,14 @@ speedup of 29x. A summary of all results is shown in the table:
 | slow       | -36.6% | 10x  |   76x
 | slower     | -40.2% | 2.3x |   17x
 
-The following plot shows the PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-14.2). 
-The Results are given for the 5 preset options: faster, fast, medium, slow and slower. 
-VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR YUV:
+The following plot shows the PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-14.2).</br>
+The Results are given for the 5 preset options: faster, fast, medium, slow and slower.</br>
+VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR YUV:</br>
 
 ![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3.png)
 
-Additionally, the next plot includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets [14]. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used:
+Additionally, the next plot includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets [14].</br>
+For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used:
 
 `--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
