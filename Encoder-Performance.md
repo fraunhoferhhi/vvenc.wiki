@@ -122,7 +122,11 @@ A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
 
 # Multi-Threading
 
-In Figure 5 the multi-threading performance scaling is shown for the faster and fast presets for up to 16 threads and up to 32 threads for HD and UHD test sequences respectively (for version 0.3.0.0). Additionally, the scaling for the medium preset for up to 16 threads is given. The advanced threading since version 0.3 greatly improves scaling over earlier versions. It is apparent, that the threading performance is better with the fast and faster presets when utilizing more than 8 cores for HD or 12 for UHD.
+In the next plot the multi-threading performance scaling is shown for the faster and fast presets for up to 16 threads and up to 32 threads for HD and UHD test sequences respectively (for version 0.3.0.0). Additionally, the scaling for the medium preset for up to 16 threads is given. The advanced threading since version 0.3 greatly improves scaling over earlier versions. It is apparent, that the threading performance is better with the fast and faster presets when utilizing more than 8 cores for HD or 12 for UHD.
+
+![VVenC MT HD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.3.0.0_mt_HD.png)
+
+![VVenC MT UHD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.3.0.0_mt_UHD.png)
 
 While the current multi-threading approach has only minimal influence on the compression performance of less than 1% bit-rate increase for the same visual quality, there are additional options allowing to significantly increase the multi-threading performance.
 
