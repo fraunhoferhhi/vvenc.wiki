@@ -140,7 +140,7 @@ PSNR YUV BD-rate results of both rate control versions for HD4K content over a f
 
 ## HD4K
 
-|   | PSNR(YUV) BD-rate vs. Fixed QP | Encoding Time vs. Fixed QP | PSNR(YUV) BD-rate vs. Fixed QP | Encoding Time vs. Fixed QP | PSNR(YUV) BD-rate vs. Fixed QP | Encoding Time vs. Fixed QP
+|   | PSNR(YUV)<br />BD-rate vs.<br />Fixed QP | Encoding<br />Time vs.<br />Fixed QP | PSNR(YUV)<br />BD-rate vs.<br />Fixed QP | Encoding<br />Time vs.<br />Fixed QP | PSNR(YUV)<br />BD-rate vs.<br />Fixed QP | Encoding<br />Time vs.<br />Fixed QP
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Preset** <td colspan=2>**1-pass RC**  <td colspan=2>**Look-ahead RC** <td colspan=2>**2-pass RC**
 | **faster** | 7.43% | 113% | 0.50% | 130% | -0.58% | 141%
@@ -148,8 +148,6 @@ PSNR YUV BD-rate results of both rate control versions for HD4K content over a f
 | **medium** | 6.76% | 128% | 1.55% | 110% |  0.37% | 112%
 | **slow**   | 6.90% | 132% | 1.72% | 106% |  0.52% | 109%
 | **slower** | 6.85% | 132% | 1.67% | 103% |  0.65% | 105%
-
-
 
 ## Experimental pre-analysis for single-pass rate control
 
