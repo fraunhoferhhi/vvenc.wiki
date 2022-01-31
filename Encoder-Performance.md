@@ -1,10 +1,10 @@
 The encoder performance tests focus on the most relevant HD (1920x1080) and UHD
 (3840x2160) resolution use cases, in the following denoted as HD4K use case, with random
-access encoding as defined in the JVET common test conditions (CTC) [10]. Unless stated
+access encoding as defined in the JVET common test conditions (CTC) <sup>[10](#ref10)</sup>. Unless stated
 otherwise, all presented results are shown for the CTC test sequences, i.e. classes A1 and A2 for
 UHD and class B for HD sequences. Constant QP encoding is used with QP values of 22, 27, 32
 and 37 according to VTM CTC. Reported rate distortion results are calculated as Bjøntegaard
-delta rate (BD-rate) [11][12] to evaluate the compression performance based on the following
+delta rate (BD-rate) <sup>[11](#ref11)</sup><sup>[12](#ref12)</sup> to evaluate the compression performance based on the following
 weighted average of peak signal-to-noise ratio (PSNR) and multiscale structural similarity measure
 (MS-SSIM) [13] values per color component:
 
@@ -161,5 +161,7 @@ activated using **--LookAhead=1** in the full feature application's command-line
 The look-ahead duration used by this experimental mode is currently set to match the Intra period,
 causing excessive RAM consumption. Therefore, it is currently disallowed with long Intra periods.
 
-
-
+# References
+* <a name="ref10">[10]</a> F. Bossen, J. Boyce, X. Li, V. Seregin, and K. Suehring, “JVET common test conditions and software reference configurations for SDR video,” document JVET-N1010, Joint Video Experts Team (JVET), Apr. 2019.
+* <a name="ref11">[11]</a> G. Bjøntegaard, “Improvement of BD-PSNR Model,” Doc. VCEG-AI11 of ITU-T SG16/Q6, Berlin, Germany, July 2008. [Online]. Available: http://wftp3.itu.int/av-arch/video-site/0807_Ber/
+* <a name="ref12">[12]</a> ITU-T and ISO/IEC JTC 1, Working practices using objective metrics for evaluation of video coding efficiency experiments, Technical Paper ITU-T HSTP-VID-WPOM and ISO/IEC DTR 23002-8, 2020.
