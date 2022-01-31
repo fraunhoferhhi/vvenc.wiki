@@ -158,7 +158,7 @@ PSNR(YUV) BD-rate results of both rate control versions for HD4K content over a 
 | **slow**   | 6.90% | 132% | 1.72% | 106% |  0.52% | 109%
 | **slower** | 6.85% | 132% | 1.67% | 103% |  0.65% | 105%
 
-_Table VII MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences for VVenC with perceptually optimized QPA enabled._
+_Table VII: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences for VVenC with perceptually optimized QPA enabled._
 
 ## Experimental pre-analysis for single-pass rate control
 
