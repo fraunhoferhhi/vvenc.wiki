@@ -74,8 +74,16 @@ For the comparison with VVenC, also x265 was configured to run with 8 threads. B
 
 To improve the perceived (subjective) coding quality, VVenC supports a low-complexity quantization parameter adaptation (QPA) algorithm based on a model of the human visual system. To evaluate the quality of the perceptually optimized quantization parameter adaptation (PQPA), MS-SSIM YUV is used.  
 
-In Figure 3 the MS-SSIM YUV BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, common test conditions CTC with additional PQPA is used (--PerceptQPA=1). With PQPA enabled, the speedups achieved over HM
-and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates, additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is
+The following plot shows the MS-SSIM YUV BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 and VTM 14.2 (lower is better). 
+
+![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3_qpa.png)
+
+For VTM simulation, common test conditions CTC with additional PQPA is used (--PerceptQPA=1). For HM-16.24 and VTM-14.2 perceptually optimized quantization parameter adaptation is used by enabling MCTF. VVenC results are given for the 5 preset options: faster, fast,
+medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8
+threads for version >=1.0. Lower MS-SSIM(YUV) BD-rate values mean a better compression for the same
+quality in terms of MS-SSIM(YUV).
+
+With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates, additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is
 shown in the following table:
 
 ## HD
