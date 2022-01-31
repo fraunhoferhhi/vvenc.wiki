@@ -9,7 +9,7 @@ The simple encoder app (vvencapp) can be used in one of five predefined presets.
 represents a different tradeoff between encoder runtime and video quality. In the slowest preset,
 the encoder reaches the highest compression gain, whilst in the fastest preset the runtime is
 significantly decreased. These preset configurations have been determined based on the Pareto
-optimal configuration set of the encoder configuration space, which is detailed in [9]. A list of
+optimal configuration set of the encoder configuration space, which is detailed in <sup>[9](#ref9)</sup>. A list of
 the main encoder command line parameters is shown in the table.
 
 | **Option**        | **Default**           | **Description**  |
@@ -58,3 +58,7 @@ for the expert mode encoder can be found in the cfg sub-directory as seen in the
 In order to start your first experiments with the expert mode encoder, adapt the
 sequence.cfg configuration file to your input YUV source file and use the following command:
 `vvencFFapp -c randomaccess_medium.cfg -c sequence.cfg`
+
+## References
+* <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
+on Multimedia Signal Processing (MMSP 2020), Tampere, Finland, 2020.
