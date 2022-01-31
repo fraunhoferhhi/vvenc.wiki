@@ -59,7 +59,7 @@ speedup of 29x. A summary of all results is shown in the table:
 
 The following plot shows the PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-14.2).  
 The Results are given for the 5 preset options: faster, fast, medium, slow and slower.  
-VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR YUV:  
+VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR (YUV) BD-rate values mean a better compression for the same objective quality in terms of PSNR YUV:  
 
 ![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3.png)
 
@@ -68,7 +68,7 @@ For the comparison with VVenC, also x265 was configured to run with 8 threads. B
 
 `--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
-![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.3.0.png)
+![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.3.0.png)
 
 # Perceptually optimized quantization parameter adaption
 
@@ -76,15 +76,22 @@ To improve the perceived (subjective) coding quality, VVenC supports a low-compl
 
 The following plot shows the MS-SSIM YUV BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 and VTM 14.2 (lower is better). 
 
-![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3_qpa.png)
+![VVenC MT QPA preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.3_qpa.png)
 
 For VTM simulation, common test conditions CTC with additional PQPA is used (--PerceptQPA=1). For HM-16.24 and VTM-14.2 perceptually optimized quantization parameter adaptation is used by enabling MCTF. VVenC results are given for the 5 preset options: faster, fast,
 medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8
 threads for version >=1.0. Lower MS-SSIM(YUV) BD-rate values mean a better compression for the same
 quality in terms of MS-SSIM(YUV).
 
-With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates, additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is
-shown in the following table:
+With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates, additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 2% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. 
+
+Additionally, the next plot includes multi-threaded results for the HEVC open-source encoder x265 v3.4 tuned for SSIM at comparable speed presets [14]. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
+
+`--preset {0,1,2,3,…,9} --tune ssim --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
+
+![VVenC MT QPA](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.3.0_qpa.png)
+
+A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
 
 ## HD
 | **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
@@ -112,10 +119,6 @@ shown in the following table:
 | medium     | -37.1% | 28x  |  210x
 | slow       | -40.5% | 10x  |   81x
 | slower     | -43.4% | 2.2x |   18x
-
-Additionally, Figure 4 includes multi-threaded results for the HEVC open-source encoder x265 v3.4 tuned for SSIM at comparable speed presets [14]. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used:
-
-`--preset {0,1,2,3,…,9} --tune ssim --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
 # Multi-Threading
 
