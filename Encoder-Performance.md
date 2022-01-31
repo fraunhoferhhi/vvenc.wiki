@@ -92,7 +92,7 @@ Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-sourc
 
 _Figure 4: MS-SSIM(YUV) BD-rate gain and encoder runtime in comparison to HM-16.24 for VVenC with QPA enabled and x265 with --tune=ssim. Both VVenC and x265 are running with 8 threads. Lower YUV MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM(YUV)._
 
-A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
+A summary of the MS-SSIM(YUV) results for PQPA is shown in the following tables.
 
 ## HD
 | **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
@@ -103,6 +103,8 @@ A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
 | **slow**   | -40.0% | 8.7x |   67x
 | **slower** | -42.6% | 1.9x |   15x
 
+_Table IV: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD test sequences for VVenC with perceptually optimized QPA enabled._
+
 ## UHD
 | **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
 | :---       | ---:   | ---: | ---: |
@@ -111,6 +113,8 @@ A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
 | **medium** | -37.6% | 32x  |  250x
 | **slow**   | -40.9% | 12x  |   95x
 | **slower** | -44.2% | 2.6x |   20x
+
+_Table V: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for UHD test sequences for VVenC with perceptually optimized QPA enabled._
 
 ## HD4K
 | **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
@@ -121,7 +125,7 @@ A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
 | **slow**   | -40.5% | 10x  |   81x
 | **slower** | -43.4% | 2.2x |   18x
 
-_Table IV: MS-SSIM YUV BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences for VVenC with perceptually optimized QPA enabled._
+_Table VI: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup as combination of HD and UHD test sequences for VVenC with perceptually optimized QPA enabled._
 
 # Multi-Threading
 
@@ -130,6 +134,7 @@ In Figure 5 the multi-threading performance scaling is shown for the faster and 
 ![VVenC MT HD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.3.0.0_mt_HD.png)
 
 ![VVenC MT UHD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.3.0.0_mt_UHD.png)
+
 _Figure 5: Multi-threading speedup dependent on the number of used threads for version 0.3.0.0. The tests were performed on high-performance computer with an AMD EPYC 7502P 32-core processor._
 
 While the current multi-threading approach has only minimal influence on the compression performance of less than 1% bit-rate increase for the same visual quality, there are additional options allowing to significantly increase the multi-threading performance.
@@ -153,8 +158,7 @@ PSNR(YUV) BD-rate results of both rate control versions for HD4K content over a 
 | **slow**   | 6.90% | 132% | 1.72% | 106% |  0.52% | 109%
 | **slower** | 6.85% | 132% | 1.67% | 103% |  0.65% | 105%
 
-**[Table V]** MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
-for VVenC with perceptually optimized QPA enabled. 
+_Table VII MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences for VVenC with perceptually optimized QPA enabled._
 
 ## Experimental pre-analysis for single-pass rate control
 
