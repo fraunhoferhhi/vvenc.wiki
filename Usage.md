@@ -14,7 +14,7 @@ the main encoder command line parameters is shown in the table.
 
 | **Option**        | **Default**           | **Description**  |
 | --- | --- | --- |
-| --help,-h       |  | Show basic help
+| --help          |  | Show basic help
 | --fullhelp      |  | Show full help
 | --input <str>   | not set      |   Raw yuv input file (use `-` to read from standard input)
 | --size <wxh>    | 1920x1080      |    Input file resolution (width x height)
