@@ -31,31 +31,31 @@ As a good tradeoff between encoder runtime and BD-rate performance, we recommend
 speedup of 29x. A summary of all results is shown in the table:
 
 ## HD
-| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
-| :---       | ---:                       | ---:            | ---:            |
-| faster     | -7.7%  | 170x | 1200x 
-| fast       | -21.2% | 94x  |  700x
-| medium     | -31.5% | 25x  |  180x
-| slow       | -35.1% | 8.7x |   65x
-| slower     | -38.6% | 1.9x |   14x
+| **Preset** | **PSNR<br />BD-rate<br />vs. HM**    |  Speedup<br />vs. HM | Speedup<br />vs. VTM |
+| :---       | ---:   | ---: | ---: |
+| **faster** | -7.7%  | 170x | 1200x 
+| **fast**   | -21.2% | 94x  |  700x
+| **medium** | -31.5% | 25x  |  180x
+| **slow**   | -35.1% | 8.7x |   65x
+| **slower** | -38.6% | 1.9x |   14x
 
 ## UHD
-| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
-| :---       | ---:                       | ---:            | ---:            |
-| faster     | -12.4% | 200x | 1400x 
-| fast       | -23.9% | 110x |  780x
-| medium     | -34.5% | 33x  |  240x
-| slow       | -37.9% | 12x  |   88x
-| slower     | -41.4% | 2.6x |   19x
+| **Preset** | **PSNR<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
+| :---       | ---:   | ---: | ---: |
+| **faster** | -12.4% | 200x | 1400x 
+| **fast**   | -23.9% | 110x |  780x
+| **medium** | -34.5% | 33x  |  240x
+| **slow**   | -37.9% | 12x  |   88x
+| **slower** | -41.4% | 2.6x |   19x
 
 ## HD4K
-| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
-| :---       | ---:                       | ---:            | ---:            |
-| faster     | -10.2% | 180x | 1300x 
-| fast       | -22.7% | 100x |  740x
-| medium     | -33.2% | 29x  |  210x
-| slow       | -36.6% | 10x  |   76x
-| slower     | -40.2% | 2.3x |   17x
+| **Preset** | **PSNR<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
+| :---       | ---:   | ---: | ---: |
+| **faster** | -10.2% | 180x | 1300x 
+| **fast**   | -22.7% | 100x |  740x
+| **medium** | -33.2% | 29x  |  210x
+| **slow**   | -36.6% | 10x  |   76x
+| **slower** | -40.2% | 2.3x |   17x
 
 The following plot shows the PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-14.2).  
 The Results are given for the 5 preset options: faster, fast, medium, slow and slower.  
@@ -94,31 +94,31 @@ Additionally, the next plot includes multi-threaded results for the HEVC open-so
 A summary of the MS-SSIM(YUV) results for PQPA is shown in the following table.
 
 ## HD
-| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
-| :---       | ---:                       | ---:            | ---:            |
-| faster     | -16.1% | 150x | 1200x 
-| fast       | -28.3% | 90x  |  700x
-| medium     | -36.6% | 24x  |  190x
-| slow       | -40.0% | 8.7x |   67x
-| slower     | -42.6% | 1.9x |   15x
+| **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
+| :---       | ---:   | ---: | ---: |
+| **faster** | -16.1% | 150x | 1200x 
+| **fast**   | -28.3% | 90x  |  700x
+| **medium** | -36.6% | 24x  |  190x
+| **slow**   | -40.0% | 8.7x |   67x
+| **slower** | -42.6% | 1.9x |   15x
 
 ## UHD
-| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
-| :---       | ---:                       | ---:            | ---:            |
-| faster     | -14.8% | 190x | 1500x 
-| fast       | -27.2% | 110x |  840x
-| medium     | -37.6% | 32x  |  250x
-| slow       | -40.9% | 12x  |   95x
-| slower     | -44.2% | 2.6x |   20x
+| **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
+| :---       | ---:   | ---: | ---: |
+| **faster** | -14.8% | 190x | 1500x 
+| **fast**   | -27.2% | 110x |  840x
+| **medium** | -37.6% | 32x  |  250x
+| **slow**   | -40.9% | 12x  |   95x
+| **slower** | -44.2% | 2.6x |   20x
 
 ## HD4K
-| **Preset** | **PSNR BD-rate vs. HM**    |  Speedup vs. HM | Speedup vs. VTM |
-| :---       | ---:                       | ---:            | ---:            |
-| faster     | -15.4% | 170x | 1300x 
-| fast       | -27.7% | 98x  |  770x
-| medium     | -37.1% | 28x  |  210x
-| slow       | -40.5% | 10x  |   81x
-| slower     | -43.4% | 2.2x |   18x
+| **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
+| :---       | ---:   | ---: | ---: |
+| **faster** | -15.4% | 170x | 1300x 
+| **fast**   | -27.7% | 98x  |  770x
+| **medium** | -37.1% | 28x  |  210x
+| **slow**   | -40.5% | 10x  |   81x
+| **slower** | -43.4% | 2.2x |   18x
 
 # Multi-Threading
 
