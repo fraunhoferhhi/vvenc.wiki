@@ -80,9 +80,24 @@ After the configure step build the project:
 * clean project:  
 `rm -f -rf build bin lib install`
 
- 
+### special build options
+The top-level CMakeLists.txt contains some special build options that can be used for the build process.
+Some of the major options for makefile or plain cmake can be found in the following table:
 
+| **CMake option** | **Makefile option**  | Default |  Description |
+| ---              | ---                  | ---     |---          |
+| CMAKE_VERBOSE_MAKEFILE | verbose        | Off     | set cmake verbose mode
+| CMAKE_INSTALL_PREFIX   | install-prefix | -       | set install location
+| CMAKE_TOOLCHAIN_FILE   | toolchainfile  | -       | set special toolchain file (e.g. minGW)
+| VVENC_ENABLE_LINK_TIME_OPT | disable-lto | On     | set link time optimization
+| VVENC_ENABLE_THIRDPARTY_JSON | disable-json | Off | set Json (Third party tool)
+| VVENC_ENABLE_TRACING   | enable-tracing | Off     | set tracing (debugging)
 
+Example using Makefile:  
+`make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
+
+Example using CMake:  
+`cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake -DCMAKE_BUILD_TYPE=Release`
 
 # Contributing
 Feel free to contribute. To do so:
@@ -93,5 +108,5 @@ Feel free to contribute. To do so:
 # Third party tools
 
 ## nlohmann/json: JSON for Modern C++
-JSON serialization is used for writing / reading rate control statistics. The external library is available under MIT license at [https://github.com/nlohmann/json](https://github.com/nlohmann/json). Please see [LICENSE.MIT](https://github.com/fraunhoferhhi/vvenc/blob/master/thirdparty/nlohmann_json/LICENSE.MIT) for the terms of use of the contents of this library.
-
+JSON serialization is used for writing / reading rate control statistics.  
+The external library is available under MIT license at [https://github.com/nlohmann/json](https://github.com/nlohmann/json).  Please see [LICENSE.MIT](https://github.com/fraunhoferhhi/vvenc/blob/master/thirdparty/nlohmann_json/LICENSE.MIT) for the terms of use of the contents of this library.
