@@ -32,31 +32,87 @@ As a good tradeoff between encoder runtime and BD-rate performance, we recommend
 speedup of 29x. A summary of all results is shown in the _Table III_.
 
 ## HD
-| **Preset** | **PSNR<br />BD-rate<br />vs. HM**    |  Speedup<br />vs. HM | Speedup<br />vs. VTM |
-| :---       | ---:   | ---: | ---: |
-| **faster** | -7.7%  | 170x | 1200x 
-| **fast**   | -21.2% | 94x  |  700x
-| **medium** | -31.5% | 25x  |  180x
-| **slow**   | -35.1% | 8.7x |   65x
-| **slower** | -38.6% | 1.9x |   14x
 
-## UHD
-| **Preset** | **PSNR<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
-| :---       | ---:   | ---: | ---: |
-| **faster** | -12.4% | 200x | 1400x 
-| **fast**   | -23.9% | 110x |  780x
-| **medium** | -34.5% | 33x  |  240x
-| **slow**   | -37.9% | 12x  |   88x
-| **slower** | -41.4% | 2.6x |   19x
-
-## HD4K
-| **Preset** | **PSNR<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
-| :---       | ---:   | ---: | ---: |
-| **faster** | -10.2% | 180x | 1300x 
-| **fast**   | -22.7% | 100x |  740x
-| **medium** | -33.2% | 29x  |  210x
-| **slow**   | -36.6% | 10x  |   76x
-| **slower** | -40.2% | 2.3x |   17x
+<table>
+  <tr>
+    <td></td>
+    <td colspan="3"><strong>HD</strong></td>
+    <td colspan="3"><strong>UHD</strong></td>
+    <td colspan="3"><strong>HD4K</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Preset</strong></td>
+    <td>PSNR<br />BD-rate<br />vs. HM</td>
+    <td>Speedup<br />vs. HM</td>
+    <td>Speedup<br />vs. VTM</td>
+    <td>PSNR<br />BD-rate<br />vs. HM</td>
+    <td>Speedup<br />vs. HM</td>
+    <td>Speedup<br />vs. VTM</td>
+    <td>PSNR<br />BD-rate<br />vs. HM</td>
+    <td>Speedup<br />vs. HM</td>
+    <td>Speedup<br />vs. VTM</td>
+  </tr>
+  <tr>
+    <td><strong>faster</strong></td>
+    <td>-7.7%</td>
+    <td>170x</td>
+    <td>1200x </td>
+    <td>-12.4%</td>
+    <td>200x</td>
+    <td>1400x</td>
+    <td>-10.2%</td>
+    <td>180x</td>
+    <td>1300x</td>
+  </tr>
+  <tr>
+    <td><strong>fast</strong></td>
+    <td>-21.2%</td>
+    <td>94x</td>
+    <td>700x </td>
+    <td>-23.9%</td>
+    <td>110x</td>
+    <td>780x</td>
+    <td>-22.7%</td>
+    <td>100x</td>
+    <td>740x</td>
+  </tr>
+  <tr>
+    <td><strong>medium</strong></td>
+    <td>-31.5%</td>
+    <td>25x</td>
+    <td>180x </td>
+    <td>-34.5%</td>
+    <td>33x</td>
+    <td>240x</td>
+    <td>-33.2%</td>
+    <td>29x</td>
+    <td>210x</td>
+  </tr>
+  <tr>
+    <td><strong>slow</strong></td>
+    <td>-35.1%</td>
+    <td>8.7x</td>
+    <td>65x</td>
+    <td>-37.9%</td>
+    <td>12x</td>
+    <td>88x</td>
+    <td>-36.6%</td>
+    <td>10x</td>
+    <td>76x</td>
+  </tr>
+  <tr>
+    <td><strong>slower</strong></td>
+    <td>-38.6%</td>
+    <td>1.9x</td>
+    <td>14x </td>
+    <td>-41.4</td>
+    <td>2.6.</td>
+    <td>19.</td>
+    <td>-40.2%</td>
+    <td>2.3x</td>
+    <td>17x</td>
+  </tr>
+</table>
 
 _Table III: PSNR(YUV) BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences._
 
@@ -178,3 +234,4 @@ causing excessive RAM consumption. Therefore, it is currently disallowed with lo
 * <a name="ref12">[12]</a> ITU-T and ISO/IEC JTC 1, Working practices using objective metrics for evaluation of video coding efficiency experiments, Technical Paper ITU-T HSTP-VID-WPOM and ISO/IEC DTR 23002-8, 2020.
 * <a name="ref13">[13]</a> Z. Wang, E. Simoncelli, and A. C. Bovik, “Multi-Scale Structural Similarity for Image Quality Assessment,” in Proc. IEEE Asilomar Conf. Signals, Systems, and Comp., Pacific Grove, 2003.
 * <a name="ref14">[14]</a> x265 software repository, version 3.4. Available online: https://github.com/videolan/x265/tree/Release_3.4
+
