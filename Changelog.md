@@ -1,3 +1,6 @@
+This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
+All whitepapers can also be found for each version.
+
 # v1.3.1
 * Whitepaper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf)
 * Fixed tiles when QPA is enabled
