@@ -63,11 +63,38 @@ sequence.cfg configuration file to your input YUV source file and use the follow
 # How to map command line parameters of the standard encoder into the full featured expert mode encoder?
 The export mode encoder (**vvencFFapp**) can be used in the same manner as the standard encoder (**vvencapp**) by using the adapted expert option names. Be aware of that some options have different default values. The following table shows only expert options that differs from the standard encoder:
 
-| **Option(standard)**             | **Default**           | **Option(full feature)**  | **Default** |
-| ---                              | ---                   | ---                       | ---
-| --input,-i <str>                 | -                     | --InputFile <str>	       | -
-| --size,-s <wxh>                  | 1920x1080             | --Size,-s <wxh>           | 0x0
-
+| **Option(standard)**        | **Default**           | **Option(full feature)**  | **Default** |
+| ---                         | ---                   | ---                       | ---
+| --input,-i \<str\>          | -                     | --InputFile \<str\>       | -    
+| --size,-s \<wxh\>           | 1920x1080             | --Size,-s \<wxh\>         | 0x0  
+|                             |                       | --SourceWidth \<int\> --SourceHeight \<int\> | 0 
+| --format,-c \<str\>         | yuv420                | --InputBitDepth \<int\>   | 8
+| --internal-bitdepth \<int\> | 10                    | --InternalBitDepth \<int\> | 10
+| --framerate,-r \<int\>      | 60                    | --FrameRate,-fr \<int\>   | 0
+| --framescale \<int\>        | 1                     | --FrameScale \<int\>      | 1
+| --tickspersec \<int\>       | 90000                 | --TicksPerSecond \<int\>  | 90000
+| --frames \<int\>            | 0                     | --FramesToBeEncoded \<int\> | 0 
+| --frameskip \<int\>         | 0                     | --FrameSkip \<int\>       | 0  
+| --tiles \<cxr\>             | 1x1                   | --Tiles \<cxr\>           | 1x1
+| --output,-o \<str\>         | not set               | --BitstreamFile,-b \<str\> | not set
+| --qp,-q \<int\>             | 32                    | --QP \<int\>              | 32
+| --bitrate,-b \<int\>        | 0                     | --TargetBitrate \<int\>   | 0 
+| --passes,-p \<int\>         | -1                    | --NumPasses \<int\>       | -1
+| --pass \<int\>              | -1                    | --Pass \<int\>            | -1
+| --rcstatsfile \<str\>       | -                     | --RCStatsFile \<str\>     | - 
+| --qpa \<int\>               | 1                     | --PerceptQPA,-qpa \<int\> | 0 
+| --refreshtype,-rt \<str\>   | cra                   | --DecodingRefreshType \<str\> | cra
+| --refreshsec,rs \<int\>     | 1                     | --RefreshSec \<int\>       | 1
+| --gopsize,-g \<int\>        | 32                    | --GOPSize \<int\>         | 32
+| --threads,-t \<int\>        | size >= 1280x720: <br> 8, else: 4 | --Threads,-t \<int\>    | 0
+| --hdr \<str\>              | off                    | --Hdr \<str\>            | off
+| --profile \<str\>          | auto                   | --Profile \<str\>        | auto
+| --level \<str\>            | auto                   | --Level \<str\>          | auto
+| --tier \<str\>             | auto                   | --Tier \<str\>           | auto
+| --accessunitdelimiter,-aud \<int\> | auto           | --AccessUnitDelimiter,-aud \<int\>   | auto
+| --vuiparameterspresent,-vui \<int\> | auto          | --VuiParametersPresent,-vui \<int\>  | auto
+| --hrdparameterspresent,-hrd \<int\> | auto          | --HrdParametersPresent,-hrd \<int\>  | auto
+| --decodedpicturehash,-dph \<int\> | off             | --SEIDecodedPictureHash,-dph \<int\> | off 
 
 # References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
