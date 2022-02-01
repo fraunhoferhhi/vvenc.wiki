@@ -96,6 +96,22 @@ The export mode encoder (**vvencFFapp**) can be used in the same manner as the s
 | --hrdparameterspresent,-hrd \<int\> | auto          | --HrdParametersPresent,-hrd \<int\>  | auto
 | --decodedpicturehash,-dph \<int\> | off             | --SEIDecodedPictureHash,-dph \<int\> | off 
 
+## Example vvencapp vs. vvencFFapp
+
+Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x144 pixels,  
+the following calls will encode the input file with the medium speedup preset with 1Mbit/s  
+by using Two pass rate control.  
+Both calls will produce the same output.
+
+**Standard encoder:**
+
+`vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -b 1000000 -p 2 -o str.266`
+
+**Full featured expert mode encoder:**
+
+`vvencFFapp --preset medium --InputFile BUS_176x144_75@15.yuv -s 176x144 -fr 15 -TargetBitrate 1000000 --NumPasses 2 -qpa 1 -t -1 -b str.266`
+
+
 # References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
 on Multimedia Signal Processing (MMSP 2020), Tampere, Finland, 2020.
