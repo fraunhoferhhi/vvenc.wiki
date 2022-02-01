@@ -35,13 +35,15 @@ To build the VVenC encoder applications open a terminal and change into the proj
 `make debug-shared`
 
 * create statically linked release version  and install local to 'install':  
-`make install-release`
+`make install-release` or `make install-r`
 
 * create statically linked release version and install to default system location '/usr/local'):  
 `sudo make install-prefix=/usr/local install`
 
 * clean all build files:  
 `make realclean`
+
+To see all available commands and aliases check the [Makefile](https://github.com/fraunhoferhhi/vvenc/blob/master/Makefile)
 
 ### Build using plain CMake
 
