@@ -31,8 +31,6 @@ With the faster preset and multi-threading the BD-rate gain over HM is still app
 As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 33.2%, which is close to the slower preset and VTM CTC, but in comparison to VTM-14.2 the encoder runs 210x faster for HD4K sequences. Compared to HM-16.24 this is an encoder runtime
 speedup of 29x. A summary of all results is shown in the _Table III_.
 
-## HD
-
 <table>
   <tr>
     <td></td>
