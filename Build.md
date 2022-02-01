@@ -28,3 +28,15 @@ applications open a terminal, change into the project directory and use:
 
 This will create the statically linked release version of the encoder applications in the `install/bin/`
 subdirectory.
+
+# Contributing
+Feel free to contribute. To do so:
+* Fork the current-most state of the master branch
+* Apply the desired changes
+* Create a pull-request to the upstream repository
+
+# Third party tools
+
+## nlohmann/json: JSON for Modern C++
+JSON serialization is used for writing / reading rate control statistics. The external library is available under MIT license at [https://github.com/nlohmann/json](https://github.com/nlohmann/json). Please see [LICENSE.MIT](https://github.com/fraunhoferhhi/vvenc/blob/master/thirdparty/nlohmann_json/LICENSE.MIT) for the terms of use of the contents of this library.
+
