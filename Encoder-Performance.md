@@ -105,9 +105,9 @@ speedup of 29x. A summary of all results is shown in the _Table III_.
     <td>-38.6%</td>
     <td>1.9x</td>
     <td>14x </td>
-    <td>-41.4</td>
-    <td>2.6.</td>
-    <td>19.</td>
+    <td>-41.4%</td>
+    <td>2.6x</td>
+    <td>19x</td>
     <td>-40.2%</td>
     <td>2.3x</td>
     <td>17x</td>
