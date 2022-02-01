@@ -1,4 +1,5 @@
 # v1.3.1
+* Whitepaper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf)
 * Fixed tiles when QPA is enabled
 * Fixed version prompt in the simple app, and aligned the prompts of simple and FF apps
 * Added encoding for subpicture merging support
@@ -17,6 +18,7 @@
 only)
 
 # v1.2.0
+* Whitepaper: [VVenC v1.2.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.2.0-v1.pdf)
 * Major efficiency improvement for faster, minor speedups for fast and medium
 * Implemented two-pass rate control encoding with separate encoder calls (storing the statistics data in a file)
 * Added support for packed 10 bit YUV
@@ -25,6 +27,7 @@ only)
 * Various improvements, cleanups and bugfixes
 
 # v1.1.0
+* Whitepaper: [VVenC v1.1.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.1.0-v1.pdf)
 * Speedups:
   * 20% for faster
   * 15% for fast
@@ -35,6 +38,7 @@ only)
 * Various bugfixes and improvements
 
 # v1.0.0
+* Whitepaper: [VVenC v1.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.0.0-v1.pdf)
 * External interface rewritten to C
 * New tool added: IBC
 * Support for piped raw YUV input
@@ -42,6 +46,7 @@ only)
 * Various bugfixes
 
 # v0.3.1.0
+* Whitepaper: [VVenC v0.3.1.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.3.1-v1.pdf)
 * Corrected compatibility with C++17
 * Rate control cleanup (changes to external interface)
 * Added vvencCfgExpert::m_log2MinCodingBlockSize interface variable
@@ -53,6 +58,7 @@ only)
 * Minor speed-ups to other presets
 
 # v0.3.0.0
+* Whitepaper: [VVenC v0.3.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.3-v1.pdf) 
 * Minor bugfixes
 * Preset refinement
 * Added HDR parameter support
@@ -66,11 +72,13 @@ only)
 * Lib-interface changed (unified between the apps, now supporting all options available to the expert app)
 
 # v0.2.1.0
+* Whitepaper: [VVenC v0.2.1.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.2.1-v1.pdf)
 * Harmonization of QPA and 2-pass rate control
 * Memory savings
 * Minor bugfixes
 
 # v0.2.0.0
+* Whitepaper: [VVenC v0.2.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.2-r1.pdf)
 * Changed the license to modified 3-clause BSD
 * Bugfixes to AUD and Decoded Picture Hash SEI generation
 * New tools added: Intra Sub-Partitions (ISP), Transform Skip Residual Coding (TSRC),
@@ -90,4 +98,5 @@ only)
 * Fix for SIMD setting using the simple-app
 
 # v0.1.0.0
+* Whitepaper: [VVenC v0.1.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.1-v1.pdf)
 * Initial release
