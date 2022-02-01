@@ -12,26 +12,27 @@ significantly decreased. These preset configurations have been determined based 
 optimal configuration set of the encoder configuration space, which is detailed in <sup>[9](#ref9)</sup>. A list of
 the main encoder command line parameters is shown in the table.
 
-| **Option**        | **Default**           | **Description**  |
-| --- | --- | --- |
-| --help          |  | Show basic help
-| --fullhelp      |  | Show full help
-| --input <str>   | not set      |   Raw yuv input file (use `-` to read from standard input)
-| --size <wxh>    | 1920x1080      |    Input file resolution (width x height)
-| --framerate <int> | 60  | Temporal rate of input file. Required for rate control and calculation of output bit-rate. Also recommended with perceptual QP adaptation (see `--qpa` option below).
-| --framescale <int> | 1  | The denominator of the framerate to enable fractional rate specification.
-| --fps <int>     | 60/1  | Fractional framerate specification, setting `--framerate` and `--framescale` using a single parameter with a fraction syntax (denominator defaults to `1` if not present).
-| --format <str>  | yuv420 | Set input format to YUV 4:2:0 8bit (yuv420) or YUV 4:2:0 10bit (yuv420_10)
-| --output <str>  | not set | Bit-stream output file
-| --preset <str>  | medium | Preset for specific encoding setting (faster, fast, medium, slow, slower)
-| --qp <int>      | 32 | Quantization parameter (0..63)
-| --bitrate <int> | 0 | Bit-rate for rate control (0 constant QP encoding rate control off, otherwise bits per second). Rate control requires correct framerate.
-| --passes <int>  | 2 | Number of passes used for rate control
-| --pass <int>    | not set | Set current rate control pass. If not set, encoder will run both passes one after the other in one call. If set to [1,2], encoder will execute first or second pass only. Requires `--rcstatsfile` to be set (see below).
-| --rcstatsfile <str> | not set | Rate control statistics file, to store or load first pass rate control statistics data.
-| --qpa <int>     | 1  | Perceptual QP adaptation (QPA) to improve subjective video quality (0: off, 1: on)
-| --hdr <str>     | off  | HDR mode of the input signal: SDR (`off`), HDR10 with PQ transfer function and BT.709 color primaries (`pq` or `hdr10`) or BT.2020 color primaries (`pq_2020` or `hdr10_2020`), HLG transfer function and BT.709 color primaries (`hlg`) or BT.2020 color primaries (`hlg_2020`)
-| --threads <int> | Size ≥ 720p: 8 else: 4  | Number of threads (1..N)
+| **Option**             | **Default**           | **Description**  |
+| ---                    | ---                   | ---              |
+| --help,-h              |  | Show basic help
+| --fullhelp             |  | Show full help
+| --input,-i <str>       | not set      |   Raw yuv input file (use `-` to read from standard input)
+| --size,-s <wxh>        |  1920x1080      |    Input file resolution (width x height)
+| --framerate,-r <int>   | 60  | Temporal rate of input file. Required for rate control and calculation of output bit-rate. Also recommended with perceptual QP adaptation (see `--qpa` option below).
+| --framescale <int>     | 1  | The denominator of the framerate to enable fractional rate specification.
+| --fps <int>            | 60/1  | Fractional framerate specification, setting `--framerate` and `--framescale` using a single parameter with a fraction syntax (denominator defaults to `1` if not present).
+| --format,-c <str>      | yuv420 | Set input format to YUV 4:2:0 8bit (yuv420) or YUV 4:2:0 10bit (yuv420_10)
+| --output,-o <str>      | not set | Bit-stream output file
+| --preset <str>         | medium | Preset for specific encoding setting (faster, fast, medium, slow, slower)
+| --qp,-q <int>          | 32 | Quantization parameter (0..63)
+| --bitrate,-b <int>     | 0 | Bit-rate for rate control (0 constant QP encoding rate control off, otherwise bits per second). Rate control requires correct framerate.
+| --passes,-p <int>      | 2 | Number of passes used for rate control
+| --pass <int>           | not set | Set current rate control pass. If not set, encoder will run both passes one after the other in one call. If set to [1,2], encoder will execute first or second pass only. Requires `--rcstatsfile` to be set (see below).
+| --rcstatsfile <str>    | not set | Rate control statistics file, to store or load first pass rate control statistics data.
+| --qpa <int>            | 1  | Perceptual QP adaptation (QPA) to improve subjective video quality (0: off, 1: on)
+| --refreshsec,-rs <int> | 1  | Intra period/refresh in seconds
+| --hdr <str>            | off  | HDR mode of the input signal: SDR (`off`), HDR10 with PQ transfer function and BT.709 color primaries (`pq` or `hdr10`) or BT.2020 color primaries (`pq_2020` or `hdr10_2020`), HLG transfer function and BT.709 color primaries (`hlg`) or BT.2020 color primaries (`hlg_2020`)
+| --threads,-t <int>     | Size ≥ 720p: 8 else: 4  | Number of threads (1..N)
 
 ## Example usage of vvencapp
 
@@ -58,6 +59,15 @@ for the expert mode encoder can be found in the cfg sub-directory as seen in the
 In order to start your first experiments with the expert mode encoder, adapt the
 sequence.cfg configuration file to your input YUV source file and use the following command:
 `vvencFFapp -c randomaccess_medium.cfg -c sequence.cfg`
+
+# How to map command line parameters of the standard encoder into the full featured expert mode encoder?
+The export mode encoder (**vvencFFapp**) can be used in the same manner as the standard encoder (**vvencapp**) by using the adapted expert option names. Be aware of that some options have different default values. The following table shows only expert options that differs from the standard encoder:
+
+| **Option(standard)**             | **Default**           | **Option(full feature)**  | **Default** |
+| ---                              | ---                   | ---                       | ---
+| --input,-i <str>                 | -                     | --InputFile <str>	       | -
+| --size,-s <wxh>                  | 1920x1080             | --Size,-s <wxh>           | 0x0
+
 
 # References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
