@@ -10,24 +10,79 @@ The software uses CMake to create platform-specific build files. A working CMake
 
 The following targets are supported: Windows (Visual Studio), Linux (gcc) and MacOS (clang).
 
-## How to build for Windows?
-In order to compile the software for Windows, Visual Studio 15 2017 or higher and CMake Version 3.13 or higher are required. Install gnuwin32 that provides make for Windows. To build the software open a command prompt window, change into the project directory and use:
+## Requirements
+In order to compile the software the following software is needed to build VVEnC:
+* CMake 3.13 or higher
+* Linux: gcc-5.0 or higher
+* MacOS: Xcode
+* Windows: Visual Studio 15 2017 or higher
+* Windows: gnuwin32 ( to provide make for Windows)
 
+## Build using Makefile
+
+To simplify the build process a Makefile with predefined targets is available.  
+Please be aware of that the Makefile is only a frontend to CMake.  
+
+To build the VVenC encoder applications open a terminal and change into the project directory.
+
+* build statically linked release version:  
+`make release`
+
+* build statically linked debug version:  
+`make debug`
+
+* build dynamically linked debug version:  
+`make debug-shared`
+
+* create statically linked release version  and install local to 'install':  
 `make install-release`
 
-This will create the statically linked release version of the encoder applications in the `install/bin/`
-subdirectory.
+* create statically linked release version and install to default system location '/usr/local'):  
+`sudo make install-prefix=/usr/local install`
 
-## How to build for Linux/MacOS?
-In order to compile the software for Linux, gcc-5.0 or higher and CMake Version 3.13 or higher
-are required. For MacOS Xcode and CMake Version 3.13 or higher are required. To simplify the
-build process a Makefile with predefined targets is available. To build the VVenC encoder
-applications open a terminal, change into the project directory and use:
+* clean all build files:  
+`make realclean`
 
-`make install-release`
+### Build using plain CMake
 
-This will create the statically linked release version of the encoder applications in the `install/bin/`
-subdirectory.
+Open a command prompt on your system and change into the root directory of this project.
+
+Use one of the following CMake commands to configure the project.
+Feel free to change the commands to satisfy your needs  
+
+* Linux Release static sample:  
+`cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release`
+
+* Linux Debug static sample:  
+`cmake -S . -B build/debug-static -DCMAKE_BUILD_TYPE=Debug`
+
+* MacOS-X Xcode sample:  
+`cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release -G "Xcode"`
+
+* Windows sample:  
+'cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 15 2017 Win64"'
+
+After the configure step build the project:  
+
+* build release:  
+`cmake -B build -DCMAKE_BUILD_TYPE=Release`  
+
+* install (locally):  
+`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`  
+`cmake --build build/release-shared -j`  
+`cmake --build build/release-static --target install`  
+
+* install into system( e.g. /usr/local):  
+`cmake -S . -B build/release-shared -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=1`  
+`cmake --build build/release-shared -j`  
+`cmake --build build/release-shared --target install` 
+
+* clean project:  
+`rm -f -rf build bin lib install`
+
+ 
+
+
 
 # Contributing
 Feel free to contribute. To do so:
