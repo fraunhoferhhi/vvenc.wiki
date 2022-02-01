@@ -148,38 +148,90 @@ _Figure 4: MS-SSIM(YUV) BD-rate gain and encoder runtime in comparison to HM-16.
 
 A summary of the MS-SSIM(YUV) results for PQPA is shown in the following tables.
 
-## HD
-| **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
-| :---       | ---:   | ---: | ---: |
-| **faster** | -16.1% | 150x | 1200x 
-| **fast**   | -28.3% | 90x  |  700x
-| **medium** | -36.6% | 24x  |  190x
-| **slow**   | -40.0% | 8.7x |   67x
-| **slower** | -42.6% | 1.9x |   15x
 
-_Table IV: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD test sequences for VVenC with perceptually optimized QPA enabled._
+<table>
+  <tr>
+    <td></td>
+    <td colspan="3"><strong>HD</strong></td>
+    <td colspan="3"><strong>UHD</strong></td>
+    <td colspan="3"><strong>HD4K</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Preset</strong></td>
+    <td>SSIM<br />BD-rate<br />vs. HM</td>
+    <td>Speedup<br />vs. HM</td>
+    <td>Speedup<br />vs. VTM</td>
+    <td>SSIM<br />BD-rate<br />vs. HM</td>
+    <td>Speedup<br />vs. HM</td>
+    <td>Speedup<br />vs. VTM</td>
+    <td>SSIM<br />BD-rate<br />vs. HM</td>
+    <td>Speedup<br />vs. HM</td>
+    <td>Speedup<br />vs. VTM</td>
+  </tr>
+  <tr>
+    <td><strong>faster</strong></td>
+    <td>-16.1%</td>
+    <td>150x</td>
+    <td>1200x </td>
+    <td>-14.8%</td>
+    <td>190x</td>
+    <td>1500x</td>
+    <td>-15.4%</td>
+    <td>170x</td>
+    <td>1300x</td>
+  </tr>
+  <tr>
+    <td><strong>fast</strong></td>
+    <td>-28.3%</td>
+    <td>90x</td>
+    <td>700x </td>
+    <td>-27.2%</td>
+    <td>110x</td>
+    <td>840x</td>
+    <td>-27.7%</td>
+    <td>98x</td>
+    <td>770x</td>
+  </tr>
+  <tr>
+    <td><strong>medium</strong></td>
+    <td>-36.6%</td>
+    <td>24x</td>
+    <td>190x </td>
+    <td>-37.6%</td>
+    <td>32x</td>
+    <td>250x</td>
+    <td>-37.1%</td>
+    <td>28x</td>
+    <td>210x</td>
+  </tr>
+  <tr>
+    <td><strong>slow</strong></td>
+    <td>-40.6%</td>
+    <td>8.7x</td>
+    <td>67x</td>
+    <td>-40.9%</td>
+    <td>12x</td>
+    <td>95x</td>
+    <td>-40.5%</td>
+    <td>10x</td>
+    <td>81x</td>
+  </tr>
+  <tr>
+    <td><strong>slower</strong></td>
+    <td>-42.6%</td>
+    <td>1.9x</td>
+    <td>15x </td>
+    <td>-44.2%</td>
+    <td>2.6x</td>
+    <td>20x</td>
+    <td>-43.4%</td>
+    <td>2.2x</td>
+    <td>18x</td>
+  </tr>
+</table>
 
-## UHD
-| **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
-| :---       | ---:   | ---: | ---: |
-| **faster** | -14.8% | 190x | 1500x 
-| **fast**   | -27.2% | 110x |  840x
-| **medium** | -37.6% | 32x  |  250x
-| **slow**   | -40.9% | 12x  |   95x
-| **slower** | -44.2% | 2.6x |   20x
-
-_Table V: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for UHD test sequences for VVenC with perceptually optimized QPA enabled._
-
-## HD4K
-| **Preset** | **SSIM<br />BD-rate<br />vs. HM** | Speedup<br />vs. HM | Speedup<br />vs. VTM |
-| :---       | ---:   | ---: | ---: |
-| **faster** | -15.4% | 170x | 1300x 
-| **fast**   | -27.7% | 98x  |  770x
-| **medium** | -37.1% | 28x  |  210x
-| **slow**   | -40.5% | 10x  |   81x
-| **slower** | -43.4% | 2.2x |   18x
-
-_Table VI: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup as combination of HD and UHD test sequences for VVenC with perceptually optimized QPA enabled._
+_Table IV: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
+for VVenC with perceptually optimized QPA enabled._
 
 # Multi-Threading
 
