@@ -4,7 +4,9 @@ For general referencing of VVenc, please use:
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
-* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, “**A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard**,“ 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
+* C. R. Helmrich, I. Zupancic, J. Brandenburg, V. George, A. Wieckowski, B. Bross, "**Visually Optimized Two-Pass Rate Control for Video Coding Using the Low-Complexity XPSNR Model**," Proceedings of the IEEE International Conference on Visual Communications and Image Processing (VCIP), Munich, Germany, IEEE, December 2021, doi: 10.1109/VCIP53242.2021.9675364.
+
+* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, "**A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard**," 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
 
 * A. Wieckowski, C. Stoffers, B. Bross, D. Marpe, "**VVenC, an open optimized VVC encoder, in versatile application scenarios,**" Proc. SPIE 11842, Applications of Digital Image Processing XLIV, 118420H (1 August 2021), doi: 10.1117/12.2595360.
 
