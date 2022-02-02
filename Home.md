@@ -37,6 +37,12 @@ Other publications can be found in the [Publications](https://github.com/fraunho
 For up-to date information please see our white paper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf)  
 White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvenc/wiki/Changelog) section.
 
+## Contributing
+Feel free to contribute. To do so:
+* Fork the current-most state of the master branch
+* Apply the desired changes
+* Create a pull-request to the upstream repository
+
 ## References
 * <a name="ref1">[1]</a> B. Bross, Y.-K. Wang, Y. Ye, S. Liu, J. Chen, G. J. Sullivan, and J.-R. Ohm, “Overview of the Versatile Video Coding (VVC) Standard and its Applications,” IEEE Transactions on Circuits and Systems for Video Technology, doi: 10.1109/TCSVT.2021.3101953, 2021.  
 * <a name="ref2">[2]</a> ITU-T and ISO/IEC JTC 1, Versatile Video Coding, Rec. ITU-T H.266 and ISO/IEC 23090-3
