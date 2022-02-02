@@ -111,6 +111,91 @@ Both calls will produce the same output.
 
 `vvencFFapp --preset medium --InputFile BUS_176x144_75@15.yuv -s 176x144 -fr 15 -TargetBitrate 1000000 --NumPasses 2 -qpa 1 -t -1 -b str.266`
 
+# Library
+
+The VVenC project provides an easy to use C-library. This section gives a rough overview of how to use the VVdeC library. For simplicity, it assumes the vvenc.h header is included and the vvenc.lib or libvvenc.a library is linked statically into the application.
+
+The following steps are required to use the encoder:
+1.	Initialize the encoder:
+```
+vvenc_config params;
+
+vvenc_init_default ( &params, width, height, framerate, bit_rate, qp, preset );
+
+vvencEncoder* encoder = vvenc_encoder_create();
+vvenc_encoder_open( encoder, &params );
+```
+2.	Allocate and initialize the YUV Buffer
+```
+vvencYUVBuffer* yuvbuf = vvenc_YUVBuffer_alloc();
+vvenc_YUVBuffer_alloc_buffer( yuvbuf, params.m_internChromaFormat, params.m_SourceWidth, params.m_SourceHeight );
+```
+
+3.	Allocate and initialize the access unit storage for output packets
+```
+vvencAccessUnit* au = vvenc_accessUnit_alloc();
+
+const int auSizeScale = vvenccfg.m_internChromaFormat <= VVENC_CHROMA_420 ? 2 : 3;
+vvenc_accessUnit_alloc_payload( au, auSizeScale * params.m_SourceWidth * params.m_SourceHeight + 1024 );
+```
+
+4. initialize encoder pass (only needed if 2-pass rate control is used, otherwise done internally )
+```
+vvenc_init_pass( encoder, pass, statsfilename );
+```
+
+5. set the yuv input packet
+```
+yuvbuf.planes[0].ptr = (int16_t*)frame->data[0];
+yuvbuf.planes[1].ptr = (int16_t*)frame->data[1];
+yuvbuf.planes[2].ptr = (int16_t*)frame->data[2];
+
+yuvbuf.planes[0].width  = frame->width;
+yuvbuf.planes[0].height = frame->height;
+yuvbuf.planes[0].stride = frame->linesize[0] >> 1; // if stride of input image is in bytes, we have to half it, as vvenc uses 16bit samples
+
+yuvbuf.planes[1].width  = frame->width >>1;
+yuvbuf.planes[1].height = frame->height >>1;
+yuvbuf.planes[1].stride = frame->linesize[1] >> 1;
+
+yuvbuf.planes[2].width  = frame->width >>1;
+yuvbuf.planes[2].height = frame->height >>1;
+yuvbuf.planes[2].stride = frame->linesize[2] >> 1;
+
+yuvbuf.cts     = frame->pts;
+yuvbuf.ctsValid = true;
+```
+6.	Pass the yuv input packet to the encoder 
+```
+int ret = vvenc_encode( encoder, yuvbuf, au, &bEncDone );
+if( ret != VVDEC_OK  ) {
+    return -1;    // abort on error for simplicity
+}
+if ( au->payloadUsedSize > 0 ) {
+  //   process the encoder access unit
+}
+```
+6.	Repeat from steps 5 and 6 until all input packets have been passed to the decoder. Then start flushing the encoder (step 7).
+7.	Wait for and extract next decoded frame from the decoder. As before, the decoder will return VVDEC_OK, when a frame is produced. When all frames have been decoded VVDEC_EOF will signal the end of the sequence. 
+```
+vvencYUVBuffer* yuvFlush = NULL;
+
+while ( !bEncDone ){
+  int ret = vvenc_encode( encoder, yuvFlush, au, &bEncDone );
+  if( ret != VVDEC_OK  ) {
+      return -1;    // abort on error for simplicity
+  }
+  if ( au->payloadUsedSize > 0 ) {
+    //   process the encoder access unit
+  }
+}
+```
+9.	Free decoder, YUV buffer and access unit storage.
+```
+vvenc_encoder_close( encoder );
+vvenc_YUVBuffer_free( yuvbuf, true  ); // release storage and payload memory
+vvenc_accessUnit_free( au, true ); // release storage and payload memory
+```
 
 # References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
