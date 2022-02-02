@@ -5,13 +5,13 @@ To clone the project use:
 
 `git clone https://github.com/fraunhoferhhi/vvenc`
 
-# How to build VVenc?
+# How to build VVenC?
 The software uses CMake to create platform-specific build files. A working CMake installation is required for building the software. Download CMake from [http://www.cmake.org/](http://www.cmake.org/) and install it.
 
 The following targets are supported: Windows (Visual Studio), Linux (gcc) and MacOS (clang).
 
 ## Requirements
-In order to compile the software the following software is needed to build VVEnC:
+In order to compile the software the following software is needed to build VVenC:
 * CMake 3.13 or higher
 * Linux: gcc-5.0 or higher
 * MacOS: Xcode
@@ -88,12 +88,14 @@ Some of the major options for makefile or plain cmake can be found in the follow
 
 | **CMake option** | **Makefile option**  | Default |  Description |
 | ---              | ---                  | ---     |---          |
-| CMAKE_VERBOSE_MAKEFILE | verbose        | Off     | set cmake verbose mode
-| CMAKE_INSTALL_PREFIX   | install-prefix | -       | set install location
-| CMAKE_TOOLCHAIN_FILE   | toolchainfile  | -       | set special toolchain file (e.g. minGW)
+| CMAKE_VERBOSE_MAKEFILE     | verbose        | Off     | set cmake verbose mode
+| CMAKE_INSTALL_PREFIX       | install-prefix | -       | set install location
+| CMAKE_TOOLCHAIN_FILE       | toolchainfile  | -       | set special toolchain file (e.g. minGW)
 | VVENC_ENABLE_LINK_TIME_OPT | disable-lto | On     | set link time optimization
-| VVENC_ENABLE_THIRDPARTY_JSON | disable-json | Off | set Json (Third party tool)
-| VVENC_ENABLE_TRACING   | enable-tracing | Off     | set tracing (debugging)
+| VVENC_OPT_TARGET_ARCH      | enable-arch | - | set architecture specific optimization
+| VVENC_ENABLE_BUILD_TYPE_POSTFIX | enable-build-type-postfix | Off | set build type postfix for apps and libs
+| VVENC_ENABLE_THIRDPARTY_JSON    | disable-json | Off | set Json (Third party tool)
+| VVENC_ENABLE_TRACING       | enable-tracing | Off     | set tracing (debugging)
 
 Example using Makefile:  
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
