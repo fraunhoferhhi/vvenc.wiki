@@ -113,7 +113,7 @@ Both calls will produce the same output.
 
 # Library
 
-The VVenC project provides an easy to use C-library. This section gives a rough overview of how to use the VVdeC library. For simplicity, it assumes the vvenc.h header is included and the vvenc.lib or libvvenc.a library is linked statically into the application.
+The VVenC project provides an easy to use C-library. This section gives a rough overview of how to use the VVenC library. For simplicity, it assumes the vvenc.h header is included and the vvenc.lib or libvvenc.a library is linked statically into the application.
 
 The following steps are required to use the encoder:
 1.	Initialize the encoder:
@@ -167,22 +167,23 @@ yuvbuf.ctsValid = true;
 ```
 6.	Pass the yuv input packet to the encoder 
 ```
-int ret = vvenc_encode( encoder, yuvbuf, au, &bEncDone );
-if( ret != VVDEC_OK  ) {
+int ret = vvenc_encode( encoder, yuvbuf, au, &encDone );
+if( ret != VVENC_OK  ) {
     return -1;    // abort on error for simplicity
 }
 if ( au->payloadUsedSize > 0 ) {
   //   process the encoder access unit
 }
 ```
-6.	Repeat from steps 5 and 6 until all input packets have been passed to the decoder. Then start flushing the encoder (step 7).
-7.	Wait for and extract next decoded frame from the decoder. As before, the decoder will return VVDEC_OK, when a frame is produced. When all frames have been decoded VVDEC_EOF will signal the end of the sequence. 
+6.	Repeat from steps 5 and 6 until all input packets have been passed to the encoder. Then start flushing the encoder (step 7).
+7.	Wait for and extract next encoded access unit from the encoder.  
+When all encoded access units are returned, the encDone flag is set to 1.
 ```
 vvencYUVBuffer* yuvFlush = NULL;
 
-while ( !bEncDone ){
-  int ret = vvenc_encode( encoder, yuvFlush, au, &bEncDone );
-  if( ret != VVDEC_OK  ) {
+while ( !encDone ){
+  int ret = vvenc_encode( encoder, yuvFlush, au, &encDone );
+  if( ret != VVENC_OK  ) {
       return -1;    // abort on error for simplicity
   }
   if ( au->payloadUsedSize > 0 ) {
@@ -190,7 +191,7 @@ while ( !bEncDone ){
   }
 }
 ```
-9.	Free decoder, YUV buffer and access unit storage.
+9.	Free encoder, YUV buffer and access unit storage.
 ```
 vvenc_encoder_close( encoder );
 vvenc_YUVBuffer_free( yuvbuf, true  ); // release storage and payload memory
