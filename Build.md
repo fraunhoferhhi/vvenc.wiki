@@ -101,12 +101,6 @@ Example using Makefile:
 Example using CMake:  
 `cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake -DCMAKE_BUILD_TYPE=Release`
 
-# Contributing
-Feel free to contribute. To do so:
-* Fork the current-most state of the master branch
-* Apply the desired changes
-* Create a pull-request to the upstream repository
-
 # Third party tools
 
 ## nlohmann/json: JSON for Modern C++
