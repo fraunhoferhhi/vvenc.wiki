@@ -80,7 +80,7 @@ After the configure step build the project:
 `cmake --build build/release-shared --target install` 
 
 * clean project:  
-`rm -f -rf build bin lib install`
+`rm -rf build bin lib install`
 
 ### special build options
 The top-level CMakeLists.txt contains some special build options that can be used for the build process.
