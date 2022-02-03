@@ -32,7 +32,7 @@ Bit-streams encoded with VVenC can be decoded by any VVC standard compliant deco
 For general referencing of VVenC feel free to cite:
 * A. Wieckowski et al., "VVenC: An Open And Optimized VVC Encoder Implementation," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
-Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvenc/wiki/Publications) section
+Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvenc/wiki/Publications) section.
 
 For up-to date information please see our white paper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf). White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvenc/wiki/Changelog) section.
 
