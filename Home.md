@@ -1,7 +1,7 @@
 
 | [Build](https://github.com/fraunhoferhhi/vvenc/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvenc/wiki/Usage) | [Performance](https://github.com/fraunhoferhhi/vvenc/wiki/Encoder-Performance) |
 | --- | --- | --- |
-| Compiling,<br />installing and<br />developing for VVenC | Using VVenC  | Encoder Performance<br />and comparisons
+| Compiling, installing and developing for VVenC | Using VVenC  | Encoder Performance and comparisons
 
 # VVenC: Fraunhofer Versatile Video Encoder
 
