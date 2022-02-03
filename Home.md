@@ -34,8 +34,7 @@ For general referencing of VVenC feel free to cite:
 
 Other publications can be found in the [Publications](https://github.com/fraunhoferhhi/vvenc/wiki/Publications) section
 
-For up-to date information please see our white paper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf)  
-White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvenc/wiki/Changelog) section.
+For up-to date information please see our white paper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf). White papers of previous versions can be found in the [Changelog](https://github.com/fraunhoferhhi/vvenc/wiki/Changelog) section.
 
 ## Contributing
 Feel free to contribute. To do so:
