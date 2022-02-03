@@ -262,9 +262,9 @@ sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders w
   </tr>
   <tr>
     <td></td>
-    <td colspan="2" align="center" valign="center"><strong>HD</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>UHD</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>HD4K</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>1-pass RC</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>Look-ahead RC</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>2-pass RC</strong></td>
   </tr>
   <tr>
     <td><strong>Preset</strong></td>
@@ -336,9 +336,9 @@ _Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass 
   </tr>
   <tr>
     <td></td>
-    <td colspan="2" align="center" valign="center"><strong>HD</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>UHD</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>HD4K</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>1-pass RC</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>Look-ahead RC</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>2-pass RC</strong></td>
   </tr>
   <tr>
     <td><strong>Preset</strong></td>
