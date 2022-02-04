@@ -117,7 +117,7 @@ The VVenC project provides an easy to use C-library. This section gives a rough 
 
 The following steps are required to use the encoder:
 1.	Initialize the encoder:
-```
+```cpp
 vvenc_config params;
 
 vvenc_init_default ( &params, width, height, framerate, bit_rate, qp, preset );
@@ -126,13 +126,13 @@ vvencEncoder* encoder = vvenc_encoder_create();
 vvenc_encoder_open( encoder, &params );
 ```
 2.	Allocate and initialize the YUV Buffer
-```
+```cpp
 vvencYUVBuffer* yuvbuf = vvenc_YUVBuffer_alloc();
 vvenc_YUVBuffer_alloc_buffer( yuvbuf, params.m_internChromaFormat, params.m_SourceWidth, params.m_SourceHeight );
 ```
 
 3.	Allocate and initialize the access unit storage for output packets
-```
+```cpp
 vvencAccessUnit* au = vvenc_accessUnit_alloc();
 
 const int auSizeScale = vvenccfg.m_internChromaFormat <= VVENC_CHROMA_420 ? 2 : 3;
@@ -140,12 +140,12 @@ vvenc_accessUnit_alloc_payload( au, auSizeScale * params.m_SourceWidth * params.
 ```
 
 4. initialize encoder pass (only needed if 2-pass rate control is used, otherwise done internally )
-```
+```cpp
 vvenc_init_pass( encoder, pass, statsfilename );
 ```
 
 5. set the yuv input packet
-```
+```cpp
 yuvbuf.planes[0].ptr = (int16_t*)frame->data[0];
 yuvbuf.planes[1].ptr = (int16_t*)frame->data[1];
 yuvbuf.planes[2].ptr = (int16_t*)frame->data[2];
@@ -166,7 +166,7 @@ yuvbuf.cts     = frame->pts;
 yuvbuf.ctsValid = true;
 ```
 6.	Pass the yuv input packet to the encoder 
-```
+```cpp
 int ret = vvenc_encode( encoder, yuvbuf, au, &encDone );
 if( ret != VVENC_OK  ) {
     return -1;    // abort on error for simplicity
@@ -178,7 +178,7 @@ if ( au->payloadUsedSize > 0 ) {
 6.	Repeat from steps 5 and 6 until all input packets have been passed to the encoder. Then start flushing the encoder (step 7).
 7.	Wait for and extract next encoded access unit from the encoder.  
 When all encoded access units are returned, the encDone flag is set to 1.
-```
+```cpp
 vvencYUVBuffer* yuvFlush = NULL;
 
 while ( !encDone ){
@@ -192,7 +192,7 @@ while ( !encDone ){
 }
 ```
 9.	Free encoder, YUV buffer and access unit storage.
-```
+```cpp
 vvenc_encoder_close( encoder );
 vvenc_YUVBuffer_free( yuvbuf, true  ); // release storage and payload memory
 vvenc_accessUnit_free( au, true ); // release storage and payload memory
