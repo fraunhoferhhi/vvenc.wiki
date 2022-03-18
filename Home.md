@@ -52,7 +52,7 @@ vol. 22, no. 12, pp. 1649–1668, 2012.
 * <a name="ref4">[4]</a> ITU-T and ISO/IEC JTC 1, High Efficiency Video Coding, Rec. ITU-T H.265 and ISO/IEC
 23008-2 (HEVC), Apr. 2013 (and subsequent editions).  
 * <a name="ref5">[5]</a> A. Wieckowski et al., "VVenC: An Open And Optimized VVC Encoder Implementation," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.  
-* <a name="ref6">[6]</a> VTM software repository, version VTM-14.2. Available online: https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM  
+* <a name="ref6">[6]</a> VTM software repository, version VTM-15.0. Available online: https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM  
 * <a name="ref7">[7]</a> VVdeC software repository. Available online: https://github.com/fraunhoferhhi/vvdec  
 * <a name="ref8">[8]</a> A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre,
 “A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard,“ 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320  
