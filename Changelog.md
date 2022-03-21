@@ -1,6 +1,18 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# v1.4.0
+* White paper: please refer to this wiki
+* Changed license to unmodified Clear BSD
+* Explicitly added the authors as copyright holders
+* Removed legacy 1-pass RC, now only allowing lookahead-based 1pRC
+* Implemented GOP-based scene-cut detection allowing to insert I-frames instead of TL-0 B-frames
+* Added header reading functionality
+* Allowed specifying of bitrate using common suffixes (Mbps, M, Kbps, K, and bps)
+* Integrated Y4M input support
+* Various fixes and improvements
+* Fixed TreatAsSubPic
+
 # v1.3.1
 * White paper: [VVenC v1.3.1](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v1.3.1-v1.pdf)
 * Fixed tiles when QPA is enabled
