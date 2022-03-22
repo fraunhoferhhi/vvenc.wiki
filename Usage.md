@@ -25,7 +25,7 @@ the main encoder command line parameters is shown in the table.
 | --output,-o <str>      | not set | Bit-stream output file
 | --preset <str>         | medium | Preset for specific encoding setting (faster, fast, medium, slow, slower)
 | --qp,-q <int>          | 32 | Quantization parameter (0..63)
-| --bitrate,-b <int>     | 0 | Bit-rate for rate control (0 constant QP encoding rate control off, otherwise bits per second). Rate control requires correct framerate.
+| --bitrate,-b <int>     | 0 | Bit-rate for rate control (0 constant QP encoding rate control off, otherwise bits per second). use e.g. 1.5M, 1.5Mbps, 1500k, 1500kbps, 1500000bps, 1500000. Rate control requires correct framerate.
 | --passes,-p <int>      | 2 | Number of passes used for rate control
 | --pass <int>           | not set | Set current rate control pass. If not set, encoder will run both passes one after the other in one call. If set to [1,2], encoder will execute first or second pass only. Requires `--rcstatsfile` to be set (see below).
 | --rcstatsfile <str>    | not set | Rate control statistics file, to store or load first pass rate control statistics data.
