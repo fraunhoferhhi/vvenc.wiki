@@ -252,8 +252,7 @@ To support encoding with a predefined target rate instead of fixed QP in which t
 
 PSNR(YUV) BD-rate results of both rate control versions for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%. using 8 threads. The BD-rate performance of the two-pass version is almost the same as that of fixed QP encoding. At the same time, the relative complexity of the two-pass approach is decreasing as presets become slower due to the constant complexity of the first pass. The one-pass approach achieves acceptable BD-rate performance while keeping the encoding runtime overhead low, especially for faster presets. The average bitrate deviation for one-pass approach is around 1.1%, while in the two-pass case it is around 0.6%.
 
-_Table V: MS-SSIM(YUV) PSNR(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K
-sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders were running with 8 threads_
+_Table V: PSNR(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders were running with 8 threads and version v1.4.0._
 
 <table>
   <tr>
@@ -263,7 +262,6 @@ sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders w
   <tr>
     <td></td>
     <td colspan="2" align="center" valign="center"><strong>1-pass RC</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>Look-ahead RC</strong></td>
     <td colspan="2" align="center" valign="center"><strong>2-pass RC</strong></td>
   </tr>
   <tr>
@@ -272,53 +270,41 @@ sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders w
     <td>Encoding<br />Time vs.<br />Fixed QP</td>
     <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP</td>
     <td>Encoding<br />Time vs.<br />Fixed QP</td>
-    <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP</td>
-    <td>Encoding<br />Time vs.<br />Fixed QP</td>
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">7.43%</td>
-    <td align="right">113%</td>
-    <td align="right">0.50% </td>
-    <td align="right">130%</td>
-    <td align="right">-0.58%</td>
-    <td align="right">141%</td>
+    <td align="right">0.55% </td>
+    <td align="right">125%</td>
+    <td align="right">-0.48%</td>
+    <td align="right">142%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">7.61%</td>
-    <td align="right">112%</td>
-    <td align="right">1.20%</td>
-    <td align="right">121%</td>
+    <td align="right">0.65%</td>
+    <td align="right">117%</td>
     <td align="right">-0.08%</td>
-    <td align="right">128%</td>
+    <td align="right">129%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">6.76%</td>
-    <td align="right">128%</td>
-    <td align="right">1.55%</td>
+    <td align="right">1.17%</td>
+    <td align="right">105%</td>
+    <td align="right">0.60%</td>
     <td align="right">110%</td>
-    <td align="right">0.37%</td>
-    <td align="right">112%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">6.90%</td>
-    <td align="right">132%</td>
-    <td align="right">1.72%</td>
+    <td align="right">1.33%</td>
+    <td align="right">100%</td>
+    <td align="right">0.73%</td>
     <td align="right">106%</td>
-    <td align="right">0.52%</td>
-    <td align="right">109%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">6.85%</td>
-    <td align="right">132%</td>
-    <td align="right">1.67%</td>
+    <td align="right">1.07%</td>
+    <td align="right">97%</td>
+    <td align="right">0.83%</td>
     <td align="right">103%</td>
-    <td align="right">0.65%</td>
-    <td align="right">105%</td>
   </tr>
 </table>
 
@@ -327,7 +313,7 @@ The MS-SSIM(YUV) BD-rate results for a combination of rate control and QPA over 
 encoding with QPA are shown in _Table VI_. The results are similar to the results shown in Table V,
 apart from the higher BD-rates for one-pass rate control.
 
-_Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads._
+_Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads and version v1.4.0._
 
 <table>
   <tr>
@@ -337,62 +323,49 @@ _Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass 
   <tr>
     <td></td>
     <td colspan="2" align="center" valign="center"><strong>1-pass RC</strong></td>
-    <td colspan="2" align="center" valign="center"><strong>Look-ahead RC</strong></td>
     <td colspan="2" align="center" valign="center"><strong>2-pass RC</strong></td>
   </tr>
   <tr>
     <td><strong>Preset</strong></td>
-    <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
+    <td>MS-SSIM(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
     <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
-    <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
-    <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
-    <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
+    <td>MS-SSIM(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
     <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">16.93%</td>
-    <td align="right">119%</td>
-    <td align="right">1.21% </td>
-    <td align="right">132%</td>
-    <td align="right">-0.18%</td>
-    <td align="right">145%</td>
+    <td align="right">2.07% </td>
+    <td align="right">124%</td>
+    <td align="right">-0.22%</td>
+    <td align="right">139%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">16.73%</td>
-    <td align="right">118%</td>
-    <td align="right">1.26%</td>
-    <td align="right">124%</td>
-    <td align="right">0.5%</td>
-    <td align="right">134%</td>
+    <td align="right">2.67%</td>
+    <td align="right">113%</td>
+    <td align="right">0.35%</td>
+    <td align="right">127%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">15.85%</td>
-    <td align="right">123%</td>
-    <td align="right">1.75%</td>
-    <td align="right">113%</td>
-    <td align="right">0.58%</td>
-    <td align="right">114%</td>
+    <td align="right">2.52%</td>
+    <td align="right">103%</td>
+    <td align="right">0.63%</td>
+    <td align="right">111%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">15.96%</td>
-    <td align="right">129%</td>
-    <td align="right">1.87%</td>
-    <td align="right">106%</td>
-    <td align="right">1.07%</td>
-    <td align="right">107%</td>
+    <td align="right">2.65%</td>
+    <td align="right">100%</td>
+    <td align="right">1.11%</td>
+    <td align="right">105%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">16.33%</td>
-    <td align="right">132%</td>
-    <td align="right">1.77%</td>
-    <td align="right">103%</td>
-    <td align="right">0.77%</td>
-    <td align="right">103%</td>
+    <td align="right">2.31%</td>
+    <td align="right">97%</td>
+    <td align="right">0.69%</td>
+    <td align="right">100%</td>
   </tr>
 </table>
 
