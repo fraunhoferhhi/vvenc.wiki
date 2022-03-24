@@ -396,18 +396,6 @@ _Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass 
   </tr>
 </table>
 
-## Experimental pre-analysis for single-pass rate control
-
-VVenC 1.3.0 includes a new experimental algorithm for look-ahead based single-pass rate
-control, offering improved objective and subjective performance over VVenC's existing single-
-pass rate control method (see the results in Table V and Table VI). This new algorithm can be
-activated using **--LookAhead=1** in the full feature application's command-line, e.g., as follows:
-
-`vvencFFapp options --TargetBitrate=1000000 --NumPasses=1 --LookAhead=1`
-
-The look-ahead duration used by this experimental mode is currently set to match the Intra period,
-causing excessive RAM consumption. Therefore, it is currently disallowed with long Intra periods.
-
 # References
 * <a name="ref10">[10]</a> F. Bossen, J. Boyce, X. Li, V. Seregin, and K. Suehring, “JVET common test conditions and software reference configurations for SDR video,” document JVET-N1010, Joint Video Experts Team (JVET), Apr. 2019.
 * <a name="ref11">[11]</a> G. Bjøntegaard, “Improvement of BD-PSNR Model,” Doc. VCEG-AI11 of ITU-T SG16/Q6, Berlin, Germany, July 2008. [Online]. Available: http://wftp3.itu.int/av-arch/video-site/0807_Ber/
