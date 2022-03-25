@@ -246,7 +246,7 @@ While the current multi-threading approach has only minimal influence on the com
 
 When operating the encoder in an area where the speedup curve saturates, the multi-threading performance can be improved by setting some additional parameters. For all presets **--WaveFrontSynchro=1** can be enabled, which reduces the encoding lag of CTU lines within a picture. Additionally, for medium, slow and slower presets, **--CTUSize=64** can be set, allowing it to achieve a scaling similar to the faster and fast presets. Both options are only available in the expert app and come with a gain trade-off. The latter option is enabled by default for the fast and faster presets. Since version 1.3.0, tile parallelism can be enabled by adding **--Tiles=CxR** to the full featured encoder command line or **--tiles CxR** to the simple encoder command line. C and R specify the number of tile columns and rows, respectively. Tile parallelism can be beneficial when the threading speedup saturates, especially for small CTU sizes and large resolutions, but it also comes at an efficiency trade-off.
 
-# Rate control
+# Rate Control
 
 To support encoding with a predefined target rate instead of fixed QP in which the final bitrate is generally unknown beforehand, VVenC includes one- and two-pass rate control. The one-pass rate control uses a short look-ahead window to collect some information about the sequence and is intended for applications where encoder latency is a critical factor. On the other hand, the two-pass rate control includes a first pass in which the statistics for the encoded sequence are collected. This information is then used in the second pass to improve the rate control performance at a cost of the encoding time increase.
 
