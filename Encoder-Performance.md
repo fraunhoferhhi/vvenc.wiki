@@ -4,32 +4,28 @@ access encoding as defined in the JVET common test conditions (CTC) <sup>[10](#r
 otherwise, all presented results are shown for the CTC test sequences, i.e. classes A1 and A2 for
 UHD and class B for HD sequences. Constant QP encoding is used with QP values of 22, 27, 32
 and 37 according to VTM CTC. Reported rate distortion results are calculated as Bjøntegaard
-delta rate (BD-rate) <sup>[11](#ref11)</sup><sup>[12](#ref12)</sup> to evaluate the compression performance based on the following
+delta rate (BD-rate) <sup>[11](#ref11)</sup><sup>,[12](#ref12)</sup> to evaluate the compression performance based on the following
 weighted average of peak signal-to-noise ratio (PSNR) and multiscale structural similarity measure
 (MS-SSIM) <sup>[13](#ref13)</sup> values per color component:
 
-![f1]
+ _PSNR<sub>YUV</sub>_ = (6 * _PSNR<sub>Y</sub>_ + _PSNR<sub>Cb</sub>_ + _PSNR<sub>Cr</sub>_) / 8
 
-![f2]
+ _MS-SSIM<sub>YUV</sub>_ = (6 * _MS-SSIM<sub>Y</sub>_ + _MS-SSIM<sub>Cb</sub>_ + _MS-SSIM<sub>Cr</sub>_) / 8
 
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=PSNR_Y_U_V=\frac{1}{8}(6*PSNR_Y%2BPSNR_C_B%2BPSNR_C_R)
-
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=MSSSIM_Y_U_V=\frac{1}{8}(6*MSSSIM_Y%2BMSSSIM_C_B%2BMSSSIM_C_R)
-
-For VVenC and x265, multi-threading with 8 threads has been enabled to generate results. For
+For VVenC and x265, multi-threading with 8 threads has been enabled to generate all results. For
 HM and VTM, multi-threading is not supported. All tests have been performed on Supermicro
 servers with Intel Xeon processors E5-2697A v4 @2.6GHz.
 
 # PSNR Optimized Use Case
 
-The PSRN(YUV) BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR(YUV) BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (PSNR(YUV)). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.  
+The PSNR(YUV) BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR(YUV) BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (as quantified by _PSNR<sub>YUV</sub>_ above). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.
 
 With the slower preset and multi-threading enabled the BD-rate gain of VVenC over HM is similar to VTM-15.0 common test conditions (CTC), but a speedup of more than 17x for HD4K sequences is achieved over VTM.  
 
 With the faster preset and multi-threading the BD-rate gain over HM is still approx. 10.4%, with a speedup of more than 1300x for HD4K over VTM. Comparing the runtime with HM gives a speedup of around 180x.  
 
 As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 33.3%, which is close to the slower preset and VTM CTC, but in comparison to VTM-15.0 the encoder runs 210x faster for HD4K sequences. Compared to HM-16.24 this is an encoder runtime
-speedup of 29x. A summary of all results is shown in the _Table III_.
+speedup of 29x. A summary of all results is shown in _Table III_.
 
 _Table III: PSNR(YUV) BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences._
 
@@ -127,12 +123,12 @@ Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-sourc
 _Figure 2: PSNR(YUV) BD-rate gain and relative encoder runtime in comparison to HM-16.24 for VVenC and x265 running with 8 threads. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR(YUV)._
 
 
-# Perceptually optimized quantization parameter adaption
+# Perceptually Optimized Quantization Parameter Adaptation
 
-To improve the perceived (subjective) coding quality, VVenC supports a low-complexity quantization parameter adaptation (QPA) algorithm based on a model of the human visual system. To evaluate the quality of the perceptually optimized quantization parameter adaptation (PQPA), MS-SSIM(YUV) is used.  
+To improve the perceived (subjective) coding quality, VVenC supports a low-complexity quantization parameter adaptation (QPA) algorithm based on the simplified model of the human visual system adopted in the XPSNR psychovisual video quality measure <sup>[15](#ref15)</sup>. To evaluate the quality of the perceptually optimized quantization parameter adaptation (PQPA) especially in comparison to the approaches used in VTM and x265, MS-SSIM(YUV) as a measure of subjective video quality (see _MS-SSIM<sub>YUV</sub>_ above) is used.
 
-In _Figure 3_ the MS-SSIM(YUV) BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, common test conditions CTC with additional PQPA is used (**--PerceptQPA=1**). With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
-the low-complexity nature of the PQPA algorithm. Comparing the MS-SSIM YUV based BD-rates, additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 4% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM YUV results for PQPA is shown in _Table IV_.
+In _Figure 3_ the MS-SSIM(YUV) BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, JVET's common test conditions CTC with additional PQPA are used (**--PerceptQPA=1**). With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
+the low-complexity nature of the PQPA algorithm. Also, the MS-SSIM(YUV) based BD-rates show that additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 4% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM(YUV) results for PQPA is shown in _Table IV_.
 
 ![VVenC MT QPA preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.4_qpa.png)
 
@@ -146,7 +142,7 @@ Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-sourc
 
 _Figure 4: MS-SSIM(YUV) BD-rate gain and encoder runtime in comparison to HM-16.24 for VVenC with QPA enabled and x265 with --tune=ssim. Both VVenC and x265 are running with 8 threads. Lower YUV MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM(YUV)._
 
-A summary of the MS-SSIM(YUV) results for PQPA is shown in the _Table IV_.
+A summary of the MS-SSIM(YUV) results for PQPA is shown in _Table IV_.
 
 _Table IV: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
 for VVenC with perceptually optimized QPA enabled._
@@ -308,7 +304,7 @@ _Table V: PSNR(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate
   </tr>
 </table>
 
-For the improved perceived video quality, the rate control can be used in combination with PQPA. The MS-SSIM(YUV) BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA are shown in _Table VI_. The results are similar to the results shown in _Table V_.
+For improved perceived video quality, the rate control can be used in combination with the PQPA method introduced above. The MS-SSIM(YUV) BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA are shown in _Table VI_. The results are similar to the results shown in _Table V_.
 
 _Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads and version 1.4.0._
 
@@ -367,9 +363,10 @@ _Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass 
 </table>
 
 # References
-* <a name="ref10">[10]</a> F. Bossen, J. Boyce, X. Li, V. Seregin, and K. Suehring, “JVET common test conditions and software reference configurations for SDR video,” document JVET-N1010, Joint Video Experts Team (JVET), Apr. 2019.
+* <a name="ref10">[10]</a> F. Bosse, X. Li, V. Seregin, K. Sharman, and K. Sühring, “VTM common test conditions and software reference configurations for SDR video,” Doc. JVET-Y2010 of Joint Video Experts Team (JVET), Feb. 2022. [Online]. Available: https://www.jvet-experts.org/doc_end_user/current_document.php?id=11471
 * <a name="ref11">[11]</a> G. Bjøntegaard, “Improvement of BD-PSNR Model,” Doc. VCEG-AI11 of ITU-T SG16/Q6, Berlin, Germany, July 2008. [Online]. Available: http://wftp3.itu.int/av-arch/video-site/0807_Ber/
 * <a name="ref12">[12]</a> ITU-T and ISO/IEC JTC 1, Working practices using objective metrics for evaluation of video coding efficiency experiments, Technical Paper ITU-T HSTP-VID-WPOM and ISO/IEC DTR 23002-8, 2020.
 * <a name="ref13">[13]</a> Z. Wang, E. Simoncelli, and A. C. Bovik, “Multi-Scale Structural Similarity for Image Quality Assessment,” in Proc. IEEE Asilomar Conf. Signals, Systems, and Comp., Pacific Grove, 2003.
 * <a name="ref14">[14]</a> x265 software repository, version 3.4. Available online: https://github.com/videolan/x265/tree/Release_3.4
+* <a name="ref15">[15]</a> C. R. Helmrich, S. Bosse, H. Schwarz, D. Marpe, and T. Wiegand, “A Study of the Extended Perceptually Weighted Peak Signal-to-Noise Ratio (XPSNR) for Video Com­pression with Different Resolutions and Bit Depths,” ITU Journal: ICT Dis­coveries – Special Issue: The Future of Video and Immersive Media, vol. 3, no. 1, May 2020. [Online]. Available: https://www.itu.int/en/journal/2020/001/Pages/08.aspx, https://github.com/fraunhoferhhi/xpsnr
 
