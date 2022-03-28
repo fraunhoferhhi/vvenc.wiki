@@ -18,7 +18,7 @@ servers with Intel Xeon processors E5-2697A v4 @2.6GHz.
 
 # PSNR Optimized Use Case
 
-The PSNR<sub>YUV</sub>_ BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR<sub>YUV</sub> BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (as quantified by _PSNR<sub>YUV</sub>_ above). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.
+The PSNR<sub>YUV</sub> BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR<sub>YUV</sub> BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (as quantified by _PSNR<sub>YUV</sub>_ above). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.
 
 With the slower preset and multi-threading enabled the BD-rate gain of VVenC over HM is similar to VTM-15.0 common test conditions (CTC), but a speedup of more than 17x for HD4K sequences is achieved over VTM.  
 
@@ -363,7 +363,7 @@ _Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- an
 </table>
 
 # References
-* <a name="ref10">[10]</a> F. Bosse, X. Li, V. Seregin, K. Sharman, and K. Sühring, “VTM common test conditions and software reference configurations for SDR video,” Doc. JVET-Y2010 of Joint Video Experts Team (JVET), Feb. 2022. [Online]. Available: https://www.jvet-experts.org/doc_end_user/current_document.php?id=11471
+* <a name="ref10">[10]</a> F. Bossen, X. Li, V. Seregin, K. Sharman, and K. Sühring, “VTM common test conditions and software reference configurations for SDR video,” Doc. JVET-Y2010 of Joint Video Experts Team (JVET), Feb. 2022. [Online]. Available: https://www.jvet-experts.org/doc_end_user/current_document.php?id=11471
 * <a name="ref11">[11]</a> G. Bjøntegaard, “Improvement of BD-PSNR Model,” Doc. VCEG-AI11 of ITU-T SG16/Q6, Berlin, Germany, July 2008. [Online]. Available: http://wftp3.itu.int/av-arch/video-site/0807_Ber/
 * <a name="ref12">[12]</a> ITU-T and ISO/IEC JTC 1, Working practices using objective metrics for evaluation of video coding efficiency experiments, Technical Paper ITU-T HSTP-VID-WPOM and ISO/IEC DTR 23002-8, 2020.
 * <a name="ref13">[13]</a> Z. Wang, E. Simoncelli, and A. C. Bovik, “Multi-Scale Structural Similarity for Image Quality Assessment,” in Proc. IEEE Asilomar Conf. Signals, Systems, and Comp., Pacific Grove, 2003.
