@@ -1,6 +1,6 @@
 In the following, key publications (including standardization input documents) regarding VVenC, its development and implementation aspects are listed:
 
-For general referencing of VVenc, please use:
+For general referencing of VVenC, please use:
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
