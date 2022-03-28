@@ -18,7 +18,7 @@ servers with Intel Xeon processors E5-2697A v4 @2.6GHz.
 
 # PSNR Optimized Use Case
 
-The PSNR(YUV) BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR(YUV) BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (as quantified by _PSNR<sub>YUV</sub>_ above). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.
+The PSNR<sub>YUV</sub>_ BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR<sub>YUV</sub> BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (as quantified by _PSNR<sub>YUV</sub>_ above). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.
 
 With the slower preset and multi-threading enabled the BD-rate gain of VVenC over HM is similar to VTM-15.0 common test conditions (CTC), but a speedup of more than 17x for HD4K sequences is achieved over VTM.  
 
@@ -27,7 +27,7 @@ With the faster preset and multi-threading the BD-rate gain over HM is still app
 As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 33.3%, which is close to the slower preset and VTM CTC, but in comparison to VTM-15.0 the encoder runs 210x faster for HD4K sequences. Compared to HM-16.24 this is an encoder runtime
 speedup of 29x. A summary of all results is shown in _Table III_.
 
-_Table III: PSNR(YUV) BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences._
+_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences._
 
 <table>
   <tr>
@@ -112,7 +112,7 @@ _Table III: PSNR(YUV) BD-rate and multi-threaded (8 threads) encoder speedup for
 
 ![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.4.png)
 
-_Figure 1: PSNR(YUV) BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-15.0). Results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR(YUV)_
+_Figure 1: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-15.0). Results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>_
 
 Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
 
@@ -120,19 +120,19 @@ Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-sourc
 
 ![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.4.0.png)
 
-_Figure 2: PSNR(YUV) BD-rate gain and relative encoder runtime in comparison to HM-16.24 for VVenC and x265 running with 8 threads. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR(YUV)._
+_Figure 2: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime in comparison to HM-16.24 for VVenC and x265 running with 8 threads. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>._
 
 
 # Perceptually Optimized Quantization Parameter Adaptation
 
-To improve the perceived (subjective) coding quality, VVenC supports a low-complexity quantization parameter adaptation (QPA) algorithm based on the simplified model of the human visual system adopted in the XPSNR psychovisual video quality measure <sup>[15](#ref15)</sup>. To evaluate the quality of the perceptually optimized quantization parameter adaptation (PQPA) especially in comparison to the approaches used in VTM and x265, MS-SSIM(YUV) as a measure of subjective video quality (see _MS-SSIM<sub>YUV</sub>_ above) is used.
+To improve the perceived (subjective) coding quality, VVenC supports a low-complexity quantization parameter adaptation (QPA) algorithm based on the simplified model of the human visual system adopted in the XPSNR psychovisual video quality measure <sup>[15](#ref15)</sup>. To evaluate the quality of the perceptually optimized quantization parameter adaptation (PQPA) especially in comparison to the approaches used in VTM and x265, MS-SSIM<sub>YUV</sub> as a measure of subjective video quality (see _MS-SSIM<sub>YUV</sub>_ above) is used.
 
-In _Figure 3_ the MS-SSIM(YUV) BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, JVET's common test conditions CTC with additional PQPA are used (**--PerceptQPA=1**). With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
-the low-complexity nature of the PQPA algorithm. Also, the MS-SSIM(YUV) based BD-rates show that additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 4% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM(YUV) results for PQPA is shown in _Table IV_.
+In _Figure 3_ the MS-SSIM<sub>YUV</sub> BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, JVET's common test conditions CTC with additional PQPA are used (**--PerceptQPA=1**). With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
+the low-complexity nature of the PQPA algorithm. Also, the MS-SSIM<sub>YUV</sub> based BD-rates show that additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 4% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM<sub>YUV</sub> results for PQPA is shown in _Table IV_.
 
 ![VVenC MT QPA preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.4_qpa.png)
 
-_Figure 3: MS-SSIM YUV BD-rate gain and encoder runtime in comparison to HM-16.24 for VTM and VVenC with perceptually optimized quantization parameter adaptation enabled for HD4K sequences (MCTF enabled for HM-16.24 and VTM-15.0). VVenC results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM(YUV)._
+_Figure 3: MS-SSIM YUV BD-rate gain and encoder runtime in comparison to HM-16.24 for VTM and VVenC with perceptually optimized quantization parameter adaptation enabled for HD4K sequences (MCTF enabled for HM-16.24 and VTM-15.0). VVenC results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM<sub>YUV</sub>._
 
 Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-source encoder x265 v3.4 tuned for SSIM at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
 
@@ -140,11 +140,11 @@ Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-sourc
 
 ![VVenC MT QPA](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.4.0_qpa.png)
 
-_Figure 4: MS-SSIM(YUV) BD-rate gain and encoder runtime in comparison to HM-16.24 for VVenC with QPA enabled and x265 with --tune=ssim. Both VVenC and x265 are running with 8 threads. Lower YUV MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM(YUV)._
+_Figure 4: MS-SSIM<sub>YUV</sub> BD-rate gain and encoder runtime in comparison to HM-16.24 for VVenC with QPA enabled and x265 with --tune=ssim. Both VVenC and x265 are running with 8 threads. Lower YUV MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM<sub>YUV</sub>._
 
-A summary of the MS-SSIM(YUV) results for PQPA is shown in _Table IV_.
+A summary of the MS-SSIM<sub>YUV</sub> results for PQPA is shown in _Table IV_.
 
-_Table IV: MS-SSIM(YUV) BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
+_Table IV: MS-SSIM<sub>YUV</sub> BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
 for VVenC with perceptually optimized QPA enabled._
 
 <table>
@@ -246,9 +246,9 @@ When operating the encoder in an area where the speedup curve saturates, the mul
 
 To support encoding with a predefined target rate instead of fixed QP in which the final bitrate is generally unknown beforehand, VVenC includes one- and two-pass rate control. The one-pass rate control uses a short look-ahead window to collect some information about the sequence and is intended for applications where encoder latency is a critical factor. On the other hand, the two-pass rate control includes a first pass in which the statistics for the encoded sequence are collected. This information is then used in the second pass to improve the rate control performance at a cost of the encoding time increase.
 
-PSNR(YUV) BD-rate results of both rate control variants for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of the CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed using 8 threads and an Intra period of 1 second. The one-pass approach achieves BD-rate performance that is similar to that of the fixed QP encoding, while keeping the encoding runtime overhead low. The BD-rate performance of the two-pass version is sometimes even better than that of the fixed QP encoding. For both rate control variants, the computational overhead is decreasing as presets become slower due to the constant complexity of the look-ahead pass. The average bitrate deviation for the one-pass approach is around 2%, while in the two-pass case it is around 0.7%.
+PSNR<sub>YUV</sub> BD-rate results of both rate control variants for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of the CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed using 8 threads and an Intra period of 1 second. The one-pass approach achieves BD-rate performance that is similar to that of the fixed QP encoding, while keeping the encoding runtime overhead low. The BD-rate performance of the two-pass version is sometimes even better than that of the fixed QP encoding. For both rate control variants, the computational overhead is decreasing as presets become slower due to the constant complexity of the look-ahead pass. The average bitrate deviation for the one-pass approach is around 2%, while in the two-pass case it is around 0.7%.
 
-_Table V: PSNR(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders were running with 8 threads and version 1.4.0._
+_Table V: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders were running with 8 threads and version 1.4.0._
 
 <table>
   <tr>
@@ -262,9 +262,9 @@ _Table V: PSNR(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate
   </tr>
   <tr>
     <td><strong>Preset</strong></td>
-    <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP</td>
+    <td>PSNR<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP</td>
     <td>Encoding<br />Time vs.<br />Fixed QP</td>
-    <td>PSNR(YUV)<br />BD-rate vs.<br />Fixed QP</td>
+    <td>PSNR<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP</td>
     <td>Encoding<br />Time vs.<br />Fixed QP</td>
   </tr>
   <tr>
@@ -304,9 +304,9 @@ _Table V: PSNR(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate
   </tr>
 </table>
 
-For improved perceived video quality, the rate control can be used in combination with the PQPA method introduced above. The MS-SSIM(YUV) BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA are shown in _Table VI_. The results are similar to the results shown in _Table V_.
+For improved perceived video quality, the rate control can be used in combination with the PQPA method introduced above. The MS-SSIM<sub>YUV</sub> BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA are shown in _Table VI_. The results are similar to the results shown in _Table V_.
 
-_Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads and version 1.4.0._
+_Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads and version 1.4.0._
 
 <table>
   <tr>
@@ -320,9 +320,9 @@ _Table VI: MS-SSIM(YUV) BD-rate and relative encoding runtime for 1- and 2-pass 
   </tr>
   <tr>
     <td><strong>Preset</strong></td>
-    <td>MS-SSIM(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
+    <td>MS-SSIM<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
     <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
-    <td>MS-SSIM(YUV)<br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
+    <td>MS-SSIM<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
     <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
   </tr>
   <tr>
