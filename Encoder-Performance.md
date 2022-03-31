@@ -362,6 +362,123 @@ _Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- an
   </tr>
 </table>
 
+
+To test the rate control in conditions that correspond to the real-world use cases, experiments were conducted with the intra period size of approximately 4 seconds. The results for the rate control without and with PQPA are shown in _Table VII_ and _Table VIII_. The results are similar to the results for the intra period length of 1 second in _Table V_ and _Table VI_. This confirms the robustness of the rate control methods in VVenC.
+
+_Table VII: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets with intra period size 4 seconds. Encoders were running with 8 threads and version 1.4.0._
+
+<table>
+  <tr>
+    <td></td>
+    <td colspan="6" align="center" valign="center"><strong>HD4K</strong></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td colspan="2" align="center" valign="center"><strong>1-pass RC</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>2-pass RC</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Preset</strong></td>
+    <td>PSNR<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP</td>
+    <td>Encoding<br />Time vs.<br />Fixed QP</td>
+    <td>PSNR<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP</td>
+    <td>Encoding<br />Time vs.<br />Fixed QP</td>
+  </tr>
+  <tr>
+    <td><strong>faster</strong></td>
+    <td align="right">0.81% </td>
+    <td align="right">126%</td>
+    <td align="right">-0.88%</td>
+    <td align="right">144%</td>
+  </tr>
+  <tr>
+    <td><strong>fast</strong></td>
+    <td align="right">1.29%</td>
+    <td align="right">126%</td>
+    <td align="right">-0.07%</td>
+    <td align="right">129%</td>
+  </tr>
+  <tr>
+    <td><strong>medium</strong></td>
+    <td align="right">1.80%</td>
+    <td align="right">104%</td>
+    <td align="right">0.49%</td>
+    <td align="right">111%</td>
+  </tr>
+  <tr>
+    <td><strong>slow</strong></td>
+    <td align="right">1.33%</td>
+    <td align="right">100%</td>
+    <td align="right">0.73%</td>
+    <td align="right">106%</td>
+  </tr>
+  <tr>
+    <td><strong>slower</strong></td>
+    <td align="right">1.07%</td>
+    <td align="right">97%</td>
+    <td align="right">0.83%</td>
+    <td align="right">103%</td>
+  </tr>
+</table>
+
+For improved perceived video quality, the rate control can be used in combination with the PQPA method introduced above. The MS-SSIM<sub>YUV</sub> BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA for 4 seconds intra period are shown in _Table VIII_. The results are similar to the results shown in _Table VII_.
+
+_Table VIII: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets with intra period size 4 seconds. Encoders were running with 8 threads and version 1.4.0._
+
+<table>
+  <tr>
+    <td></td>
+    <td colspan="6" align="center" valign="center"><strong>HD4K</strong></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td colspan="2" align="center" valign="center"><strong>1-pass RC</strong></td>
+    <td colspan="2" align="center" valign="center"><strong>2-pass RC</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Preset</strong></td>
+    <td>MS-SSIM<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
+    <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
+    <td>MS-SSIM<sub>YUV</sub><br />BD-rate vs.<br />Fixed QP<br />with QPA</td>
+    <td>Encoding<br />Time vs.<br />Fixed QP<br />with QPA</td>
+  </tr>
+  <tr>
+    <td><strong>faster</strong></td>
+    <td align="right">2.80% </td>
+    <td align="right">127%</td>
+    <td align="right">-1.14%</td>
+    <td align="right">144%</td>
+  </tr>
+  <tr>
+    <td><strong>fast</strong></td>
+    <td align="right">2.53%</td>
+    <td align="right">127%</td>
+    <td align="right">-0.03%</td>
+    <td align="right">133%</td>
+  </tr>
+  <tr>
+    <td><strong>medium</strong></td>
+    <td align="right">2.80%</td>
+    <td align="right">127%</td>
+    <td align="right">0.66%</td>
+    <td align="right">112%</td>
+  </tr>
+  <tr>
+    <td><strong>slow</strong></td>
+    <td align="right">3.29%</td>
+    <td align="right">101%</td>
+    <td align="right">0.75%</td>
+    <td align="right">105%</td>
+  </tr>
+  <tr>
+    <td><strong>slower</strong></td>
+    <td align="right">3.05%</td>
+    <td align="right">101%</td>
+    <td align="right">0.62%</td>
+    <td align="right">100%</td>
+  </tr>
+</table>
+
 # References
 * <a name="ref10">[10]</a> F. Bossen, X. Li, V. Seregin, K. Sharman, and K. Sühring, “VTM and HM common test conditions and software reference configurations for SDR 4:2:0 10-bit video,” Doc. JVET-Y2010 of Joint Video Experts Team (JVET), Feb. 2022. [Online]. Available: https://www.jvet-experts.org/doc_end_user/current_document.php?id=11471
 * <a name="ref11">[11]</a> G. Bjøntegaard, “Improvement of BD-PSNR Model,” Doc. VCEG-AI11 of ITU-T SG16/Q6, Berlin, Germany, July 2008. [Online]. Available: http://wftp3.itu.int/av-arch/video-site/0807_Ber/
