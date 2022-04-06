@@ -27,7 +27,7 @@ With the faster preset and multi-threading the BD-rate gain over HM is still app
 As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 33.3%, which is close to the slower preset and VTM CTC, but in comparison to VTM-15.0 the encoder runs 210x faster for HD4K sequences. Compared to HM-16.24 this is an encoder runtime
 speedup of 29x. A summary of all results is shown in _Table III_.
 
-_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences._
+_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences, for VVenC v1.4.0._
 
 <table>
   <tr>
@@ -145,7 +145,7 @@ _Figure 4: MS-SSIM<sub>YUV</sub> BD-rate gain and encoder runtime in comparison 
 A summary of the MS-SSIM<sub>YUV</sub> results for PQPA is shown in _Table IV_.
 
 _Table IV: MS-SSIM<sub>YUV</sub> BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
-for VVenC with perceptually optimized QPA enabled._
+for VVenC v1.4.0 with perceptually optimized QPA enabled._
 
 <table>
   <tr>
