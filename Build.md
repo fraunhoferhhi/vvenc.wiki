@@ -41,7 +41,7 @@ To build the VVenC encoder applications open a terminal and change into the proj
 `sudo make install-prefix=/usr/local install`
 
 * create dynamically linked release version and install to default system location '/usr/local'):  
-`sudo make install-release-shared install-prefix=/usr/local install `
+`sudo make install-release-shared install-prefix=/usr/local `
 
 * clean all build files:  
 `make realclean`
