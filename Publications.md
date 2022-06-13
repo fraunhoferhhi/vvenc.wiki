@@ -4,7 +4,7 @@ For general referencing of VVenC, please use:
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
-* A. Wieckowski, J. Brandenburg, B. Bross and D. Marpe, "VVC Search Space Analysis Including an Open, Optimized Implementation," in IEEE Transactions on Consumer Electronics, vol. 68, no. 2, pp. 127-138, May 2022, doi: 10.1109/TCE.2022.3148813.
+* A. Wieckowski, J. Brandenburg, B. Bross and D. Marpe, "**VVC Search Space Analysis Including an Open, Optimized Implementation**," in IEEE Transactions on Consumer Electronics, vol. 68, no. 2, pp. 127-138, May 2022, doi: 10.1109/TCE.2022.3148813.
 
 * A. Wieckowski, G. Hege, C. Lehmann, B. Bross, D. Marpe, C. Feldmann, and M. Smole, "**VVC in the cloud and browser playback: It works**," 1st Conference on Mile-High Video (MHV '22), Denver, CO, USA, ACM, March 2022, pp. 19–24. doi: 10.1145/3510450.3517305.
 
