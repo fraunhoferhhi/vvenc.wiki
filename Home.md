@@ -22,7 +22,7 @@ Bit-streams encoded with VVenC can be decoded by any VVC standard compliant deco
 ### Features at a glance
 
 * Easy to use encoder implementation with five predefined quality/speed presets.
-* Optimized VVC encoder providing speedups between 17x and 1300x over VTM-15.0 for HD and UHD test sequences depending on the chosen quality/speed preset.
+* Optimized VVC encoder providing speedups between 17x and 1300x over VTM-16.0 for HD and UHD test sequences depending on the chosen quality/speed preset.
 * Perceptual optimization to improve subjective video quality.
 * Frame-level rate control supporting VBR encoding.
 * Expert mode encoder interface available, allowing fine-grained control of the encoding process.
