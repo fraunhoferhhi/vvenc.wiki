@@ -139,12 +139,12 @@ const int auSizeScale = vvenccfg.m_internChromaFormat <= VVENC_CHROMA_420 ? 2 : 
 vvenc_accessUnit_alloc_payload( au, auSizeScale * params.m_SourceWidth * params.m_SourceHeight + 1024 );
 ```
 
-4. initialize encoder pass (only needed if 2-pass rate control is used, otherwise done internally )
+4.	Initialize encoder pass (only needed if 2-pass rate control is used, otherwise done internally )
 ```cpp
 vvenc_init_pass( encoder, pass, statsfilename );
 ```
 
-5. set the yuv input packet
+5.	Set the yuv input packet
 ```cpp
 yuvbuf.planes[0].ptr = (int16_t*)frame->data[0];
 yuvbuf.planes[1].ptr = (int16_t*)frame->data[1];
