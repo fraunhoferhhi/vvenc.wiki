@@ -20,13 +20,13 @@ servers with Intel Xeon processors E5-2697A v4 @2.6GHz.
 
 The PSNR<sub>YUV</sub> BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown in _Figure 1_. PSNR<sub>YUV</sub> BD-rate represents the approximate average bit-rate savings between two encoders for the same objective quality (as quantified by _PSNR<sub>YUV</sub>_ above). Here lower values mean larger bit-rate savings with respect to the HM-16.24 anchor. Please note the logarithmic scale of the relative encoder runtime in comparison to HM-16.24.
 
-With the slower preset and multi-threading enabled the BD-rate gain of VVenC over HM is similar to VTM-16.0 common test conditions (CTC), but a speedup of more than 17x for HD4K sequences is achieved over VTM.  
+With the slower preset and multi-threading enabled the BD-rate gain of VVenC over HM is similar to VTM-17.2 common test conditions (CTC), but a speedup of more than 18x for HD4K sequences is achieved over VTM.  
 
-With the faster preset and multi-threading the BD-rate gain over HM is still approx. 11.5%, with a speedup of more than 1300x for HD4K over VTM-16.0. Comparing the runtime with HM gives a speedup of around 200x.  
+With the faster preset and multi-threading the BD-rate gain over HM is still approx. 12.3%, with a speedup of more than 1500x for HD4K over VTM-17.2. Comparing the runtime with HM gives a speedup of around 230x.  
 
-As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 33.6%, which is close to the slower preset and VTM CTC, but in comparison to VTM-16.0 the encoder runs 220x faster for HD4K sequences. Compared to HM-16.24 this is an encoder runtime speedup of 32x. A summary of all results is shown in _Table III_.
+As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 33.5%, which is close to the slower preset and VTM CTC, but in comparison to VTM-17.2 the encoder runs 240x faster for HD4K sequences. Compared to HM-16.24 this is an encoder runtime speedup of 38x. A summary of all results is shown in _Table III_.
 
-_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences, for VVenC v1.5.0._
+_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences, for VVenC v1.6.0._
 
 <table>
   <tr>
@@ -49,75 +49,75 @@ _Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder sp
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">-9.1%</td>
-    <td align="right">180x</td>
-    <td align="right">1200x </td>
-    <td align="right">-13.5%</td>
-    <td align="right">220x</td>
-    <td align="right">1400x</td>
-    <td align="right">-11.5%</td>
-    <td align="right">200x</td>
-    <td align="right">1300x</td>
+    <td align="right">-9.8%</td>
+    <td align="right">210x</td>
+    <td align="right">1400x </td>
+    <td align="right">-14.3%</td>
+    <td align="right">250x</td>
+    <td align="right">1500x</td>
+    <td align="right">-12.3%</td>
+    <td align="right">230x</td>
+    <td align="right">1500x</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
     <td align="right">-22,4%</td>
-    <td align="right">100x</td>
-    <td align="right">690x </td>
-    <td align="right">-24.6%</td>
-    <td align="right">120x</td>
-    <td align="right">770x</td>
-    <td align="right">-23.6%</td>
-    <td align="right">120x</td>
-    <td align="right">730x</td>
+    <td align="right">130x</td>
+    <td align="right">750x </td>
+    <td align="right">-24.9%</td>
+    <td align="right">140x</td>
+    <td align="right">860x</td>
+    <td align="right">-23.8%</td>
+    <td align="right">130x</td>
+    <td align="right">810x</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">-32.0%</td>
-    <td align="right">27x</td>
-    <td align="right">200x </td>
-    <td align="right">-34.9%</td>
-    <td align="right">36x</td>
-    <td align="right">250x</td>
-    <td align="right">-33.6%</td>
+    <td align="right">-31.9%</td>
     <td align="right">32x</td>
-    <td align="right">220x</td>
+    <td align="right">220x </td>
+    <td align="right">-34.9%</td>
+    <td align="right">43x</td>
+    <td align="right">270x</td>
+    <td align="right">-33.5%</td>
+    <td align="right">38x</td>
+    <td align="right">240x</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">-35.4%</td>
-    <td align="right">9.4x</td>
-    <td align="right">61x</td>
-    <td align="right">-38.1%</td>
-    <td align="right">13x</td>
-    <td align="right">84x</td>
-    <td align="right">-36.8%</td>
-    <td align="right">11x</td>
-    <td align="right">73x</td>
+    <td align="right">-35.7%</td>
+    <td align="right">9.7x</td>
+    <td align="right">65x</td>
+    <td align="right">-38.3%</td>
+    <td align="right">14x</td>
+    <td align="right">88x</td>
+    <td align="right">-37.1%</td>
+    <td align="right">12x</td>
+    <td align="right">77x</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">-38.9%</td>
-    <td align="right">2.0x</td>
-    <td align="right">13x </td>
+    <td align="right">-39.0%</td>
+    <td align="right">2.4x</td>
+    <td align="right">16x </td>
     <td align="right">-41.6%</td>
+    <td align="right">3.3x</td>
+    <td align="right">21x</td>
+    <td align="right">-40.4%</td>
     <td align="right">2.8x</td>
     <td align="right">18x</td>
-    <td align="right">-40.4%</td>
-    <td align="right">2.4x</td>
-    <td align="right">15x</td>
   </tr>
 </table>
 
-![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.5.png)
+![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.6.png)
 
-_Figure 1: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-16.0). Results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>_
+_Figure 1: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime for VVenC in comparison to HM-16.24 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-16.24 and VTM-17.2). Results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>_
 
-Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-source encoder x265 v3.4 at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
+Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-source encoder x265 v3.5 at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
 
 `--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
-![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.5.0.png)
+![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0.png)
 
 _Figure 2: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime in comparison to HM-16.24 for VVenC and x265 running with 8 threads. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>._
 
@@ -129,22 +129,22 @@ To improve the perceived (subjective) coding quality, VVenC supports a low-compl
 In _Figure 3_ the MS-SSIM<sub>YUV</sub> BD-rate gain of VVenC over the HEVC test model reference software HM-16.24 is shown (lower is better). For VTM simulation, JVET's common test conditions CTC with additional PQPA are used (**--PerceptQPA=1**). With PQPA enabled, the speedups achieved over HM and VTM are similar to the Non-PQPA results presented in the previous section. This demonstrates
 the low-complexity nature of the PQPA algorithm. Also, the MS-SSIM<sub>YUV</sub> based BD-rates show that additional bit-rate reduction can be achieved. Especially for the slower preset, an MS-SSIM BD-rate gain of more than 4% over VTM CTC without PQPA is realized. We recommend using the medium preset with multi-threading and PQPA enabled as a good tradeoff between encoder runtime and resulting perceived video quality. A summary of the MS-SSIM<sub>YUV</sub> results for PQPA is shown in _Table IV_.
 
-![VVenC MT QPA preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.5_qpa.png)
+![VVenC MT QPA preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.6_qpa.png)
 
-_Figure 3: MS-SSIM YUV BD-rate gain and encoder runtime in comparison to HM-16.24 for VTM and VVenC with perceptually optimized quantization parameter adaptation enabled for HD4K sequences (MCTF enabled for HM-16.24 and VTM-16.0). VVenC results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM<sub>YUV</sub>._
+_Figure 3: MS-SSIM YUV BD-rate gain and encoder runtime in comparison to HM-16.24 for VTM and VVenC with perceptually optimized quantization parameter adaptation enabled for HD4K sequences (MCTF enabled for HM-16.24 and VTM-17.2). VVenC results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM<sub>YUV</sub>._
 
-Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-source encoder x265 v3.4 tuned for SSIM at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
+Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-source encoder x265 v3.5 tuned for SSIM at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
 
 `--preset {0,1,2,3,…,9} --tune ssim --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
-![VVenC MT QPA](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.5.0_qpa.png)
+![VVenC MT QPA](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0_qpa.png)
 
 _Figure 4: MS-SSIM<sub>YUV</sub> BD-rate gain and encoder runtime in comparison to HM-16.24 for VVenC with QPA enabled and x265 with --tune=ssim. Both VVenC and x265 are running with 8 threads. Lower YUV MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM<sub>YUV</sub>._
 
 A summary of the MS-SSIM<sub>YUV</sub> results for PQPA is shown in _Table IV_.
 
 _Table IV: MS-SSIM<sub>YUV</sub> BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
-for VVenC v1.4.0 with perceptually optimized QPA enabled._
+for VVenC v1.6.0 with perceptually optimized QPA enabled._
 
 <table>
   <tr>
@@ -167,63 +167,63 @@ for VVenC v1.4.0 with perceptually optimized QPA enabled._
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">-18.1%</td>
-    <td align="right">180x</td>
-    <td align="right">1200x</td>
-    <td align="right">-16.7%</td>
-    <td align="right">210x</td>
-    <td align="right">1500x</td>
-    <td align="right">-17.4%</td>
+    <td align="right">-19.1%</td>
     <td align="right">200x</td>
     <td align="right">1400x</td>
+    <td align="right">-18.0%</td>
+    <td align="right">250x</td>
+    <td align="right">1700x</td>
+    <td align="right">-18.6%</td>
+    <td align="right">230x</td>
+    <td align="right">1600x</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">-30.3%</td>
-    <td align="right">100x</td>
-    <td align="right">710x</td>
-    <td align="right">-29.2%</td>
+    <td align="right">-30.8%</td>
+    <td align="right">110x</td>
+    <td align="right">800x</td>
+    <td align="right">-29.5%</td>
+    <td align="right">130x</td>
+    <td align="right">940x</td>
+    <td align="right">-30.1%</td>
     <td align="right">120x</td>
     <td align="right">870x</td>
-    <td align="right">-29.6%</td>
-    <td align="right">110x</td>
-    <td align="right">790x</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">-37.0%</td>
-    <td align="right">26x</td>
-    <td align="right">200x</td>
-    <td align="right">-38.1%</td>
-    <td align="right">34x</td>
-    <td align="right">270x</td>
-    <td align="right">-37.6%</td>
-    <td align="right">30x</td>
-    <td align="right">240x</td>
+    <td align="right">-37.3%</td>
+    <td align="right">31x</td>
+    <td align="right">220x</td>
+    <td align="right">-38.3%</td>
+    <td align="right">42x</td>
+    <td align="right">290x</td>
+    <td align="right">-37.8%</td>
+    <td align="right">37x</td>
+    <td align="right">260x</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">-40.1%</td>
-    <td align="right">9.3x</td>
-    <td align="right">64x</td>
-    <td align="right">-41.2%</td>
-    <td align="right">13x</td>
-    <td align="right">92x</td>
-    <td align="right">-40.7%</td>
-    <td align="right">11x</td>
-    <td align="right">78x</td>
+    <td align="right">-40.5%</td>
+    <td align="right">9.8x</td>
+    <td align="right">69x</td>
+    <td align="right">-41.6%</td>
+    <td align="right">14x</td>
+    <td align="right">96x</td>
+    <td align="right">-41.1%</td>
+    <td align="right">12x</td>
+    <td align="right">83x</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">-42.8%</td>
-    <td align="right">2.1x</td>
-    <td align="right">14x</td>
-    <td align="right">-44.4%</td>
-    <td align="right">2.7x</td>
-    <td align="right">19x</td>
-    <td align="right">-43.7%</td>
-    <td align="right">2.4x</td>
-    <td align="right">17x</td>
+    <td align="right">-43.1%</td>
+    <td align="right">2.3x</td>
+    <td align="right">16x</td>
+    <td align="right">-44.5%</td>
+    <td align="right">3.3x</td>
+    <td align="right">23x</td>
+    <td align="right">-43.9%</td>
+    <td align="right">2.8x</td>
+    <td align="right">20x</td>
   </tr>
 </table>
 
