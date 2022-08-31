@@ -85,7 +85,6 @@ The export mode encoder (**vvencFFapp**) can be used in the same manner as the s
 | --qpa \<int\>               | 1                     | --PerceptQPA,-qpa \<int\> | 0 
 | --refreshtype,-rt \<str\>   | cra                   | --DecodingRefreshType \<str\> | cra
 | --refreshsec,rs \<int\>     | 1                     | --RefreshSec \<int\>       | 1
-| --gopsize,-g \<int\>        | 32                    | --GOPSize \<int\>         | 32
 | --threads,-t \<int\>        | size >= 1280x720: <br> 8, else: 4 | --Threads,-t \<int\>    | 0
 | --hdr \<str\>              | off                    | --Hdr \<str\>            | off
 | --profile \<str\>          | auto                   | --Profile \<str\>        | auto
