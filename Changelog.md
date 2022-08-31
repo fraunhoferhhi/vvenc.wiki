@@ -1,6 +1,25 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# v1.6
+* Speedups: 15% for faster, fast, medium, slower; 6% for slow
+* Improvements to rate control stability, especially for single pass and high rates
+* Various improvements, cleanups and fixes
+
+# v1.5
+* Speedups and improvements: 
+  * faster: 10% speedup, 1.3% BD-rate gain
+  * fast  : 12% speedup, 1.3% BD-rate gain
+  * medium: 11% speedup
+  * slow  :  8% speedup
+  * slower:  6% speedup
+* Improvements to rate control stability, mostly regarding to noisy input and scene changes
+* Allowing arbitrary intra periods (not required to be multiples of the GOP size)
+* Added a low-decoding-energy configuration roughly matching the medium preset
+* Portability fixyed
+* Multi-threading improvements
+* Memory reduction
+
 # v1.4.0
 * White paper: please refer to this wiki
 * Changed license to unmodified Clear BSD
