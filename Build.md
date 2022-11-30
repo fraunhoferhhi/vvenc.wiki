@@ -115,3 +115,8 @@ cmake -S . -B build/release-static -DCMAKE_VERBOSE_MAKEFILE=ON -DVVENC_ENABLE_LI
 ## nlohmann/json: JSON for Modern C++
 JSON serialization is used for writing / reading rate control statistics.  
 The external library is available under MIT license at [https://github.com/nlohmann/json](https://github.com/nlohmann/json).  Please see [LICENSE.MIT](https://github.com/fraunhoferhhi/vvenc/blob/master/thirdparty/nlohmann_json/LICENSE.MIT) for the terms of use of the contents of this library.
+
+## SIMDe
+SIMDe is a fast and portable implementation of [SIMD intrinsics](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) on hardware which doesn't natively support them, such as calling [SSE](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions) functions on [ARM](https://en.wikipedia.org/wiki/ARM_architecture).  
+The external library is available under MIT license at [https://github.com/simd-everywhere/simde](https://github.com/simd-everywhere/simde).
+Please see [COPYING](https://github.com/simd-everywhere/simde/blob/master/COPYING) for the terms of use of the contents of this library.
