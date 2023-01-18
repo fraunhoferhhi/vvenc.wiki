@@ -1,4 +1,4 @@
-Currently there is no official support for VVC in FFmpeg at all.
+Currently there is no official support for VVC in FFmpeg at all.  
 But since there are already some patches submitted it is possible to patch FFmpeg.
 
 The submitted patch series 'Add support for H266/VVC' is available at  
