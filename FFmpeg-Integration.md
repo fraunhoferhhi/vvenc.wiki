@@ -42,11 +42,39 @@ Follow the guide given in the Media Autobuild Suite to build FFmpeg.
 * `cd media-autobuild_suite`  
 2. Patch media-autobuild_suite to enable ffmpeg with vvc support  
 *  Open the file `media-autobuild_suite/build/media-suite_compile.sh` in your favorite Editor
-* Search for line:  
-`do_changeFFmpegConfig "$license"`  
+* Search for line `lib/cmake/vvenc/vvencConfig.cmake)`:
+```sh
+if [[ $bits = 64bit && $vvenc = y ]] &&
+     do_vcs "$SOURCE_REPO_LIBVVENC"; then
+ # vvenc implementation
+fi
+```
+*  change the line `fi` to following code:
+```sh
+else
+    pc_exists libvvenc || do_removeOption "--enable-libvvenc"
+fi
+```
+* Search for line `lib/cmake/vvdec/vvdecConfig.cmake)`:
+```sh
+if [[ $bits = 64bit && $vvdec= y ]] &&
+     do_vcs "$SOURCE_REPO_LIBVVDEC"; then
+ # vvdecimplementation
+fi
+```
+*  change the line `fi` to following code:
+```sh
+else
+    pc_exists libvvdec || do_removeOption "--enable-libvvdec"
+fi
+```
+* Search for line `do_changeFFmpegConfig`:  
+```sh
+do_changeFFmpegConfig "$license"
+```
 * Go into next line and insert the following code:  
 ```sh
-if [[ $bits = 64bit && $vvenc = y && $vvdec = y ]]; then
+if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
     do_patch "https://patchwork.ffmpeg.org/series/8138/mbox/" am  ||
     do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
