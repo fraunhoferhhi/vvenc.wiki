@@ -132,6 +132,94 @@ Run FFmpeg full help to see available options
 `     main            0            E..V....... main`  
 `     high            1            E..V....... high`  
 
+# Usage
+
+## Basic 
+
+* Encode a RAW video file with VVenC into mp4:  
+`ffmpeg -f rawvideo -vcodec rawvideo -s 1920x1080 -framerate 25 -pix_fmt yuv420p -i file_1080p_25Hz_420_8bit.yuv -an -vcodec vvc output.mp4`
+
+* Encode with VVenC by using a preset and bitrate:  
+`ffmpeg -i <input> -c:v vvc -b:v 2600k -preset faster <output>`
+> available presets: faster,fast,medium,slow,slower
+
+* Set thread count (default: auto detection)  
+`ffmpeg -i <input> -an -vcodec vvc -threads 6 <output>`
+
+## Encoder specific parameter (vvenc-params)
+
+* Set any available VVenC parameter via -vvenc-params (separated by :) e.g.  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "bitrate=1M:passes=2:pass=1" <output>`
+
+* Combines command with all available VVenC options:  
+`ffmpeg -i <input> -an -vcodec vvc -b:v 2M -subjopt 0 -period 2 -preset medium -vvenc-params "passes=2:pass=1" <output>`
+
+### Special options via vvenc-params
+* using low decoder energy preset (preset must be set to medium)  
+`ffmpeg -i <input> -an -vcodec vvc -preset medium -vvenc-params "DeblockLastTLayers=1:MaxMTTDepth=2:MaxMTTDepthI=3:ALFSpeed=1:BCW=2:BIO=0:DMVR=0:ISP=0:LFNST=0:LMCSEnable=0:MIP=0:FastMIP=0:SAO=0:SbTMVP=0:SMVD=0" <output>`
+
+## Rate control (VBR mode)
+
+* Set target bitrate (VBR mode) (default: 200kbit/s)  
+`ffmpeg -i <input> -an -vcodec vvc -b:v 2000k <output>`  
+`ffmpeg -i <input> -an -vcodec vvc -b:v 2M <output>`
+
+* Set 2-pass encoding (default: single pass)  
+1. run 1st pass:  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M <output>`  
+1. run 2nd pass:  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>` 
+
+> rcstatsfile defines a json files where the statistics of the 1st pass are written to.  
+> If not given a default statsfile 'vvenc-rcstats.json' is used.  
+> Be aware to use  unique statfiles when running several ffmpeg instances!  
+> If they are not unique all instances writes into the same file which leads to encoder failures  
+
+* Set fix qp mode (default: off)  
+`ffmpeg -i <input> -an -vcodec vvc -b:v 0 -qp 25 <output>`
+
+## PSNR vs VMAF based encoding
+
+The parameter -subjopt is enabled per default.  
+That means the encoder will perform for better subjective quality and better VMAF results.  
+When this setting is disabled the encoder performs for better PSRN results.  
+
+* Disable perceptual optimization for better PSNR ( default: enabled )  
+`ffmpeg -i <input> -an -vcodec vvc -subjopt 0 <output>`
+
+## Intra Period (also known as GOP or keyframe interval) and decoding refresh types
+
+* Set intra period (keyframe interval) to 2 seconds ( default: 1sec )  
+`ffmpeg -i <input> -an -vcodec vvc -period 2 <output>`
+
+* Set intra period (keyframe interval) in frames to 64  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "intraperiod=64" <output>`
+
+* Set decoding refreshtype ( idr,cra,idr2,cra_cre, default: cra )  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "decodingrefreshtype=idr" <output>`  
+> idr : closed GOP  
+> cra : open GOP  
+> cra_cre : open GOP for streaming  
+
+## HDR and SDR signalization for RAW input
+* signalization is only needed when input does not contain specific information
+* signalizing SDR bt709: `-vvenc-params "Sdr=sdr"` ( BT.2020 `-vvenc-params "Sdr=sdr_2020"`)
+* signalizing HDR10/PQ : `-vvenc-params "Hdr=pq"`  ( BT.2020 `-vvenc-params "Hdr=pq_2020"`)
+* signalizing HLG      : `-vvenc-params "Hdr=hlg"` (BT.2020: `-vvenc-params "Hdr=hlg_2020"`)
+
+## Special Encoding options
+
+* Tile encoding for faster multithreading when using more than 8 threads  
+`ffmpeg -i <input> -an -vcodec vvc -threads 16 -vvenc-params "wavefrontsynchro=1:tiles=2x2" <output>`  
+
+## Transcoding 
+
+* Transcode Transport stream file with VVC into ISOBMFF file format:  
+`ffmpeg -i input.ts -an -vcodec vvc output.mp4`
+
+* Extract RAW ES from mp4:  
+`ffmpeg -i input.mp4 -an -vcodec copy -bsf vvc_mp4toannexb output.266`
+
 # Disclaimer
 This installation guide will only work as long as the patch series can be merged with the FFmpeg master.  
 The used patchset is an community submitted patch and not merged into the master nor checked by the developer team.  
