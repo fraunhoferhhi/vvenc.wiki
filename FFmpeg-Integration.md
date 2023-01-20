@@ -178,13 +178,13 @@ Run FFmpeg full help to see available options
 * Set fix qp mode (default: off)  
 `ffmpeg -i <input> -an -vcodec vvc -b:v 0 -qp 25 <output>`
 
-## PSNR vs VMAF based encoding
+## PSNR based encoding
 
-The parameter -subjopt is enabled per default.  
-That means the encoder will perform for better subjective quality and better VMAF results.  
-When this setting is disabled the encoder performs for better PSRN results.  
+The parameter -subjopt for better perceptual quality is enabled per default.  
+That means the encoder will perform for better subjective quality and better MS-SSIM results.  
+When this setting is disabled the encoder performs for better PSRN and VMAF results.  
 
-* Disable perceptual optimization for better PSNR ( default: enabled )  
+* Disable perceptual optimization for better PSNR and VMAF ( default: enabled )  
 `ffmpeg -i <input> -an -vcodec vvc -subjopt 0 <output>`
 
 ## Intra Period (also known as GOP or keyframe interval) and decoding refresh types
