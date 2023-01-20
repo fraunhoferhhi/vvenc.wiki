@@ -202,10 +202,10 @@ When this setting is disabled the encoder performs for better PSRN results.
 > cra_cre : open GOP for streaming  
 
 ## HDR and SDR signalization for RAW input
-* signalization is only needed when input does not contain specific information
-* signalizing SDR bt709: `-vvenc-params "Sdr=sdr"` ( BT.2020 `-vvenc-params "Sdr=sdr_2020"`)
-* signalizing HDR10/PQ : `-vvenc-params "Hdr=pq"`  ( BT.2020 `-vvenc-params "Hdr=pq_2020"`)
-* signalizing HLG      : `-vvenc-params "Hdr=hlg"` (BT.2020: `-vvenc-params "Hdr=hlg_2020"`)
+* signalization is only needed when input does not contain specific information  
+* signalizing SDR BT.709: `-vvenc-params "Sdr=sdr"` ( BT.2020 `-vvenc-params "Sdr=sdr_2020"`)  
+* signalizing HDR10/PQ  : `-vvenc-params "Hdr=pq"`  ( BT.2020 `-vvenc-params "Hdr=pq_2020"`)  
+* signalizing HLG       : `-vvenc-params "Hdr=hlg"` (BT.2020: `-vvenc-params "Hdr=hlg_2020"`)  
 
 ## Special Encoding options
 
