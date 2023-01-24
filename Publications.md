@@ -4,6 +4,12 @@ For general referencing of VVenC, please use:
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
+* V. George et al., "**Efficient Multi-Threading Strategies in VVenC, an Open and Optimized VVC Encoder Implementation**," 2022 IEEE International Symposium on Multimedia (ISM), Italy, 2022, pp. 18-25, doi: 10.1109/ISM55400.2022.00009.
+
+* C. R. Helmrich et al., "**A Scene Change and Noise Aware Rate Control Method for VVenC, An Open VVC Encoder Implementation**," 2022 Picture Coding Symposium (PCS), San Jose, CA, USA, 2022, pp. 241-245, doi: 10.1109/PCS56426.2022.10018041.
+
+* A. Wieckowski, T. Hinz, C. R. Helmrich, B. Bross and D. Marpe, "**An Optimized Temporal Filter Implementation for Practical Applications**," 2022 Picture Coding Symposium (PCS), San Jose, CA, USA, 2022, pp. 247-251, doi: 10.1109/PCS56426.2022.10018056.
+
 * M. Kränzler et al., "**Optimized Decoding-Energy-Aware Encoding In Practical VVC Implementations**," 2022 IEEE International Conference on Image Processing (ICIP), 2022, pp. 1536-1540, doi: 10.1109/ICIP46576.2022.9897896.
 
 * A. Wieckowski, J. Brandenburg, B. Bross and D. Marpe, "**VVC Search Space Analysis Including an Open, Optimized Implementation**," in IEEE Transactions on Consumer Electronics, vol. 68, no. 2, pp. 127-138, May 2022, doi: 10.1109/TCE.2022.3148813.
