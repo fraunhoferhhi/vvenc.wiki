@@ -18,14 +18,16 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 2. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
-3. Patch FFmpeg with the downloaded patch file for VVC support  
+3. switch to latest working ffmpeg version (patch cannot be applied on master anymore)
+* `git checkout 9d5e66942c`
+4. Patch FFmpeg with the downloaded patch file for VVC support  
 * `git apply --check ../Add-support-for-H266-VVC.patch`  
 * `git apply ../Add-support-for-H266-VVC.patch`  
-4. Configure and build FFmpeg  
+5. Configure and build FFmpeg  
 * `./configure  --enable-pthreads --enable-pic --arch=amd64 --enable-libvvdec --enable-libvvenc`  
   * Add more options to your configure command to enable all needed tools and codecs
 * `make`  
-5. Install ffmpeg (optional step)  
+6. Install ffmpeg (optional step)  
 * `sudo make install`  
 
 # MacOS
