@@ -171,14 +171,21 @@ Run FFmpeg full help to see available options
 
 * Set 2-pass encoding (default: single pass)  
 1. run 1st pass:  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M <output>`  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M -f null /dev/null`  
 1. run 2nd pass:  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>` 
+`ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>` 
 
-> rcstatsfile defines a json files where the statistics of the 1st pass are written to.  
-> If not given a default statsfile 'vvenc-rcstats.json' is used.  
-> Be aware to use  unique statfiles when running several ffmpeg instances!  
-> If they are not unique all instances writes into the same file which leads to encoder failures  
+combined call:
+```sh
+ffmpeg -i <input> -an          -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M -f null /dev/null &&  
+ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>  
+```  
+
+> * rcstatsfile defines a json files where the statistics of the 1st pass are written to.  
+> * If not given a default statsfile 'vvenc-rcstats.json' is used.  
+> * Be aware to use  unique statfiles when running several ffmpeg instances!  
+> * If they are not unique all instances writes into the same file which leads to encoder failures  
+> * As first pass does not output anything, you can set a filename or `-f null /dev/null (windows: `-f null NUL`)
 
 * Set fix qp mode (default: off)  
 `ffmpeg -i <input> -an -vcodec vvc -b:v 0 -qp 25 <output>`
