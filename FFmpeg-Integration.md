@@ -18,7 +18,7 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 2. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
-3. switch to latest working ffmpeg version (patch cannot be applied on master anymore)
+3. Switch to latest working ffmpeg version (patch cannot be applied on master anymore)
 * `git checkout 9d5e66942c`
 4. Patch FFmpeg with the downloaded patch file for VVC support  
 * `git apply --check ../Add-support-for-H266-VVC.patch`  
