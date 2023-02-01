@@ -177,8 +177,8 @@ Run FFmpeg full help to see available options
 
 combined call:
 ```sh
-ffmpeg -i <input> -an          -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M -f null /dev/null &&  
-ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>  
+ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M -f null /dev/null &&  
+ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>  
 ```  
 
 > * rcstatsfile defines a json files where the statistics of the 1st pass are written to.  
