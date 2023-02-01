@@ -185,7 +185,7 @@ ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params passes=2:pass=2:rcstats
 > * If not given a default statsfile 'vvenc-rcstats.json' is used.  
 > * Be aware to use  unique statfiles when running several ffmpeg instances!  
 > * If they are not unique all instances writes into the same file which leads to encoder failures  
-> * As first pass does not output anything, you can set a filename or `-f null /dev/null (windows: `-f null NUL`)
+> * As first pass does not output anything, you can set a filename or `-f null /dev/null` (windows: `-f null NUL`)
 
 * Set fix qp mode (default: off)  
 `ffmpeg -i <input> -an -vcodec vvc -b:v 0 -qp 25 <output>`
