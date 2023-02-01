@@ -154,10 +154,10 @@ Run FFmpeg full help to see available options
 ## Encoder specific parameter (vvenc-params)
 
 * Set any available VVenC parameter via -vvenc-params (separated by :) e.g.  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "bitrate=1M:passes=2:pass=1" <output>`
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params bitrate=1M:passes=2:pass=1 <output>`
 
 * Combines command with all available VVenC options:  
-`ffmpeg -i <input> -an -vcodec vvc -b:v 2M -subjopt 0 -period 2 -preset medium -vvenc-params "passes=2:pass=1" <output>`
+`ffmpeg -i <input> -an -vcodec vvc -b:v 2M -subjopt 0 -period 2 -preset medium -vvenc-params passes=2:pass=1 <output>`
 
 ### Special options via vvenc-params
 * using low decoder energy preset (preset must be set to medium)  
@@ -171,14 +171,14 @@ Run FFmpeg full help to see available options
 
 * Set 2-pass encoding (default: single pass)  
 1. run 1st pass:  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M -f null /dev/null`  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params passes=2:pass=1:rcstatsfile=stats.json -b:v 2M -f null /dev/null`  
 1. run 2nd pass:  
-`ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>` 
+`ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params passes=2:pass=2:rcstatsfile=stats.json -b:v 2M <output>` 
 
 combined call:
 ```sh
-ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=1:rcstatsfile=stats.json" -b:v 2M -f null /dev/null &&  
-ffmpeg -i <input> -an -vcodec vvc -vvenc-params "passes=2:pass=2:rcstatsfile=stats.json" -b:v 2M <output>  
+ffmpeg -i <input> -an          -vcodec vvc -vvenc-params passes=2:pass=1:rcstatsfile=stats.json -b:v 2M -f null /dev/null &&  
+ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params passes=2:pass=2:rcstatsfile=stats.json -b:v 2M <output>  
 ```  
 
 > * rcstatsfile defines a json files where the statistics of the 1st pass are written to.  
@@ -205,7 +205,7 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 `ffmpeg -i <input> -an -vcodec vvc -period 2 <output>`
 
 * Set intra period (keyframe interval) in frames to 64  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "intraperiod=64" <output>`
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params intraperiod=64 <output>`
 
 * Set decoding refreshtype ( idr,cra,idr2,cra_cre, default: cra )  
 `ffmpeg -i <input> -an -vcodec vvc -vvenc-params "decodingrefreshtype=idr" <output>`  
@@ -215,14 +215,14 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 
 ## HDR and SDR signalization for RAW input
 * signalization is only needed when input does not contain specific information  
-* signalizing SDR BT.709: `-vvenc-params "Sdr=sdr"` ( BT.2020 `-vvenc-params "Sdr=sdr_2020"`)  
-* signalizing HDR10/PQ  : `-vvenc-params "Hdr=pq"`  ( BT.2020 `-vvenc-params "Hdr=pq_2020"`)  
-* signalizing HLG       : `-vvenc-params "Hdr=hlg"` (BT.2020: `-vvenc-params "Hdr=hlg_2020"`)  
+* signalizing SDR BT.709: `-vvenc-params Sdr=sdr` ( BT.2020 `-vvenc-params Sdr=sdr_2020`)  
+* signalizing HDR10/PQ  : `-vvenc-params Hdr=pq`  ( BT.2020 `-vvenc-params Hdr=pq_2020`)  
+* signalizing HLG       : `-vvenc-params Hdr=hlg` (BT.2020: `-vvenc-params Hdr=hlg_2020`)  
 
 ## Special Encoding options
 
 * Tile encoding for faster multithreading when using more than 8 threads  
-`ffmpeg -i <input> -an -vcodec vvc -threads 16 -vvenc-params "wavefrontsynchro=1:tiles=2x2" <output>`  
+`ffmpeg -i <input> -an -vcodec vvc -threads 16 -vvenc-params wavefrontsynchro=1:tiles=2x2 <output>`  
 
 ## Transcoding 
 
