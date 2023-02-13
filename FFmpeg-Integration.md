@@ -25,7 +25,7 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
    **Attention**: In case git `apply --check` fails caused by the `libavcodec/version.h` like:  
    `error: patch failed: libavcodec/version.h:29`  
    you can force to apply the patch and ignoring the version number by using:  
-  `git apply --reject ../Add-support-for-H266-VVC.patch`  
+  `git apply ../Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h`  
 
   If other issues occur, please use latest working revision `8ed1d6b5e4`  
   clean the master, checkout and apply patch:  
