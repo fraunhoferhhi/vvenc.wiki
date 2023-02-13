@@ -18,17 +18,31 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 2. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
-3. Switch to latest working ffmpeg version (patch cannot be applied on master anymore)
-* `git checkout 8ed1d6b5e4`
-4. Patch FFmpeg with the downloaded patch file for VVC support  
+3. Patch FFmpeg with the downloaded patch file for VVC support  
 * `git apply --check ../Add-support-for-H266-VVC.patch`  
 * `git apply ../Add-support-for-H266-VVC.patch`  
-5. Configure and build FFmpeg  
+
+   **Attention**: In case git `apply --check` fails caused by the `libavcodec/version.h` like:  
+   `error: patch failed: libavcodec/version.h:29`  
+   you can force to apply the patch and ignoring the version number by using:  
+  `git apply --reject ../Add-support-for-H266-VVC.patch`  
+
+  If other issues occur, please use latest working revision `8ed1d6b5e4`  
+  clean the master, checkout and apply patch:  
+  `git reset --hard`  
+  `git clean -df`  
+  `git checkout 8ed1d6b5e4`  
+  `git apply ../Add-support-for-H266-VVC.patch`  
+4. Configure and build FFmpeg  
 * `./configure  --enable-pthreads --enable-pic --arch=amd64 --enable-libvvdec --enable-libvvenc`  
   * Add more options to your configure command to enable all needed tools and codecs
-* `make`  
-6. Install ffmpeg (optional step)  
+* `make`   (use `make -j` to compile multi-threaded)
+5. Install ffmpeg (optional step)  
 * `sudo make install`  
+
+Cleanup the master to origin/master and revert all changes by using:
+`git reset --hard`
+`git clean -df`
 
 # MacOS
 
