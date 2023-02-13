@@ -235,7 +235,7 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 # Disclaimer
 This installation guide will only work as long as the patch series can be merged with the FFmpeg master.  
 The used patchset is an community submitted patch and not merged into the master nor checked by the developer team.  
-This guide was tested with the FFmpeg commit `faf0afb5d9`.
+This guide was tested with the FFmpeg commit `8ed1d6b5e4`.
 
 
 
