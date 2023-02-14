@@ -94,8 +94,26 @@ do_changeFFmpegConfig "$license"
 * Go into next line and insert the following code:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-    do_patch "https://patchwork.ffmpeg.org/series/8365/mbox/" am  ||
-    do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-2-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-3-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-4-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-5-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-6-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-7-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-8-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-9-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-10-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-11-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
 ```
 * Save and close the file `media-autobuild_suite/build/media-suite_compile.sh`
