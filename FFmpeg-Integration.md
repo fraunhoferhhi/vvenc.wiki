@@ -32,7 +32,8 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
   `git reset --hard`  
   `git clean -df`  
   `git checkout 8ed1d6b5e4`  
-  `git apply ../Add-support-for-H266-VVC.patch`  
+  `git apply ../Add-support-for-H266-VVC.patch` 
+   
 4. Configure and build FFmpeg  
 * `./configure  --enable-pthreads --enable-pic --arch=amd64 --enable-libvvdec --enable-libvvenc`  
   * Add more options to your configure command to enable all needed tools and codecs
@@ -41,8 +42,16 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 * `sudo make install`  
 
 Cleanup the master to origin/master and revert all changes by using:
-`git reset --hard`
+`git reset --hard`  
 `git clean -df`
+
+**Using latest FFmpeg release 6.0**  
+The latest patchset also works with the latest FFmpeg release 6.0 ("Von Neumann"),  
+when ignoring the version.h.  
+Checkout n6.0 and apply patch:  
+`git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
+`git checkout release/6.0`  
+`git apply ../Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h` 
 
 # MacOS
 
