@@ -47,7 +47,7 @@ Cleanup the master to origin/master and revert all changes by using:
 
 ## Using latest FFmpeg release 6.0
 
-The latest patchset also works with the latest FFmpeg release 6.0 ("Von Neumann"),  
+The latest patchset also works with the latest FFmpeg release 6.0 ("Von Neumann"),
 when ignoring the version.h.  
 Checkout n6.0 and apply patch:  
 `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
