@@ -134,9 +134,16 @@ fi
     `libdav1d libaom --disable-debug libfdk-aac libvvdec libvvenc`
 * Save and close the file `media-autobuild_suite/media-autobuild_suite.bat`
 
-3. Open the Windows PowerShell and run:  
+3. Using the latest ffmpeg release n6.0 which is compliant with the patchset
+*  Open the file `media-autobuild_suite/build/media-autobuild_suite.ini` in your favorite Editor  
+* Search for line `ffmpegPath` and change the uri to the following line:  
+`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#tag=n6.0`  
+* Save and close the file `media-autobuild_suite/build/media-autobuild_suite.ini`  
+
+4. Open the Windows PowerShell and run:  
 `media-autobuild_suite.bat`
-4. Follow the instructions given by the script and enable VVenC and VVdeC when asked
+
+5. Follow the instructions given by the script and enable VVenC and VVdeC when asked
 
 # Usage
 
