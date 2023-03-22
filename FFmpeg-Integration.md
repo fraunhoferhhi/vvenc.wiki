@@ -286,6 +286,28 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 * Extract RAW ES from mp4:  
 `ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
 
+## Playback
+[ffplay](https://ffmpeg.org/ffplay.html) is part of ffmpeg and can be used to playback VVC encodes streams.
+Following file formats are supported and can be played with ffplay:
+* RAW elementary streams (.266,.vvc)
+* ISO base media file format (.mp4)
+* MPEG transport streams (.ts)
+
+### general usage of ffplay 
+`ffplay input`
+
+To playback a specific video track the option `-vst v:id` can be used. e.g.:
+`ffplay  dashfile.mpd -vst v:2`
+To toggle between different tracks during playback use `v`
+
+
+## Test streams
+A variety of transport streams and dash streams according to the DVB specification can be found at:  
+https://dvb.org/specifications/verification-validation/vvc-test-content/
+
+All test bitstreams from JVET can be found at:
+https://www.itu.int/wftp3/av-arch/jvet-site/bitstream_exchange/VVC/draft_conformance/draft6/
+
 # Disclaimer
 This installation guide will only work as long as the patch series can be merged with the FFmpeg master.  
 The used patchset is an community submitted patch and not merged into the master nor checked by the developer team.  
