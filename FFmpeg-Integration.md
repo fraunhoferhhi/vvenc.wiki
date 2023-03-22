@@ -289,8 +289,8 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 ## Playback
 [ffplay](https://ffmpeg.org/ffplay.html) is part of ffmpeg and can be used to playback VVC streams.
 Following file formats are supported and can be played with ffplay:
-* RAW elementary streams (.266,.vvc)
-* ISO base media file format (.mp4)
+* RAW elementary streams (.266, .vvc)
+* ISO base media file format (.mp4, .mpd)
 * MPEG transport streams (.ts)
 
 ### general usage of ffplay 
