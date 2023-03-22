@@ -13,37 +13,41 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 * Build [VVenC](https://github.com/fraunhoferhhi/vvenc/wiki/Build#build-using-makefile) and [VVdeC](https://github.com/fraunhoferhhi/vvenc/wiki/Build#build-using-makefile) shared and install into a system path, e.g.:  
 `sudo make install install-prefix=/usr/local`  
 
-1. Download the VVC patchset (version 6) from ffmpeg patchwork  
-* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/8365/mbox/`  
-2. Clone FFmpeg and to into the downloaded folder  
+1. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
+2. Download the VVC patchset (version 7) from ffmpeg patchwork  
+* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/8577/mbox/`  
 3. Patch FFmpeg with the downloaded patch file for VVC support  
-* `git apply --check ../Add-support-for-H266-VVC.patch`  
-* `git apply ../Add-support-for-H266-VVC.patch`  
+* `git apply --check Add-support-for-H266-VVC.patch`  
+* `git apply Add-support-for-H266-VVC.patch`  
 
    **Attention**: In case git `apply --check` fails caused by the `libavcodec/version.h` like:  
    `error: patch failed: libavcodec/version.h:29`  
    you can force to apply the patch and ignoring the version number by using:  
-  `git apply ../Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h`  
+  `git apply Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h`  
 
-  If other issues occur, please use latest working revision `8ed1d6b5e4`  
+  If other issues occur, please use latest working revision `9413bdc381`  
   clean the master, checkout and apply patch:  
   `git reset --hard`  
   `git clean -df`  
-  `git checkout 8ed1d6b5e4`  
-  `git apply ../Add-support-for-H266-VVC.patch` 
+  `git checkout 9413bdc381`  
+  `git apply Add-support-for-H266-VVC.patch` 
    
 4. Configure and build FFmpeg  
 * `./configure  --enable-pthreads --enable-pic --arch=amd64 --enable-libvvdec --enable-libvvenc`  
   * Add more options to your configure command to enable all needed tools and codecs
 * `make`   (use `make -j` to compile multi-threaded)
 5. Install ffmpeg (optional step)  
-* `sudo make install`  
+* `sudo make install`   
+6. Check if FFmpeg supports VVC  
+`ffmpeg -hide_banner -codecs | grep vvc`  
+`DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (decoders: libvvdec ) (encoders: libvvenc )`   
+* if libvvdec and libvvenc are not listed, something went wrong
 
-Cleanup the master to origin/master and revert all changes by using:
+In case you want to revert all changes the master can be cleaned up to origin/master by using:  
 `git reset --hard`  
-`git clean -df`
+`git clean -df`  
 
 ## Using latest FFmpeg release 6.0
 
@@ -285,7 +289,7 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 # Disclaimer
 This installation guide will only work as long as the patch series can be merged with the FFmpeg master.  
 The used patchset is an community submitted patch and not merged into the master nor checked by the developer team.  
-This guide was tested with the FFmpeg commit `8ed1d6b5e4`.
+This guide was tested with FFmpeg commit `9413bdc381` and patchset v7.
 
 
 
