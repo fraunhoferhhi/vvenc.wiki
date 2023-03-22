@@ -296,9 +296,9 @@ Following file formats are supported and can be played with ffplay:
 ### general usage of ffplay 
 `ffplay input`
 
-To playback a specific video track the option `-vst v:id` can be used. e.g.:
-`ffplay  dashfile.mpd -vst v:2`
-To toggle between different tracks during playback use `v`
+To playback a specific video track the option `-vst v:id` can be used. e.g.:  
+`ffplay  dashfile.mpd -vst v:2`  
+To toggle between different tracks during playback use `v`  
 
 
 ## Test streams
