@@ -284,7 +284,7 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 `ffmpeg -i input.ts -an -vcodec vvc output.mp4`
 
 * Extract RAW ES from mp4:  
-`ffmpeg -i input.mp4 -an -vcodec copy -bsf vvc_mp4toannexb output.266`
+`ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
 
 # Disclaimer
 This installation guide will only work as long as the patch series can be merged with the FFmpeg master.  
