@@ -47,11 +47,12 @@ Cleanup the master to origin/master and revert all changes by using:
 
 ## Using latest FFmpeg release 6.0
 
-The latest patchset also works with the latest FFmpeg release 6.0 ("Von Neumann"),
-when ignoring the version.h.  
-Checkout n6.0 and apply patch:  
+Only patchset v6 works with the latest FFmpeg release 6.0 ("Von Neumann").  
+To apply the patch libavcodec/version.h must be ignored.  
+Checkout n6.0, download patch v6 and apply:  
 `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
 `git checkout release/6.0`  
+`wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/8365/mbox/`  
 `git apply ../Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h` 
 
 # MacOS
