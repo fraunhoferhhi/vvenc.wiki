@@ -109,25 +109,25 @@ do_changeFFmpegConfig "$license"
 * Go into next line and insert the following code:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-2-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-2-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-3-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-3-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-4-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-4-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-5-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-5-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-6-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-6-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-7-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-7-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-8-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-8-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-9-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-9-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-10-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-10-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-11-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-11-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
 ```
