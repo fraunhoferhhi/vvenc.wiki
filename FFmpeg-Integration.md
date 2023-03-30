@@ -64,9 +64,9 @@ Checkout n6.0, download patch v6 and apply:
 In general you can follow the guidelines for Linux when build on MacOS.  
 When building on an ARM platform please follow this guide:
 ## ARM devices (M1, M2)
-When running on an arm device following you have to build and install VVenC, VVdeC and FFmpeg for arm.
-To build VVenC and VVdeC on arm [ninja build](https://ninja-build.org/) must be used to build, as XCode generated libraries are not working.  
-It can be install by using [Homebrew](https://docs.brew.sh/Installation): `brew install ninja`
+When running on an ARM device you have to build and install VVenC, VVdeC and FFmpeg for ARM
+To build VVenC and VVdeC on ARM [ninja build](https://ninja-build.org/) must be used to build, as with XCode generated libraries are not working.  
+It can be installed by using [Homebrew](https://docs.brew.sh/Installation): `brew install ninja`
 1. Build and install VVdeC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
 2. Build and install VVenC:  
