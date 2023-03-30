@@ -61,8 +61,18 @@ Checkout n6.0, download patch v6 and apply:
 
 # MacOS
 
-For MacOS you can follow the guidelines for Linux.  
-When running on an ARM device (M1 and M2 processors) change the architecture to `--arch=arm64` in the configure command.
+In general you can follow the guidelines for Linux when build on MacOS.  
+When building on an ARM platform please follow this guide:
+## ARM devices (M1, M2)
+When running on an arm device following you have to build and install VVenC, VVdeC and FFmpeg for arm.
+To build VVenC and VVdeC on arm [ninja build](https://ninja-build.org/) must be used to build, as XCode generated libraries are not working.  
+It can be install by using [Homebrew](https://docs.brew.sh/Installation): `brew install ninja`
+1. Build and install VVdeC:  
+`sudo make g=ninja install install-prefix=/usr/local`  
+2. Build and install VVenC:  
+`sudo make g=ninja install install-prefix=/usr/local`  
+3. configure and build FFmpeg:  
+`./configure --enable-pthreads --enable-pic --arch=arm64 --enable-libvvdec --enable-libvvenc`
 
 # Windows
 
