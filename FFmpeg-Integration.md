@@ -35,7 +35,7 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
   `git apply Add-support-for-H266-VVC.patch` 
    
 4. Configure and build FFmpeg  
-* `./configure  --enable-pthreads --enable-pic --arch=amd64 --enable-libvvdec --enable-libvvenc`  
+* `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`  
   * Add more options to your configure command to enable all needed tools and codecs
 * `make`   (use `make -j` to compile multi-threaded)
 5. Install ffmpeg (optional step)  
@@ -72,7 +72,7 @@ It can be installed by using [Homebrew](https://docs.brew.sh/Installation): `bre
 2. Build and install VVenC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
 3. configure and build FFmpeg (after patch was applied):  
-`./configure --enable-pthreads --enable-pic --arch=arm64 --enable-libvvdec --enable-libvvenc`
+`./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`
 
 # Windows
 
