@@ -71,7 +71,7 @@ It can be installed by using [Homebrew](https://docs.brew.sh/Installation): `bre
 `sudo make g=ninja install install-prefix=/usr/local`  
 2. Build and install VVenC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
-3. configure and build FFmpeg (after patch was applied):  
+3. configure and build FFmpeg (after patch has been applied):  
 `./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`
 
 # Windows
