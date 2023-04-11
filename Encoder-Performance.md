@@ -167,61 +167,61 @@ for VVenC v1.8.0 with perceptually optimized QPA enabled._
     <td><strong>faster</strong></td>
     <td align="right">-20.2%</td>
     <td align="right">310x</td>
-    <td align="right">1900x</td>
+    <td align="right">2200x</td>
     <td align="right">-20.3%</td>
     <td align="right">370x</td>
-    <td align="right">1700x</td>
+    <td align="right">2500x</td>
     <td align="right">-20.2%</td>
     <td align="right">340x</td>
-    <td align="right">1800x</td>
+    <td align="right">2400x</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
     <td align="right">-31.4%</td>
     <td align="right">130x</td>
-    <td align="right">840x</td>
+    <td align="right">990x</td>
     <td align="right">-31.0%</td>
     <td align="right">160x</td>
-    <td align="right">750x</td>
+    <td align="right">1100x</td>
     <td align="right">-31.2%</td>
     <td align="right">150x</td>
-    <td align="right">800x</td>
+    <td align="right">1000x</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
     <td align="right">-38.3%</td>
     <td align="right">29x</td>
-    <td align="right">255x</td>
+    <td align="right">210x</td>
     <td align="right">-40.2%</td>
     <td align="right">45x</td>
-    <td align="right">210x</td>
+    <td align="right">300x</td>
     <td align="right">-39.3%</td>
     <td align="right">37x</td>
-    <td align="right">230x</td>
+    <td align="right">260x</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
     <td align="right">-41.9%</td>
     <td align="right">10.0x</td>
-    <td align="right">83x</td>
+    <td align="right">76x</td>
     <td align="right">-43.5%</td>
     <td align="right">16x</td>
-    <td align="right">60x</td>
+    <td align="right">23x</td>
     <td align="right">-42.8%</td>
     <td align="right">13x</td>
-    <td align="right">70x</td>
+    <td align="right">20x</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
     <td align="right">-44.3%</td>
     <td align="right">2.3x</td>
-    <td align="right">20x</td>
+    <td align="right">17x</td>
     <td align="right">-46.3%</td>
     <td align="right">3.4x</td>
-    <td align="right">14x</td>
+    <td align="right">23x</td>
     <td align="right">-45.4%</td>
     <td align="right">2.8x</td>
-    <td align="right">17x</td>
+    <td align="right">20x</td>
   </tr>
 </table>
 
