@@ -71,12 +71,14 @@ When building on an ARM platform please follow this guide:
 ## ARM devices (M1, M2)
 When running on an ARM device you have to build and install VVenC, VVdeC and FFmpeg for ARM
 To build VVenC and VVdeC on ARM [ninja build](https://ninja-build.org/) must be used to build, as with XCode generated libraries are not working.  
-As mentioned above it is also possible to install VVdeC and VVenC via Homebrew.
-It can be installed by using [Homebrew](https://docs.brew.sh/Installation): `brew install ninja`
+It can be installed by using [Homebrew](https://docs.brew.sh/Installation): `brew install ninja`  
+
 1. Build and install VVdeC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
+Alternatively install it via Homebrew: `brew install vvdec`  
 2. Build and install VVenC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
+Alternatively install it via Homebrew: `brew install vvenc`  
 3. configure and build FFmpeg (after patch has been applied):  
 `./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`
 
