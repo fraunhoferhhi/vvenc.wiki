@@ -63,8 +63,8 @@ Checkout n6.0, download patch v6 and apply:
 
 In general you can follow the guidelines for Linux when build on MacOS.  
 
-VVenC and VVdeC is also available in [Homebrew](https://docs.brew.sh/Installation).
-If you want to skip the build process it can be installed by calling:
+VVenC and VVdeC is also available in [Homebrew](https://docs.brew.sh/Installation).  
+If you want to skip the build process it can be installed by calling:  
 `brew install vvdec vvenc`  
 
 When building on an ARM platform please follow this guide:
