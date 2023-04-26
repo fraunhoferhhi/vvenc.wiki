@@ -75,10 +75,10 @@ It can be installed by using [Homebrew](https://docs.brew.sh/Installation): `bre
 
 1. Build and install VVdeC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
-Alternatively install it via Homebrew: `brew install vvdec`  
+Alternatively install via Homebrew: `brew install vvdec`  
 2. Build and install VVenC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
-Alternatively install it via Homebrew: `brew install vvenc`  
+Alternatively install via Homebrew: `brew install vvenc`  
 3. configure and build FFmpeg (after patch has been applied):  
 `./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`
 
