@@ -10,7 +10,7 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 # Linux
 
 0. Build and install VVenC and VVdeC where it can be found by pkg-config
-* Build [VVenC](https://github.com/fraunhoferhhi/vvenc/wiki/Build#build-using-makefile) and [VVdeC](https://github.com/fraunhoferhhi/vvenc/wiki/Build#build-using-makefile) shared and install into a system path, e.g.:  
+* Build [VVenC](https://github.com/fraunhoferhhi/vvdec/wiki/Build#build-using-makefile) and [VVdeC](https://github.com/fraunhoferhhi/vvenc/wiki/Build#build-using-makefile) shared and install into a system path, e.g.:  
 `sudo make install install-prefix=/usr/local`  
 
 1. Clone FFmpeg and to into the downloaded folder  
