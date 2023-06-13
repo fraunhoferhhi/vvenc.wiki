@@ -16,9 +16,11 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 1. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
-2. Download the VVC patchset (version 7) from ffmpeg patchwork  
+2. Checkout latest working FFmpeg version
+* `git checkout 9413bdc381`  
+3. Download the VVC patchset (version 7) from ffmpeg patchwork  
 * `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/8577/mbox/`  
-3. Patch FFmpeg with the downloaded patch file for VVC support  
+4. Patch FFmpeg with the downloaded patch file for VVC support  
 * `git apply --check Add-support-for-H266-VVC.patch`  
 * `git apply Add-support-for-H266-VVC.patch`  
 
@@ -34,13 +36,13 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
   `git checkout 9413bdc381`  
   `git apply Add-support-for-H266-VVC.patch` 
    
-4. Configure and build FFmpeg  
+5. Configure and build FFmpeg  
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`  
   * Add more options to your configure command to enable all needed tools and codecs
 * `make`   (use `make -j` to compile multi-threaded)
-5. Install ffmpeg (optional step)  
+6. Install ffmpeg (optional step)  
 * `sudo make install`   
-6. Check if FFmpeg supports VVC  
+7. Check if FFmpeg supports VVC  
 `ffmpeg -hide_banner -codecs | grep vvc`  
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (decoders: libvvdec ) (encoders: libvvenc )`   
 * if libvvdec and libvvenc are not listed, something went wrong
