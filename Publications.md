@@ -4,7 +4,7 @@ For general referencing of VVenC, please use:
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
-* B. Bross, C. Lehmann, G. Hege, A. Wieckowski, and D. Marpe, "**Open and optimized VVC Implementations on ARM Architectures**," 2nd Conference on Mile-High Video (MHV '23), Denver, CO, USA, ACM, May 2023, pp. 34–38, doi: https://doi.org/10.1145/3588444.3591001.
+* B. Bross, C. Lehmann, G. Hege, A. Wieckowski, and D. Marpe, "**Open and optimized VVC Implementations on ARM Architectures**," 2nd Conference on Mile-High Video (MHV '23), Denver, CO, USA, ACM, May 2023, pp. 34–38, doi: 10.1145/3588444.3591001.
 
 * V. George et al., "**Efficient Multi-Threading Strategies in VVenC, an Open and Optimized VVC Encoder Implementation**," 2022 IEEE International Symposium on Multimedia (ISM), Italy, 2022, pp. 18-25, doi: 10.1109/ISM55400.2022.00009.
 
