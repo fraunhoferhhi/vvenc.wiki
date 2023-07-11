@@ -1,6 +1,102 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# v1.9.0
+* libvvenc:
+  - removed library parameters:  
+  vvenc_config::m_wcgChromaQpControl, vvenc_config::m_ccalfQpThreshold,  
+  vvenc_config::m_switchPOC, vvenc_config::m_switchDQP,  
+  vvenc_config::m_fastForwardToPOC, vvenc_config::m_stopAfterFFtoPOC,  
+  vvenc_config::m_bs2ModPOCAndType, vvenc_config::m_forceDecodeBitstream1,  
+  vvenc_config::m_decodeBitstreams  
+  - removed deprecated struct: vvencWCGChromaQPControl
+  - added library parameters:
+    - vvenc_config::m_fppLinesSynchro (controls CTU line offset for dependent frame parallelism)
+    - vvenc_config::m_RCMaxBitrate (controls the maximum instantaneous rate for rate control encoding)
+  - changed library parameters:
+    - vvenc_config::m_FirstPassMode (added spatial and temporal subsampling to first pass)
+  - vvenc_config::m_decodedPictureHashSEIType (when >= 10, the hash is calculated and logged,   but no SEI message is generated)
+  - vvenc_config::m_IntraPeriodSec (will now round the intra period to a multiple of 8 frames, instead of GOP size)
+  - added rate capping during rate control (must be at least 1.5x of target rate)
+  - extensive improvements and cleanups to rate control, especially single pass
+  - improved efficiency by 1-2%
+  - speedup of first pass, especially for preset faster (around 15% overall runtime)
+  - unified MCTF activation for low- and high-rate encoding
+  - various speedups, fixes, and cleanups
+  
+* vvencapp:
+  - added parameter:  
+  stats (when enabled, prints a statistical summary of encoding every second of input)  
+  maxrate (enables to specify maximum rate for RC, must be at least 1.5x of target rate)
+
+* vvencFFapp:
+  - added parameter:  
+  MaxBitrate (enables to specify maximum rate for RC, must be at least 1.5x of target rate)  
+  stats (when enabled, prints a statistical summary of encoding every second of input)
+  - removed parameters:  
+  WCGPPSEnable, WCGPPSCbQpScale, WCGPPSCrQpScale, WCGPPSChromaQpScale,  
+  WCGPPSChromaQpOffset, DebugBitstream, DecodeBitstream1, DecodeBitstream2,  
+  DebugPOC, SwitchPOC, SwitchDQP, FastForwardToPOC, StopAfterFFtoPOC,  
+  DecodeBitstream2ModPOCAndType, ForceDecodeBitstream1, CCALFQpTh, decode
+
+# v1.8.0
+* libvvenc:
+  - removed library parameters:
+    - vvenc_config::m_temporalSubsampleRatio, vvenc_config::m_MaxCodingDepth, vvenc_config::m_RCForceIntraQP,
+      vvenc_config::m_log2DiffMaxMinCodingBlockSize
+  - added library parameters:
+    - vvenc_config::m_FirstPassMode
+  - changed library parameters:
+    - vvenc_config::m_useSelectiveRDOQ is now an int_8, with 2 enabling selective RDOQ only for SCC
+  - deprecated config: vvencWCGChromaQPControl
+  - QPA: added saliency detection
+  - BIM: propagation of the parameters to higher temporal layers
+  - retuned the presets:
+    - 15% speedup for faster, 10% speedup for fast, medium and slow, 5% for slower
+  - speedup of the first pass for faster preset
+  - various speedups and bugfixes
+  
+* vvencFFapp:
+  - removed from default installation! Use VVENC_INSTALL_FULLFEATURE_APP CMake variable to override.
+  - removed parameters: TemporalSubsampleRatio, RCForceIntraQP, MaxMTTHierarchyDepth, MaxMTTHierarchyDepthI, MaxMTTHierarchyDepthISliceL, MaxMTTHierarchyDepthISliceC
+  - deprecated parameters: WCGPPSEnable, WCGPPSCbQpScale, WCGPPSCrQpScale, WCGPPSChromaQpScale, WCGPPSChromaQpOffset
+  - added parameters: FirstPassMode
+
+# v1.7.0
+* libvvenc:
+  - removed (unused) library parameters:
+    - vvencGOPEntry: m_CbTcOffsetDiv2, m_CbBetaOffsetDiv2, m_CrTcOffsetDiv2, m_CrBetaOffsetDiv2, m_refPic, m_isEncoded, m_ltrp_in_slice_header_flag
+    - vvencReshapeCW: rspBaseQP
+  - added library parameters:
+    - extended vvencHDRMode to also include SDR color spaces
+    - vvenc_config: m_numRefPics, m_numRefPicsSCC, m_blockImportanceMapping, m_saoScc
+    - vvenc_config: changed m_sliceTypeAdapt from bool to char
+  - changed library parameters:
+    - m_TicksPerSecond new default 27000000 (old: 90000) to support all NTSC frame rates
+  - added support for ARM through SIMDe
+  - allowing adaptive intra period (content adaptive placement of random access points)
+  - ported block importance mapping from VTM
+    - around 1% gain for faster
+    - around 2% BD-rate gain for other presets
+  - added noise based QP clipping to RC
+  - improved SCC detector to ignore black borders
+  - added possibility of logo overlay
+  - major refactoring to separate a pre-processing step
+  - many bugfixes
+  - speedups: 20% for faster, 5% for other presets
+
+* vvencapp:
+  - added parameter "sdr" to set the SDR color space (mutually exclusive with "hdr" parameter)
+  - added parameter "logofile" specifying a JSON logo descriptor (use without value for help)
+  
+* vvencFFapp:
+  - added parameters "Sdr" and "logofile" analogue to simple app
+  - added parameters "NumRefPics" and "NumRefPicsSCC" allowing per-TL setting of number of reference pictures
+  - added parameter "BIM"
+  - changed parameters "SAO" and "STA" from flag to integer
+    - SAO=2 will only apply SAO to screen content
+    - STA=2 will start a new intra period when a content-dependent intra frame is inserted
+
 # v1.6
 * Speedups: 15% for faster, fast, medium, slower; 6% for slow
 * Improvements to rate control stability, especially for single pass and high rates
