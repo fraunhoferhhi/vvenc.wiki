@@ -81,6 +81,7 @@ The export mode encoder (**vvencFFapp**) can be used in the same manner as the s
 | --output,-o \<str\>         | not set               | --BitstreamFile,-b \<str\> | not set
 | --qp,-q \<int\>             | 32                    | --QP \<int\>              | 32
 | --bitrate,-b \<int\>        | 0                     | --TargetBitrate \<int\>   | 0 
+| --maxrate,-m \<int\>        | 0                     | --MaxBitrate \<int\>      | 0 
 | --passes,-p \<int\>         | -1                    | --NumPasses \<int\>       | -1
 | --pass \<int\>              | -1                    | --Pass \<int\>            | -1
 | --rcstatsfile \<str\>       | -                     | --RCStatsFile \<str\>     | - 
