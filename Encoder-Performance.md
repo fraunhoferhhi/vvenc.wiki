@@ -249,7 +249,7 @@ _Figure 6: Multi-threading speedup dependent on the number of used threads for v
 
 To support encoding with a predefined target rate instead of fixed QP in which the final bitrate is generally unknown beforehand, VVenC includes one- and two-pass rate control. The one-pass rate control uses a short look-ahead window to collect some information about the sequence and is intended for applications where encoder latency is a critical factor. On the other hand, the two-pass rate control includes a first pass in which the statistics for the encoded sequence are collected. This information is then used in the second pass to improve the rate control performance at a cost of the encoding time increase.
 
-PSNR<sub>YUV</sub> BD-rate results of both rate control variants for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of the CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed using 8 threads and an Intra period of 1 second. The one-pass approach achieves BD-rate performance that is similar to that of the fixed QP encoding, while keeping the encoding runtime overhead low. The BD-rate performance of the two-pass version is sometimes even better than that of the fixed QP encoding. For both rate control variants, the computational overhead is decreasing as presets become slower due to the constant complexity of the look-ahead pass. The average bitrate deviation for the one-pass approach is around 2%, while in the two-pass case it is around 0.7%.
+PSNR<sub>YUV</sub> BD-rate results of both rate control variants for HD4K content over a fixed QP VVenC encoding are shown in Table V. It should be noted that 10-second versions of the CTC sequences from classes A1 and A2 are used for the rate control tests. The target rates for the rate control runs were set based on the resulting target rates from the fixed QP runs. All runs were executed using 8 threads and an Intra period of 1 second. The one-pass approach achieves BD-rate performance that is similar to that of the fixed QP encoding, while keeping the encoding runtime overhead low. The BD-rate performance of the two-pass version is sometimes even better than that of the fixed QP encoding. For both rate control variants, the computational overhead is decreasing as presets become slower due to the constant complexity of the look-ahead pass. The average bitrate deviation for the one-pass approach is around 2%, while in the two-pass case it is around 1.3%.
 
 _Table V: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets. Encoders were running with 8 threads and version v1.9.0._
 
@@ -272,44 +272,44 @@ _Table V: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">1.75% </td>
-    <td align="right">115%</td>
-    <td align="right">0.77%</td>
-    <td align="right">135%</td>
+    <td align="right">2.45% </td>
+    <td align="right">109%</td>
+    <td align="right">0.52%</td>
+    <td align="right">120%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">1.82%</td>
-    <td align="right">108%</td>
-    <td align="right">0.68%</td>
-    <td align="right">122%</td>
+    <td align="right">2.16%</td>
+    <td align="right">104%</td>
+    <td align="right">0.87%</td>
+    <td align="right">117%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">1.71%</td>
-    <td align="right">99%</td>
-    <td align="right">0.79%</td>
+    <td align="right">1.95%</td>
     <td align="right">105%</td>
+    <td align="right">0.98%</td>
+    <td align="right">108%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">1.92%</td>
-    <td align="right">100%</td>
-    <td align="right">0.96%</td>
-    <td align="right">106%</td>
+    <td align="right">2.13%</td>
+    <td align="right">114%</td>
+    <td align="right">0.98%</td>
+    <td align="right">114%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">1.61%</td>
-    <td align="right">87%</td>
-    <td align="right">1.03%</td>
-    <td align="right">93%</td>
+    <td align="right">2.37%</td>
+    <td align="right">106%</td>
+    <td align="right">1.16%</td>
+    <td align="right">106%</td>
   </tr>
 </table>
 
 For improved perceived video quality, the rate control can be used in combination with the PQPA method introduced above. The MS-SSIM<sub>YUV</sub> BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA are shown in _Table VI_. The results are similar to the results shown in _Table V_.
 
-_Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads and version v1.8.0._
+_Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets. Encoders were running with 8 threads and version v1.9.0._
 
 <table>
   <tr>
@@ -330,45 +330,45 @@ _Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- an
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">4.50% </td>
-    <td align="right">118%</td>
-    <td align="right">1.88%</td>
-    <td align="right">140%</td>
+    <td align="right">2.83% </td>
+    <td align="right">108%</td>
+    <td align="right">2.05%</td>
+    <td align="right">122%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">5.09%</td>
-    <td align="right">109%</td>
-    <td align="right">2.18%</td>
-    <td align="right">120%</td>
+    <td align="right">3.13%</td>
+    <td align="right">107%</td>
+    <td align="right">2.31%</td>
+    <td align="right">115%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">4.25%</td>
-    <td align="right">100%</td>
-    <td align="right">1.68%</td>
+    <td align="right">2.15%</td>
     <td align="right">106%</td>
+    <td align="right">1.37%</td>
+    <td align="right">108%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">4.17%</td>
-    <td align="right">97%</td>
-    <td align="right">2.01%</td>
-    <td align="right">100%</td>
+    <td align="right">2.23%</td>
+    <td align="right">115%</td>
+    <td align="right">1.67%</td>
+    <td align="right">114%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">3.99%</td>
-    <td align="right">90%</td>
-    <td align="right">2.03%</td>
-    <td align="right">94%</td>
+    <td align="right">2.07%</td>
+    <td align="right">108%</td>
+    <td align="right">1.82%</td>
+    <td align="right">105%</td>
   </tr>
 </table>
 
 
 To test the rate control in conditions that correspond to the real-world use cases, experiments were conducted with the intra period size of approximately 4 seconds. The results for the rate control without and with PQPA are shown in _Table VII_ and _Table VIII_. The results are similar to the results for the intra period length of 1 second in _Table V_ and _Table VI_. This confirms the robustness of the rate control methods in VVenC.
 
-_Table VII: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets with intra period size 4 seconds. Encoders were running with 8 threads and version v1.8.0._
+_Table VII: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding for all presets with intra period size 4 seconds. Encoders were running with 8 threads and version v1.9.0._
 
 <table>
   <tr>
@@ -389,44 +389,44 @@ _Table VII: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">1.41% </td>
+    <td align="right">0.70% </td>
+    <td align="right">107%</td>
+    <td align="right">0.11%</td>
     <td align="right">118%</td>
-    <td align="right">0.27%</td>
-    <td align="right">137%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">1.39%</td>
-    <td align="right">105%</td>
-    <td align="right">0.23%</td>
-    <td align="right">121%</td>
+    <td align="right">1.32%</td>
+    <td align="right">106%</td>
+    <td align="right">0.63%</td>
+    <td align="right">118%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">1.09%</td>
+    <td align="right">1.36%</td>
     <td align="right">103%</td>
-    <td align="right">0.36%</td>
-    <td align="right">110%</td>
+    <td align="right">0.95%</td>
+    <td align="right">106%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">1.30%</td>
-    <td align="right">99%</td>
-    <td align="right">0.47%</td>
-    <td align="right">103%</td>
+    <td align="right">1.49%</td>
+    <td align="right">111%</td>
+    <td align="right">0.96%</td>
+    <td align="right">110%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">1.13%</td>
-    <td align="right">89%</td>
-    <td align="right">0.53%</td>
-    <td align="right">93%</td>
+    <td align="right">1.62%</td>
+    <td align="right">108%</td>
+    <td align="right">1.05%</td>
+    <td align="right">108%</td>
   </tr>
 </table>
 
 The MS-SSIM<sub>YUV</sub> BD-rate results for a combination of rate control and QPA over a fixed QP VVenC encoding with QPA for 4 seconds intra period are shown in _Table VIII_. The results are similar to the results shown in _Table VI_.
 
-_Table VIII: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets with intra period size 4 seconds. Encoders were running with 8 threads and version v1.8.0._
+_Table VIII: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-pass rate control on HD4K sequences in comparison to a VVenC fixed QP encoding with QPA for all presets with intra period size 4 seconds. Encoders were running with 8 threads and version v1.9.0._
 
 <table>
   <tr>
@@ -447,38 +447,38 @@ _Table VIII: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- 
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">2.54% </td>
-    <td align="right">116%</td>
-    <td align="right">1.24%</td>
-    <td align="right">135%</td>
+    <td align="right">2.15% </td>
+    <td align="right">100%</td>
+    <td align="right">2.22%</td>
+    <td align="right">112%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">3.20%</td>
-    <td align="right">107%</td>
-    <td align="right">1.64%</td>
-    <td align="right">124%</td>
+    <td align="right">2.79%</td>
+    <td align="right">105%</td>
+    <td align="right">2.58%</td>
+    <td align="right">116%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">2.21%</td>
-    <td align="right">103%</td>
-    <td align="right">1.45%</td>
+    <td align="right">1.61%</td>
+    <td align="right">105%</td>
+    <td align="right">1.53%</td>
     <td align="right">108%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">2.55%</td>
-    <td align="right">95%</td>
-    <td align="right">1.77%</td>
-    <td align="right">98%</td>
+    <td align="right">1.61%</td>
+    <td align="right">110%</td>
+    <td align="right">1.82%</td>
+    <td align="right">110%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">2.17%</td>
-    <td align="right">97%</td>
-    <td align="right">1.66%</td>
-    <td align="right">97%</td>
+    <td align="right">1.69%</td>
+    <td align="right">107%</td>
+    <td align="right">1.74%</td>
+    <td align="right">107%</td>
   </tr>
 </table>
 
