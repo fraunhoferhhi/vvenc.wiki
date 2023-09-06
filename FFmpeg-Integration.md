@@ -269,7 +269,7 @@ Run FFmpeg full help to see available options
 
 ### Special options via vvenc-params
 * using low decoder energy preset (preset must be set to medium)  
-`ffmpeg -i <input> -an -vcodec vvc -preset medium -vvenc-params "DeblockLastTLayers=1:MaxMTTDepth=2:MaxMTTDepthI=3:ALFSpeed=1:BCW=2:BIO=0:DMVR=0:ISP=0:LFNST=0:LMCSEnable=0:MIP=0:FastMIP=0:SAO=0:SbTMVP=0:SMVD=0" <output>`
+`ffmpeg -i <input> -an -vcodec vvc -preset medium -vvenc-params "NumRefPics=2:DeblockLastTLayers=1:MaxMTTDepth=332222:MaxMTTDepthI=3:Affine=3:ALFSpeed=1:BCW=2:BIO=0:DMVR=0:ISP=0:LFNST=0:LMCSEnable=0:MIP=0:FastMIP=0:SAO=2:SbTMVP=0:FastMrg=2" <output>`
 
 ## Rate control (VBR mode)
 
