@@ -5,7 +5,7 @@
 
 # VVenC, the Fraunhofer Versatile Video Encoder
 
-[VVenC Logo](https://github.com/fraunhoferhhi/vvenc/wiki/img/VVenC_RGB.png)
+![VVenC Logo](https://github.com/fraunhoferhhi/vvenc/wiki/img/VVenC_RGB.png)
 
 ## Introduction
 
