@@ -17,9 +17,9 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
 2. Checkout latest working FFmpeg version
-* `git checkout 9413bdc381`  
-3. Download the VVC patchset (version 7) from ffmpeg patchwork  
-* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/8577/mbox/`  
+* `git checkout 2532e832d2`  
+3. Download the latest VVC patchset from ffmpeg patchwork  
+* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/9992/mbox/`  
 4. Patch FFmpeg with the downloaded patch file for VVC support  
 * `git apply --check Add-support-for-H266-VVC.patch`  
 * `git apply Add-support-for-H266-VVC.patch`  
@@ -29,11 +29,11 @@ The submitted patch series is called ['Add support for H266/VVC'](https://patchw
    you can force to apply the patch and ignoring the version number by using:  
   `git apply Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h`  
 
-  If other issues occur, please use latest working revision `9413bdc381`  
+  If other issues occur, please use latest working revision `2532e832d2`  
   clean the master, checkout and apply patch:  
   `git reset --hard`  
   `git clean -df`  
-  `git checkout 9413bdc381`  
+  `git checkout 2532e832d2`  
   `git apply Add-support-for-H266-VVC.patch` 
    
 5. Configure and build FFmpeg  
@@ -126,28 +126,16 @@ fi
 ```sh
 do_changeFFmpegConfig "$license"
 ```
-* Go into next line and insert the following code to apply the v7 patchset:  
+* Go into next line and insert the following code to apply the patchset:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-2-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-2-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-3-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-3-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-4-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-4-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-5-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-6-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-7-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-8-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-9-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-10-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230321150124.21999-11-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-6-thomas.ff@spin-digital.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
 ```
