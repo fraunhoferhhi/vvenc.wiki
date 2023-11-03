@@ -3,7 +3,7 @@
 | --- | --- | --- |
 | Compiling, installing and developing for VVenC | Using VVenC  | Encoder Performance and comparisons
 
-# VVenC: Fraunhofer Versatile Video Encoder
+# VVenC, the Fraunhofer Versatile Video Encoder
 
 VVenC is a fast and efficient VVC encoder implementation. After the release of the initial version in September 2020,
 performance and runtime are improved in each next version.
@@ -15,7 +15,7 @@ The graph below shows the presets' development over time in multi-threaded opera
 ## Overview
 In July 2020, the Joint Video Experts Team (JVET), a collaborative project of the ITU-T Video Coding Experts Group (VCEG) and ISO/IEC Moving Picture Experts Group (MPEG), has finalized a new video coding standard called Versatile Video Coding (VVC) <sup>[1](#ref1)</sup> <sup>[2](#ref2)</sup>. VVC is the successor of the High Efficiency Video Coding (HEVC) standard <sup>[3](#ref3)</sup> <sup>[4](#ref4)</sup> and has been released by ITU-T as H.266 and by ISO/IEC as MPEG-I Part 3 (ISO/IEC 23090-3). The new standard targets a 50% bit-rate reduction over HEVC at the same visual quality. In addition, VVC proves to be truly versatile by including tools for efficient coding of video content in emerging applications, e.g. high dynamic range (HDR), adaptive streaming, computer generated content as well as immersive applications like 360 degree video and augmented reality (AR).  
 
-The Fraunhofer Versatile Video Encoder (VVenC) <sup>[5](#ref5)</sup> development was initiated to provide a publicly available, fast and efficient VVC encoder implementation. The VVenC software is based on VTM <sup>[6](#ref6)</sup>, with optimizations including software redesign to mitigate performance bottlenecks, extensive SIMD optimizations, improved encoder search algorithms and multi-threading support to exploit parallelization. Additionally, VVenC supports real-world encoder features, including frame-level rate control and perceptually optimized encoding in order to provide a flexible, fast and easy to use video encoding solution for the VVC standard.  
+VVenC <sup>[5](#ref5)</sup> development was initiated to provide a publicly available, fast and efficient VVC encoder implementation. The VVenC software is based on VTM <sup>[6](#ref6)</sup>, with optimizations including software redesign to mitigate performance bottlenecks, extensive SIMD optimizations, improved encoder search algorithms and multi-threading support to exploit parallelization. Additionally, VVenC supports real-world encoder features, including frame-level rate control and perceptually optimized encoding in order to provide a flexible, fast and easy to use video encoding solution for the VVC standard.  
 
 Bit-streams encoded with VVenC can be decoded by any VVC standard compliant decoder, e.g.the fast Fraunhofer Versatile Video Decoder (VVdeC) <sup>[7](#ref7)</sup>. Alternatively, the VTM reference software decoder solution can be used. Resulting encoded raw VVC bitstreams can be encapsulated into multimedia files and used in multimedia pipelines as described in <sup>[8](#ref8)</sup>.  
 
