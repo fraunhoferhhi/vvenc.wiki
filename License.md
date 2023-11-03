@@ -5,3 +5,5 @@ For more information, please contact: vvc@hhi.fraunhofer.de
 **Copyright © 2019-2023 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. & The VVenC Authors.**
 
 **All rights reserved.**
+
+**VVenC® is a registered trademark of the Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.**
