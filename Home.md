@@ -3,13 +3,13 @@
 | --- | --- | --- |
 | Compiling, installing and developing for VVenC | Using VVenC  | Encoder Performance and comparisons
 
-# VVenC, the Fraunhofer Versatile Video Encoder
+# VVenC
 
 ![VVenC Logo](https://github.com/fraunhoferhhi/vvenc/wiki/img/VVenC_RGB.png)
 
 ## Introduction
 
-VVenC is a fast and efficient VVC encoder implementation. After the release of the initial version in September 2020,
+VVenC, the Fraunhofer Versatile Video Encoder, is a fast and efficient H.266/VVC encoder implementation. After the release of the initial version in September 2020,
 performance and runtime are improved in each next version.
 
 The graph below shows the presets' development over time in multi-threaded operation (0.1-0.2: 6 threads, 8 threads for later versions).
