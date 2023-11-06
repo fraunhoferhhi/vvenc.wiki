@@ -23,7 +23,7 @@ In July 2020, the Joint Video Experts Team (JVET), a collaborative project of th
 
 VVenC <sup>[5](#ref5)</sup> development was initiated to provide a publicly available, fast and efficient VVC encoder implementation. The VVenC software is based on VTM <sup>[6](#ref6)</sup>, with optimizations including software redesign to mitigate performance bottlenecks, extensive SIMD optimizations, improved encoder search algorithms and multi-threading support to exploit parallelization. Additionally, VVenC supports real-world encoder features, including frame-level rate control and perceptually optimized encoding in order to provide a flexible, fast and easy to use video encoding solution for the VVC standard.  
 
-Bit-streams encoded with VVenC can be decoded by any VVC standard compliant decoder, e.g.the fast Fraunhofer Versatile Video Decoder (VVdeC) <sup>[7](#ref7)</sup>. Alternatively, the VTM reference software decoder solution can be used. Resulting encoded raw VVC bitstreams can be encapsulated into multimedia files and used in multimedia pipelines as described in <sup>[8](#ref8)</sup>.  
+Bit-streams encoded with VVenC can be decoded by any VVC standard compliant decoder, e.g. VVdeC <sup>[7](#ref7)</sup>. Alternatively, the VTM reference software decoder solution can be used. Resulting encoded raw VVC bitstreams can be encapsulated into multimedia files and used in multimedia pipelines as described in <sup>[8](#ref8)</sup>.  
 
 ### Features at a glance
 
