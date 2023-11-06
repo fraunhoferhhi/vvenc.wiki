@@ -192,6 +192,27 @@ if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
 fi
 ```
 
+## Troubleshooting: Media Autobuild Suite
+
+FFmpeg may fail to build as the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite) is kind of a moving target.  
+That means FFmpeg is depending on a bunch of core applications and codecs which are build from the current master branch per default.
+As a depending repository may may not build or is not compatible at the ffmpeg build time this section will show solutions or workarounds.
+
+### libjxl 
+* error during ffmpeg configure step: `ERROR: libjxl >= 0.7.0 not found using pkg-config`
+* workaround: disable libjxl in file `build/ffmpeg_options.txt` by comment line `#--enable-libjxl`
+
+### texinfo 7.1 not compatible with current ffmpeg head
+* error during ffmpeg build step: `/build/ffmpeg-git/doc/t2h.pm: Undefined subroutine &Texinfo::Config::set_from_init_file ...`
+* workaround: disable html generation in file `build/ffmpeg_options.txt` by adding `--disable-doc`
+
+### set specific revisions
+If a dependent library has changed the interface and is not compatible with ffmpeg anymore a particular revision can be set in the file
+`build\media-suite_deps.sh`, e.g. for mpv player  
+`SOURCE_REPO_MPV=https://github.com/mpv-player/mpv.git#tag=v0.36.0`  
+The particular FFmpeg revision can also be set in the file `build\media-autobuild_suite.ini`, e.g.  
+`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#2532e832d2`
+
 # Usage
 
 ## Check for valid FFmpeg installation
