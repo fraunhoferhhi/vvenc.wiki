@@ -1,1 +1,1 @@
-[Home](https://github.com/fraunhoferhhi/vvenc/wiki) | [Build](https://github.com/fraunhoferhhi/vvenc/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvenc/wiki/Usage) | Copyright © 2019-2022 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.
+[Home](https://github.com/fraunhoferhhi/vvenc/wiki) | [Build](https://github.com/fraunhoferhhi/vvenc/wiki/Build) | [Usage](https://github.com/fraunhoferhhi/vvenc/wiki/Usage) | Copyright © 2019-2023 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.
