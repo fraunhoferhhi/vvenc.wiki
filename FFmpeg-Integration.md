@@ -200,23 +200,28 @@ As a depending repository may may not build or is not compatible at the ffmpeg b
 
 ### libjxl 
 * error during ffmpeg configure step: `ERROR: libjxl >= 0.7.0 not found using pkg-config`
-* workaround: disable libjxl in file `build/media-autobuild_suite.ini` by setting `jpegxl=2` and in file `build/ffmpeg_options.txt` by comment line `#--enable-libjxl`
+* workaround: disable libjxl in file `build/media-autobuild_suite.ini`  
+`jpegxl=2` and in file `build/ffmpeg_options.txt` by comment line   
+`#--enable-libjxl`
 
 ### libavif 
-* workaround: disable libavif in file `build/media-autobuild_suite.ini` by setting `libavif=2`
+* workaround: disable libavif in file `build/media-autobuild_suite.ini`  
+`libavif=2`
 
 ### texinfo 7.1 not compatible with current ffmpeg head
 * error during ffmpeg build step: `/build/ffmpeg-git/doc/t2h.pm: Undefined subroutine &Texinfo::Config::set_from_init_file ...`
-* workaround: disable html generation in file `build/ffmpeg_options.txt` by adding `--disable-doc`
+* workaround: disable html generation in file `build/ffmpeg_options.txt` by adding  
+`--disable-doc`
 
 ### libplacebo
-* workaround: disable in file `build/ffmpeg_options.txt` by comment line `#--enable-libplacebo` or setting `--disable-libplacebo`
+* workaround: disable in file `build/ffmpeg_options.txt` by comment line `#--enable-libplacebo` or setting  
+`--disable-libplacebo`
 
 ### set specific revisions
 If a dependent library has changed the interface and is not compatible with ffmpeg anymore a particular revision can be set in the file
-`build\media-suite_deps.sh`, e.g. for mpv player  
+`build/media-suite_deps.sh`, e.g. for mpv player  
 `SOURCE_REPO_MPV=https://github.com/mpv-player/mpv.git#tag=v0.36.0`  
-The particular FFmpeg revision can also be set in the file `build\media-autobuild_suite.ini`, e.g.  
+The particular FFmpeg revision can also be set in the file `build/media-autobuild_suite.ini`, e.g.  
 `ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#2532e832d2`
 
 # Usage
