@@ -196,7 +196,7 @@ fi
 
 FFmpeg may fail to build as the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite) is kind of a moving target.  
 That means FFmpeg is depending on a bunch of core applications and codecs which are build from the current master branch per default.
-As a depending repository may may not build or is not compatible at the ffmpeg build time this section will show solutions or workarounds.
+As a depending repository may fail to build or is not compatible with the ffmpeg version this section will show solutions or workarounds on known issues.
 
 ### libjxl 
 * error during ffmpeg configure step: `ERROR: libjxl >= 0.7.0 not found using pkg-config`
