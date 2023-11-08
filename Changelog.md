@@ -1,6 +1,14 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# v1.9.1
+
+Bugfix release:
+* fixed problems with 8-bit encoding, especially for 10-bit input
+* improvements to rate control, especially spatial sub-sampling for first pass
+* added medium_lowDecEnergy as a built-in preset
+* many other fixes
+
 # v1.9.0
 * libvvenc:
   - removed library parameters:  
