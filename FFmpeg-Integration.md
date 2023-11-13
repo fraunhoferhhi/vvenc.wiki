@@ -231,8 +231,13 @@ The particular FFmpeg revision can also be set in the file `build/media-autobuil
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (decoders: libvvdec ) (encoders: libvvenc )`  
 
 ## Available options
-Run FFmpeg full help to see available options
-`ffmpeg -h full`
+Run FFmpeg help to see available options for encoder and decoder:  
+`ffmpeg -h encoder=libvvenc`
+
+`Encoder libvvenc [H.266 / VVC Encoder VVenC]:`  
+`    General capabilities: delay threads`  
+`    Threading capabilities: other`  
+`    Supported pixel formats: yuv420p10le`  
 
 `libvvenc-vvc encoder AVOptions:`  
 `  -preset            <int>        E..V....... set encoding preset(0: faster - 4: slower (from 0 to 4) (default medium)`  
@@ -244,6 +249,7 @@ Run FFmpeg full help to see available options
 `  -qp                <int>        E..V....... set quantization (from 0 to 63) (default 32)`  
 `  -period            <int>        E..V....... set (intra) refresh period in seconds (from 1 to INT_MAX) (default 1)`  
 `  -subjopt           <boolean>    E..V....... set subjective (perceptually motivated) optimization (default true)`  
+`  -bitdepth8         <boolean>    E..V....... set 8bit coding mode (default false)`  
 `  -vvenc-params      <dictionary> E..V....... set the vvenc configuration using a :-separated list of key=value parameters`  
 `  -levelidc          <int>        E..V....... vvc level_idc (from 0 to 105) (default 0)`  
 `     0               0            E..V....... auto`  
@@ -264,6 +270,14 @@ Run FFmpeg full help to see available options
 `  -tier              <int>        E..V....... set vvc tier (from 0 to 1) (default main)`  
 `     main            0            E..V....... main`  
 `     high            1            E..V....... high`  
+
+The decoder doen´t have any additional options. Capabilities can be shown by:  
+`ffmpeg -h decoder=libvvdec`
+
+`Decoder libvvdec [H.266 / VVC Decoder VVdeC]:`  
+`    General capabilities: delay threads`  
+`    Threading capabilities: other`  
+`    Supported pixel formats: gray gray10le yuv420p yuv422p yuv444p yuv420p10le yuv422p10le yuv444p10le`  
 
 # Usage
 
@@ -340,6 +354,15 @@ When this setting is disabled the encoder performs for better PSRN and VMAF resu
 > idr : closed GOP  
 > cra : open GOP  
 > cra_cre : open GOP for streaming  
+
+
+## 8-bit coding
+Be aware of that this feature is only working for VVenC version >= v1.9.1.  
+Please be also aware of, the input content is always converted to `yuv420p10le` as the VVenC library only supports 10-bit input.  
+`ffmpeg -i <input> -an -vcodec vvc -bitdepth8 1 <output>`  
+
+This feature can also be used via -vvenc-params:  
+`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "InternalBitDepth=8" <output>`  
 
 ## HDR and SDR signalization for RAW input
 * signalization is only needed when input does not contain specific information  
