@@ -152,43 +152,33 @@ fi
 
 4. Follow the instructions given by the script and enable VVenC and VVdeC when asked
 
-## Using latest FFmpeg release 6.0
+## Using latest FFmpeg release 6.1
 
-Using the latest ffmpeg release n6.0 which is compliant with the patchset v6.  
 In General follow the same guide as given above.  
 To set a specific ffmpeg version or tag you have to adapt the file `media-autobuild_suite.ini`:
 *  Open the file `media-autobuild_suite/build/media-autobuild_suite.ini` in your favorite Editor  
 * Search for line `ffmpegPath` and change the uri to the following line:  
-`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#tag=n6.0`  
+`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#tag=n6.1`  
 * Save and close the file `media-autobuild_suite/build/media-autobuild_suite.ini` 
 
-To apply the patchset v6 please add following code into `media-autobuild_suite/build/media-suite_compile.sh`
-under the line:
+To apply the latest patchset please add following code into `media-autobuild_suite/build/media-suite_compile.sh`
+under the line (same as in section above):
+
+* Search for line `do_changeFFmpegConfig`:  
 ```sh
 do_changeFFmpegConfig "$license"
 ```
+* Go into next line and insert the following code to apply the patchset:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-2-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-3-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-4-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-5-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-6-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-7-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-8-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-9-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-10-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20230210174106.44514-11-thomas.ff@spin-digital.com/mbox/" am  ||
-		  do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-2-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-3-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-4-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-6-thomas.ff@spin-digital.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
 ```
 
