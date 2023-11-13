@@ -51,15 +51,15 @@ In case you want to revert all changes the master can be cleaned up to origin/ma
 `git reset --hard`  
 `git clean -df`  
 
-## Using latest FFmpeg release 6.0
+## Using latest FFmpeg release 6.1 ("Heaviside")
 
-Only patchset v6 works with the latest FFmpeg release 6.0 ("Von Neumann").  
-To apply the patch libavcodec/version.h must be ignored.  
-Checkout n6.0, download patch v6 and apply:  
+To apply the latest patchset libavcodec/version.h must be ignored.  
+Checkout ffmpeg n6.1, download latest patchset and apply:  
 `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
-`git checkout release/6.0`  
-`wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/8365/mbox/`  
-`git apply ../Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h` 
+`cd ffmpeg`
+`git checkout release/6.1`  
+`wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/9992/mbox/`  
+`git apply Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h` 
 
 # MacOS
 
