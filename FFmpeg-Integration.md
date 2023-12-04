@@ -301,7 +301,7 @@ The decoder doen´t have any additional options. Capabilities can be shown by:
 `ffmpeg -i <input> -an -vcodec vvc -b:v 2000k <output>`  
 `ffmpeg -i <input> -an -vcodec vvc -b:v 2M <output>`
 
-* the maxrate option is available since VVenC v1.9.0 and must be at least 1.5x of the target rate
+* the maxrate option is available since VVenC v1.9.0 and must be at least 1.5x of the target rate  
 `ffmpeg -i <input> -an -vcodec vvc -b:v 2M -maxrate 3M <output>`
 
 * Set 2-pass encoding (default: single pass)  
