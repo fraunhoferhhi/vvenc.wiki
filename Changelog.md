@@ -1,6 +1,24 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# v1.10.0
+* libvvenc:
+  - added library parameters:
+    - vvenc_config::m_poc0idr to force POC0 to be an IDR (otherwise per default it will now be a RASL picture)
+  - changed default GOP structure of the first GOP to align with other GOPs, ensuring all intra-periods
+    and DASH segments have equal length
+  - enable spatial subsampling for 1st pass in 2-pass RC per default for faster preset
+  - adaptively extend the number of neighboring frames in MCTF pre-filtering
+  - allow ALF derivation from partial data for FPPLinesSynchro
+  - improved rate matching accuracy at high target rates on easy-to-encode content, especially for HDR
+  - disable compilation for SSE42 and AVX as no specific code is used,
+    only keep explicit support for SSE41 and AVX2
+  - around 0.5% BDR gain for all presets
+  - minor changes and cleanups to rate control, DMVR, MCTF, QPA and others
+
+* vvencFFapp:
+  - added parameter: POC0IDR to control if POC0 is an IDR (=1, default if PicReordering is 1) or RASL (=0, default if PicReordering is 0)
+
 # v1.9.1
 
 Bugfix release:
@@ -31,7 +49,7 @@ Bugfix release:
   - speedup of first pass, especially for preset faster (around 15% overall runtime)
   - unified MCTF activation for low- and high-rate encoding
   - various speedups, fixes, and cleanups
-  
+
 * vvencapp:
   - added parameter:  
   stats (when enabled, prints a statistical summary of encoding every second of input)  
@@ -63,7 +81,7 @@ Bugfix release:
     - 15% speedup for faster, 10% speedup for fast, medium and slow, 5% for slower
   - speedup of the first pass for faster preset
   - various speedups and bugfixes
-  
+
 * vvencFFapp:
   - removed from default installation! Use VVENC_INSTALL_FULLFEATURE_APP CMake variable to override.
   - removed parameters: TemporalSubsampleRatio, RCForceIntraQP, MaxMTTHierarchyDepth, MaxMTTHierarchyDepthI, MaxMTTHierarchyDepthISliceL, MaxMTTHierarchyDepthISliceC
@@ -96,7 +114,7 @@ Bugfix release:
 * vvencapp:
   - added parameter "sdr" to set the SDR color space (mutually exclusive with "hdr" parameter)
   - added parameter "logofile" specifying a JSON logo descriptor (use without value for help)
-  
+
 * vvencFFapp:
   - added parameters "Sdr" and "logofile" analogue to simple app
   - added parameters "NumRefPics" and "NumRefPicsSCC" allowing per-TL setting of number of reference pictures
@@ -111,7 +129,7 @@ Bugfix release:
 * Various improvements, cleanups and fixes
 
 # v1.5
-* Speedups and improvements: 
+* Speedups and improvements:
   * faster: 10% speedup, 1.3% BD-rate gain
   * fast  : 12% speedup, 1.3% BD-rate gain
   * medium: 11% speedup
@@ -196,7 +214,7 @@ only)
 * Minor speed-ups to other presets
 
 # v0.3.0.0
-* White paper: [VVenC v0.3.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.3-v1.pdf) 
+* White paper: [VVenC v0.3.0.0](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-v0.3-v1.pdf)
 * Minor bugfixes
 * Preset refinement
 * Added HDR parameter support

@@ -33,6 +33,7 @@ the main encoder command line parameters is shown in the table.
 | --qpa <int>            | 1  | Perceptual QP adaptation (QPA) to improve subjective video quality (0: off, 1: on)
 | --refreshsec,-rs <int> | 1  | Intra period/refresh in seconds
 | --hdr <str>            | off  | HDR mode of the input signal: SDR (`off`), HDR10 with PQ transfer function and BT.709 color primaries (`pq` or `hdr10`) or BT.2020 color primaries (`pq_2020` or `hdr10_2020`), HLG transfer function and BT.709 color primaries (`hlg`) or BT.2020 color primaries (`hlg_2020`)
+| --sdr <str>            | off  | SDR mode of the input signal: SDR (`off`), SDR with BT.709, BT.2020 or BT.470BG (`sdr_709`,`sdr_2020`,`sdr_470bg`)
 | --threads,-t <int>     | Size ≥ 720p: 8 else: 4  | Number of threads (1..N)
 | --additional <str>     | not set  | additional options as string (e.g: "bitrate=1000000:passes=1")
 
@@ -69,23 +70,23 @@ The export mode encoder (**vvencFFapp**) can be used in the same manner as the s
 | ---                         | ---                   | ---                       | ---
 | --input,-i \<str\>          | -                     | --InputFile \<str\>       | -    
 | --size,-s \<wxh\>           | 1920x1080             | --Size,-s \<wxh\>         | 0x0  
-|                             |                       | --SourceWidth \<int\> --SourceHeight \<int\> | 0 
+|                             |                       | --SourceWidth \<int\> --SourceHeight \<int\> | 0
 | --format,-c \<str\>         | yuv420                | --InputBitDepth \<int\>   | 8
 | --internal-bitdepth \<int\> | 10                    | --InternalBitDepth \<int\> | 10
 | --framerate,-r \<int\>      | 60                    | --FrameRate,-fr \<int\>   | 0
 | --framescale \<int\>        | 1                     | --FrameScale \<int\>      | 1
 | --tickspersec \<int\>       | 90000                 | --TicksPerSecond \<int\>  | 90000
-| --frames \<int\>            | 0                     | --FramesToBeEncoded \<int\> | 0 
+| --frames \<int\>            | 0                     | --FramesToBeEncoded \<int\> | 0
 | --frameskip \<int\>         | 0                     | --FrameSkip \<int\>       | 0  
 | --tiles \<cxr\>             | 1x1                   | --Tiles \<cxr\>           | 1x1
 | --output,-o \<str\>         | not set               | --BitstreamFile,-b \<str\> | not set
 | --qp,-q \<int\>             | 32                    | --QP \<int\>              | 32
-| --bitrate,-b \<int\>        | 0                     | --TargetBitrate \<int\>   | 0 
-| --maxrate,-m \<int\>        | 0                     | --MaxBitrate \<int\>      | 0 
+| --bitrate,-b \<int\>        | 0                     | --TargetBitrate \<int\>   | 0
+| --maxrate,-m \<int\>        | 0                     | --MaxBitrate \<int\>      | 0
 | --passes,-p \<int\>         | -1                    | --NumPasses \<int\>       | -1
 | --pass \<int\>              | -1                    | --Pass \<int\>            | -1
-| --rcstatsfile \<str\>       | -                     | --RCStatsFile \<str\>     | - 
-| --qpa \<int\>               | 1                     | --PerceptQPA,-qpa \<int\> | 0 
+| --rcstatsfile \<str\>       | -                     | --RCStatsFile \<str\>     | -
+| --qpa \<int\>               | 1                     | --PerceptQPA,-qpa \<int\> | 0
 | --refreshtype,-rt \<str\>   | cra                   | --DecodingRefreshType \<str\> | cra
 | --refreshsec,rs \<int\>     | 1                     | --RefreshSec \<int\>       | 1
 | --threads,-t \<int\>        | size >= 1280x720: <br> 8, else: 4 | --Threads,-t \<int\>    | 0
@@ -96,7 +97,7 @@ The export mode encoder (**vvencFFapp**) can be used in the same manner as the s
 | --accessunitdelimiter,-aud \<int\> | auto           | --AccessUnitDelimiter,-aud \<int\>   | auto
 | --vuiparameterspresent,-vui \<int\> | auto          | --VuiParametersPresent,-vui \<int\>  | auto
 | --hrdparameterspresent,-hrd \<int\> | auto          | --HrdParametersPresent,-hrd \<int\>  | auto
-| --decodedpicturehash,-dph \<int\> | off             | --SEIDecodedPictureHash,-dph \<int\> | off 
+| --decodedpicturehash,-dph \<int\> | off             | --SEIDecodedPictureHash,-dph \<int\> | off
 
 ## Example vvencapp vs. vvencFFapp
 
@@ -167,7 +168,7 @@ yuvbuf.planes[2].stride = frame->linesize[2] >> 1;
 yuvbuf.cts     = frame->pts;
 yuvbuf.ctsValid = true;
 ```
-6.	Pass the yuv input packet to the encoder 
+6.	Pass the yuv input packet to the encoder
 ```cpp
 int ret = vvenc_encode( encoder, yuvbuf, au, &encDone );
 if( ret != VVENC_OK  ) {
