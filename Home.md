@@ -44,7 +44,7 @@ Other publications can be found in the [Publications](https://github.com/fraunho
 Feel free to contribute. To do so:
 * Fork the current-most state of the master branch
 * Apply the desired changes
-* Add your name to AUTHORS.md
+* For non-trivial contributions, add your name to AUTHORS.md
 * Create a pull-request to the upstream repository
 
 ## References
