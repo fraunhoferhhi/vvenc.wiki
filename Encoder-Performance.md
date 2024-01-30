@@ -114,7 +114,7 @@ _Figure 1: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime for VVen
 
 Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-source encoder x265 v3.5 at comparable speed presets <sup>[14](#ref14)</sup>. For the comparison with VVenC, also x265 was configured to run with 8 threads. Besides sequence-specific parameters, the following parameter settings have been used for x265:
 
-`--preset {0,1,2,3,…,9} --tune psnr --qp {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
+`--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
 ![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.10.0.png)
 
