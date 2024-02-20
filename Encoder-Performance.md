@@ -23,7 +23,7 @@ With the slower preset and multi-threading enabled the BD-rate gain of VVenC ove
 
 With the faster preset and multi-threading the BD-rate gain over HM is still approx. 13.7%, with a speedup of more than 2300x for HD4K over VTM-19.2. Comparing the runtime with HM gives a speedup of around 370x.  
 
-As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 38.0%, which is close to the slower preset and VTM CTC, but in comparison to VTM-19.2 the encoder runs 240x faster for HD4K sequences. Compared to HM-17.0 this is an encoder runtime speedup of 38x. A summary of all results is shown in _Table III_.
+As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 35.8%, which is close to the slower preset and VTM CTC, but in comparison to VTM-19.2 the encoder runs 280x faster for HD4K sequences. Compared to HM-17.0 this is an encoder runtime speedup of 45x. A summary of all results is shown in _Table III_.
 
 _Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences, for VVenC v1.11.0._
 
