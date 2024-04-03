@@ -4,6 +4,10 @@ For general referencing of VVenC, please use:
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
+* V. Menon, A. Wieckowski, J. Brandenburg, B. Bross, T. Schierl and D. Marpe, "**Gain of Grain: A Film Grain Handling Toolchain for VVC-based Open Implementations**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 47–53, February 2024, doi: 10.1145/3638036.3640805.
+
+* A. Wieckowski, A. Henkel, B. Bross, H. Schwarz and D. Marpe, "**Review and evaluation of VVC fast partitioning search methods using a common baseline**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 41–46, February 2024, doi: 10.1145/3638036.3640804.
+
 * C. R. Helmrich, C. Bartnik, J. Brandenburg, A. Wieckowski, B. Bross and D. Marpe, "**A Constrained Variable Bit Rate (CVBR) Algorithm for VVenC, an Open VVC Encoder Implementation**," 2023 IEEE International Conference on Visual Communications and Image Processing (VCIP), Jeju, Korea, Republic of, 2023, pp. 1-5, doi: 10.1109/VCIP59821.2023.10402647.
 
 * C. R. Helmrich, A. Henkel, T. Hinz, A. Wieckowski, B. Bross and D. Marpe, "**Finalization of VVenC’s Screen Content Detector and Two-Pass Rate Control Using Pre-Filtering Statistics**," 2023 IEEE International Conference on Image Processing (ICIP), Kuala Lumpur, Malaysia, 2023, pp. 1160-1164, doi: 10.1109/ICIP49359.2023.10223193.
