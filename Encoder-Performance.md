@@ -2,7 +2,7 @@ The encoder performance tests focus on the most relevant HD (1920x1080) and UHD
 (3840x2160) resolution use cases, in the following denoted as HD4K use case, with random
 access encoding as defined in the JVET common test conditions (CTC) <sup>[10](#ref10)</sup>. Unless stated
 otherwise, all presented results are shown for the CTC test sequences, i.e. classes A1 and A2 for
-UHD and class B for HD sequences. Constant QP encoding is used with QP values of 22, 27, 32
+UHD and class B for HD sequences. Constant QP encoding is used with quantization paramter (QP) values of 22, 27, 32
 and 37 according to VTM CTC. Reported rate distortion results are calculated as Bjøntegaard
 delta rate (BD-rate) <sup>[11](#ref11)</sup><sup>,[12](#ref12)</sup> to evaluate the compression performance based on the following
 weighted average of peak signal-to-noise ratio (PSNR) and multiscale structural similarity measure
