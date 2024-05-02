@@ -2,7 +2,7 @@ Currently there is no official support for VVC in FFmpeg. But community patches 
 
 The submitted patch series is called ['Add support for H266/VVC'](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=9992) and adds support for VVdeC and VVenC to FFmpeg.
 Please keep in mind that the latest patchset does not apply to the current master anymore. Parts of the patchset already have been merged. For that reason the patchset will not apply anymore.
-Use the latest working revision '2532e832d2' or tag 6.1 must for that.
+Use the latest working revision '2532e832d2' or tag 6.1.
 
 * To build FFmpeg the general compilation guide is needed:  
 [https://trac.ffmpeg.org/wiki/CompilationGuide](https://trac.ffmpeg.org/wiki/CompilationGuide)
