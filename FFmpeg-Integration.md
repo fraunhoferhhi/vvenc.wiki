@@ -381,9 +381,9 @@ Per default the FFmpeg VVC decoder is used. To use VVdeC it must be specified in
 `ffplay -codec:v:1 libvvdec input`
 
 ### general usage of ffplay 
-`ffplay input`
-To use VVdeC use:
-`ffplay -codec:v:1 libvvdec input`
+`ffplay input`  
+To use VVdeC use:  
+`ffplay -codec:v:1 libvvdec input`  
 
 To playback a specific video track the option `-vst v:id` can be used. e.g.:  
 `ffplay -codec:v:1 libvvdec dashfile.mpd -vst v:2`  
