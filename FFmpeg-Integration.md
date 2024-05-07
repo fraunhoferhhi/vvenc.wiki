@@ -1,8 +1,9 @@
-Currently there is no official support for VVC in FFmpeg. But community patches have been submitted, so it is possible to apply them manually.
+Currently for VVC FFmpeg supports a decoder only. The VVC decoder is almost feature complete and still optimized but not as fast and realtime capable as VVdeC.  
+Fortunately community patches have been submitted for VVdeC and VVenC support which are currently reviewed.  
 
-The submitted patch series is called ['Add support for H266/VVC'](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=9992) and adds support for VVdeC and VVenC to FFmpeg.
-Please keep in mind that the latest patchset does not apply to the current master anymore. Parts of the patchset already have been merged. For that reason the patchset will not apply anymore.
-Use the latest working revision '2532e832d2' or tag 6.1.
+The submitted patch series is called ['Add support for H266/VVC'](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=11673) and adds support for VVdeC and VVenC to FFmpeg.
+The latest patchset does apply to the current master and the latest tag 7.0.  
+The current working revision '1b41631185' or release 7.0.
 
 * To build FFmpeg the general compilation guide is needed:  
 [https://trac.ffmpeg.org/wiki/CompilationGuide](https://trac.ffmpeg.org/wiki/CompilationGuide)
@@ -18,24 +19,20 @@ Use the latest working revision '2532e832d2' or tag 6.1.
 1. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
-2. Checkout latest working FFmpeg version ( or use the latest tag 6.1)
-* `git checkout 2532e832d2`  
+2. Checkout the master, latest working FFmpeg version or use the latest tag 7.0)
+  * for latest working version: `git checkout 1b41631185`  
+  * for latest tag: `git checkout release/7.0`  
 3. Download the latest VVC patchset from ffmpeg patchwork  
-* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/9992/mbox/`  
+* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/11673/mbox/`  
 4. Patch FFmpeg with the downloaded patch file for VVC support  
 * `git apply --check Add-support-for-H266-VVC.patch`  
 * `git apply Add-support-for-H266-VVC.patch`  
 
-   **Attention**: In case git `apply --check` fails caused by the `libavcodec/version.h` like:  
-   `error: patch failed: libavcodec/version.h:29`  
-   you can force to apply the patch and ignoring the version number by using:  
-  `git apply Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h`  
-
-  If other issues occur, please use latest working revision `2532e832d2`  
+  If any issues occur, please use latest working revision `1b41631185`  
   clean the master, checkout and apply patch:  
   `git reset --hard`  
   `git clean -df`  
-  `git checkout 2532e832d2`  
+  `git checkout 1b41631185`  
   `git apply Add-support-for-H266-VVC.patch` 
    
 5. Configure and build FFmpeg  
@@ -53,15 +50,14 @@ In case you want to revert all changes the master can be cleaned up to origin/ma
 `git reset --hard`  
 `git clean -df`  
 
-## Using latest FFmpeg release 6.1 ("Heaviside")
+## Using latest FFmpeg release 7.0 ("Dijkstra")
 
-To apply the latest patchset libavcodec/version.h must be ignored.  
-Checkout ffmpeg n6.1, download latest patchset and apply:  
+Checkout ffmpeg 7.0, download latest patchset and apply:  
 `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
 `cd ffmpeg`  
-`git checkout release/6.1`  
-`wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/9992/mbox/`  
-`git apply Add-support-for-H266-VVC.patch --exclude=libavcodec/version.h` 
+`git checkout release/7.0`  
+`wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/11673/mbox/`  
+`git apply Add-support-for-H266-VVC.patch` 
 
 # MacOS
 
@@ -154,13 +150,13 @@ fi
 
 4. Follow the instructions given by the script and enable VVenC and VVdeC when asked
 
-## Using latest FFmpeg release 6.1
+## Using latest FFmpeg release 7.0
 
 In General follow the same guide as given above.  
 To set a specific ffmpeg version or tag you have to adapt the file `media-autobuild_suite.ini`:
 *  Open the file `media-autobuild_suite/build/media-autobuild_suite.ini` in your favorite Editor  
 * Search for line `ffmpegPath` and change the uri to the following line:  
-`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#tag=n6.1`  
+`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#tag=n7.0`  
 * Save and close the file `media-autobuild_suite/build/media-autobuild_suite.ini` 
 
 To apply the latest patchset please add following code into `media-autobuild_suite/build/media-suite_compile.sh`
@@ -173,13 +169,9 @@ do_changeFFmpegConfig "$license"
 * Go into next line and insert the following code to apply the patchset:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-2-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-2-chris10317h5@gmail.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-3-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-4-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-6-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-3-chris10317h5@gmail.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
 ```
@@ -214,7 +206,7 @@ If a dependent library has changed the interface and is not compatible with ffmp
 `build/media-suite_deps.sh`, e.g. for mpv player  
 `SOURCE_REPO_MPV=https://github.com/mpv-player/mpv.git#tag=v0.36.0`  
 The particular FFmpeg revision can also be set in the file `build/media-autobuild_suite.ini`, e.g.  
-`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#2532e832d2`
+`ffmpegPath=https://git.ffmpeg.org/ffmpeg.git#1b41631185`
 
 # Usage
 
