@@ -127,13 +127,9 @@ do_changeFFmpegConfig "$license"
 * Go into next line and insert the following code to apply the patchset:  
 ```sh
 if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-2-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-2-chris10317h5@gmail.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-3-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-4-thomas.ff@spin-digital.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20231103095720.32426-6-thomas.ff@spin-digital.com/mbox/" am  ||
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-3-chris10317h5@gmail.com/mbox/" am  ||
           do_removeOptions "--enable-libvvdec --enable-libvvenc"
 fi
 ```
