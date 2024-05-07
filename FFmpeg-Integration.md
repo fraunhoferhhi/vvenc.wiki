@@ -366,6 +366,10 @@ This feature can also be used via -vvenc-params:
 * Extract RAW ES from mp4:  
 `ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
 
+## Decoding with VVdeC
+Per default the FFmpeg VVC decoder is used. To run using VVdeC use:
+`ffmpeg -c:v libvvdec -i input.mp4 output.yuv`  
+
 ## Playback
 [ffplay](https://ffmpeg.org/ffplay.html) is part of ffmpeg and can be used to playback VVC streams.
 Following file formats are supported and can be played with ffplay:
@@ -373,11 +377,16 @@ Following file formats are supported and can be played with ffplay:
 * ISO base media file format (.mp4, .mpd)
 * MPEG transport streams (.ts)
 
+Per default the FFmpeg VVC decoder is used. To use VVdeC it must be specified in the ffplay call:
+`ffplay -codec:v:1 libvvdec input`
+
 ### general usage of ffplay 
 `ffplay input`
+To use VVdeC use:
+`ffplay -codec:v:1 libvvdec input`
 
 To playback a specific video track the option `-vst v:id` can be used. e.g.:  
-`ffplay  dashfile.mpd -vst v:2`  
+`ffplay -codec:v:1 libvvdec dashfile.mpd -vst v:2`  
 To toggle between different tracks during playback use `v`  
 
 
