@@ -366,8 +366,8 @@ This feature can also be used via -vvenc-params:
 * Extract RAW ES from mp4:  
 `ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
 
-## Decoding with VVdeC
-Per default the FFmpeg VVC decoder is used. To run using VVdeC use:
+## Decoding with VVdeC  
+Per default the FFmpeg VVC decoder is used. To run using VVdeC use:  
 `ffmpeg -c:v libvvdec -i input.mp4 output.yuv`  
 
 ## Playback
