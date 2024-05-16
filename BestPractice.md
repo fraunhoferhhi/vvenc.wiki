@@ -62,6 +62,17 @@ This example runs each pass individually by using for each run the same options 
 
 When using the second pass with other options then used in the first pass unpredictable results and errors may occur.
 
+## Special use cases with rate control
+
+* chunk based encoding (e.g. for Dynamic Adaptive Streaming over HTTP (DASH))
+`vvencapp -i input_3840x2160.y4m -b 4M -m 8M -rt cra_cre -rs 4 --additional MaxPicSize=3840x2160 -o str_3840x2160.266`  
+`vvencapp -i input_1920x1080.y4m -b 2M -m 4M -rt cra_cre -rs 4 --additional MaxPicSize=3840x2160 -o str_1920x1080.266`  
+`vvencapp -i input_1280x720.y4m  -b 1M -m 2M -rt cra_cre -rs 4 --additional MaxPicSize=3840x2160 -o str_1280x720.266`  
+The refresh type defines the RASL encoding contraint and RPR.  
+The chunk size is given as Intra period in seconds (4 seconds in this example).  
+The MaxPicSize constraint defines the maximal possible resolution which is signalized in the SPS.
+
+
 
 # Preset Options
 
@@ -152,14 +163,23 @@ The default preset is medium and give a balanced configuration with good compres
 
 | **Abbreviation**             | **Meaning**           | **Description**  |
 | ---                    | ---                   | ---              |
-| ALF              |  Adaptive Loop Filter |  in-loop filter where coefficients are signaled in the bitstream based on image content and distortion of reconstructed picture
-| CTU              |  Coding Tree Unit | Basic processing unit
-| ISP              |  Intra Subpartition | based on Line-Based Intra Prediction (LIP) where intra-predicted blocks are devided into 2 or 4 subpartitions of at least 16 samples
-| MCTF              |  Motion Compensated Temporal Filtering | Pre-Processing apporach for improving compression efficiency depending on a QP
-| MIP              |  Matrix-based Intra Prediction |
+| ALF             |  Adaptive Loop Filter |  in-loop filter where coefficients are signaled in the bitstream based on image content and distortion of reconstructed picture
+| CTU             |  Coding Tree Unit | Basic processing unit
+| IDR             |  Instantaneous decoder refresh | random access picture where all reference picture are resetted.
+| ISP             |  Intra Subpartition | based on Line-Based Intra Prediction (LIP) where intra-predicted blocks are devided into 2 or 4 subpartitions of at least 16 samples
+| MCTF            |  Motion Compensated Temporal Filtering | Pre-Processing apporach for improving compression efficiency depending on a QP
+| MIP             |  Matrix-based Intra Prediction |
+| NAL             |  Network Abstraction Layer | A syntax structure containing an indication of the type of data to follow
+and bytes containing that data in the form of an RBSP interspersed as necessary with emulation prevention bytes.
 | QP              |  Quantization Parameter | The Quantization (https://en.wikipedia.org/wiki/Quantization_(image_processing)) is controlled by the quantization parameter in the range from 0 to 63 and is used as an index to derive a scaling matrix.
+| PPS             |  Picture Parameter Set | NAL type which defines information for one or more pictures within a coded video sequence
+| RBSP            |  Raw byte sequence payload | A syntax structure containing an integer number of bytes that is
+encapsulated in a NAL unit.
 | RC              |  Rate Control | Rate distortion optimization (RDO) to find the optimal balancing of rate and distortion which adjust by a given bit rate according to the video content.
-| VVC              | Versatile Video Coding<sup>[1](#ref1)</sup> <sup>[2](#ref2)</sup>  |  
+| RPR             |  Reference Picture Resampling | Adaptive resolution change without introducing an instantaneous decoder refresh (IDR) or intra random access picture (IRAP)
+| SPS             |  Sequence Parameter Set | NAL type which defines information for a series of concecutive coded video pictures
+
+| VVC             | Versatile Video Coding<sup>[1](#ref1)</sup> <sup>[2](#ref2)</sup>  |  
 
 
 # References
