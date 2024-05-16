@@ -17,9 +17,9 @@ When using piped input the input file has to be defined as `-`.  The option `--y
 # Encoding Modes
 
 VVenC can be used in different configurations:
-* Constant Quality Mode ( constant/fix QP )
-* Constant Quality Factor ( constant QP mode + subjecte optimization + maximum Bitrate )
-* Rate control(RC) with Variable Bitrate (VBR)
+* Constant Quality Mode (constant/fix QP)
+* Constant Quality Factor (constant QP mode + subjecte optimization + maximum Bitrate)
+* Rate control (RC) with Variable Bitrate (VBR)
 
 ## Constant Quality Mode (fix QP)
 
@@ -31,16 +31,16 @@ The following example takes the medium preset and uses the QP 30:
 
 ## Constant Quality Factor (CQF)
 
-The Constant Quality Factore mode takes a given quantization parameter (QP) to predefine a quality and optimizes the subjective (perceived)  
-video quality with a maximum bitrate.  
+The Constant Quality Factor mode takes a given quantization parameter (QP) to predefine a quality and optimizes the subjective (perceived) video quality with a maximum bitrate.  
 The maximum bitrate option can also be used in the constant bitrate mode.  
 
 The following example takes the medium preset and uses the QP 27 with a maximum bitrate of 5Mbit/s:  
 `vvencapp --preset medium -i input.yuv -s 1920x1080 -q 27 --qpa 1 -m 5M -o str.266`
 
-## Variable Bitrate Mode with rate control
-When talking about rate control the Constant Bitrate Mode (CBR) comes in mind first. In comparisson to CBR the VBR mode tries to achieve the lowest possible file size at the highest possible quality by a given bitrate. This results in a compressed bitstream that scores in the defined bitrate in average but will distribute the bits depending on the given content.  
-To prevent bitrate peaks the maximum bitrate option can be used which must be at least 1.5x the given target bitrate.
+## Variable Bitrate Mode (VBR) with rate control
+When talking about rate control the Constant Bitrate Mode (CBR) comes in mind first.  
+In comparisson to CBR the VBR mode tries to achieve the lowest possible file size at the highest possible quality by a given bitrate. This results in a compressed bitstream that scores in the defined bitrate in average but will distribute the bits depending on the given content.  
+To prevent bitrate peaks the maximum bitrate option can be used which must be at least 1.5x the given target bitrate.  
 VVenC can be uses in single-pass or two-pass rate control mode.
 
 In the following some examples of different rate control modes are shown.
@@ -51,14 +51,16 @@ In the following some examples of different rate control modes are shown.
 * Tow-pass rate control with subjective optimization maximum bitrate:  
 `vvencapp -i input.y4m -b 2M -m 5M -p 2 --qpa 1 -o str.266`
 
-The encoder application will run the two passes internally one after another.
-Both passes can be executed individually by defining the current pass. The intermediate results
-are written into a json file which must be defined by using the `--rcstatsfile` option.
-This example runs each pass individually by using the same options for each run but the pass number:  
+The encoder application will run the two passes internally one after another.  
+Both passes can be executed individually by defining the current pass.  
+The intermediate results are written into a json file which must be defined
+by using the option `--rcstatsfile`.  
+
+This example runs each pass individually by using for each run the same options but the pass number:  
 `vvencapp -i input.y4m -b 2M -m 5M -p 1 --pass 1 --rcstatsfile stats.json -o str.266`  
 `vvencapp -i input.y4m -b 2M -m 5M -p 2 --pass 2 --rcstatsfile stats.json -o str.266`  
 
-When using the second pass with other options as defined in the first pass unpredictable results and errors may occur.
+When using the second pass with other options then used in the first pass unpredictable results and errors may occur.
 
 
 # Preset Options
@@ -150,11 +152,14 @@ The default preset is medium and give a balanced configuration with good compres
 
 | **Abbreviation**             | **Meaning**           | **Description**  |
 | ---                    | ---                   | ---              |
-| ALF              |  Adaptive Loop Filter |  
+| ALF              |  Adaptive Loop Filter |  in-loop filter where coefficients are signaled in the bitstream based on image content and distortion of reconstructed picture
 | CTU              |  Coding Tree Unit | Basic processing unit
+| ISP              |  Intra Subpartition | based on Line-Based Intra Prediction (LIP) where intra-predicted blocks are devided into 2 or 4 subpartitions of at least 16 samples
 | MCTF              |  Motion Compensated Temporal Filtering | Pre-Processing apporach for improving compression efficiency depending on a QP
+| MIP              |  Matrix-based Intra Prediction |
 | QP              |  Quantization Parameter | The Quantization (https://en.wikipedia.org/wiki/Quantization_(image_processing)) is controlled by the quantization parameter in the range from 0 to 63 and is used as an index to derive a scaling matrix.
-| VVC              | Versative Video Coding<sup>[1](#ref1)</sup> <sup>[2](#ref2)</sup>  |  
+| RC              |  Rate Control | Rate distortion optimization (RDO) to find the optimal balancing of rate and distortion which adjust by a given bit rate according to the video content.
+| VVC              | Versatile Video Coding<sup>[1](#ref1)</sup> <sup>[2](#ref2)</sup>  |  
 
 
 # References
