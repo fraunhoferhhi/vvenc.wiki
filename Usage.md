@@ -3,14 +3,15 @@
 The encoder project includes two encoder executables, a simple encoder app (**vvencapp**) and a
 full featured expert encoder (**vvencFFapp**).
 
-# How to use the simple encoder app
+# How to use the encoder app
 
-The simple encoder app (vvencapp) can be used in one of five predefined presets. Each preset
+The encoder app (vvencapp) can be used in one of five predefined presets. Each preset
 represents a different tradeoff between encoder runtime and video quality. In the slowest preset,
 the encoder reaches the highest compression gain, whilst in the fastest preset the runtime is
 significantly decreased. These preset configurations have been determined based on the Pareto
-optimal configuration set of the encoder configuration space, which is detailed in <sup>[9](#ref9)</sup>. A list of
-the main encoder command line parameters is shown in the table.
+optimal configuration set of the encoder configuration space, which is detailed in <sup>[9](#ref9)</sup>.  
+A detailed overview of the tool configuration of each preset is available in the [Presets](https://github.com/fraunhoferhhi/vvenc/wiki/Presets) section.
+A list of the main encoder command line parameters is shown in the table.
 
 | **Option**             | **Default**           | **Description**  |
 | ---                    | ---                   | ---              |
@@ -43,76 +44,77 @@ Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x14
 pixels, the following call will encode the input file with the medium speedup preset:
 `vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -o str.266`
 
-# How to use the full featured expert mode encoder?
+# Best Practice
 
-The expert mode encoder (vvencFFapp) is based on the VTM configuration scheme. Most of the
-parameters have been kept similar to VTM, but for some parameters, additional modes are
-available. Furthermore, not supported options have been removed. Example configuration files
-for the expert mode encoder can be found in the cfg sub-directory as seen in the following table.
+In general the input can be defined as RAW YUV or by using y4m (https://wiki.multimedia.cx/index.php/YUV4MPEG2) input.
 
-| **Configuration File** | **Description**  |
-| --- | --- |
-| sequence.cfg |  Sequence specific configuration parameters. Must be always adapted to the input sequence.
-| randomaccess_[faster, fast, medium, slow, slower].cfg | Random access configuration for different presets. Each configuration file corresponds to one of the 5 preset modes.
-| qpa.cfg | Perceptually optimized QPA configuration file.
-| rc1p.cfg | Single pass rate control configuration, overriding default fix QP setup.
-| rc2p.cfg | Two pass rate control configuration, overriding default fix QP setup.
+Basic example by using RAW YUV 420 p input:  
+`vvencapp -i input.yuv -s 1920x1080 --fps 50/1 -o str.266`    
+As y4m contains the particular description of the content no further parameter have to be set:  
+`vvencapp -i input.y4m -o str.266`  
 
-## Example usage of vvencFFapp
-In order to start your first experiments with the expert mode encoder, adapt the
-sequence.cfg configuration file to your input YUV source file and use the following command:
-`vvencFFapp -c randomaccess_medium.cfg -c sequence.cfg`
+When using piped input the input file has to be defined as `-`.  The option `--y4m` must only be set when the piped input is in y4m syntax. e.g.:  
+`vvencapp -i -  --y4m -o str.266`  
 
-# How to map command line parameters of the standard encoder into the full featured expert mode encoder?
-The export mode encoder (**vvencFFapp**) can be used in the same manner as the standard encoder (**vvencapp**) by using the adapted expert option names. Be aware of that some options have different default values. The following table shows only expert options that differs from the standard encoder:
+## Encoding Modes
 
-| **Option(standard)**        | **Default**           | **Option(full feature)**  | **Default** |
-| ---                         | ---                   | ---                       | ---
-| --input,-i \<str\>          | -                     | --InputFile \<str\>       | -    
-| --size,-s \<wxh\>           | 1920x1080             | --Size,-s \<wxh\>         | 0x0  
-|                             |                       | --SourceWidth \<int\> --SourceHeight \<int\> | 0
-| --format,-c \<str\>         | yuv420                | --InputBitDepth \<int\>   | 8
-| --internal-bitdepth \<int\> | 10                    | --InternalBitDepth \<int\> | 10
-| --framerate,-r \<int\>      | 60                    | --FrameRate,-fr \<int\>   | 0
-| --framescale \<int\>        | 1                     | --FrameScale \<int\>      | 1
-| --tickspersec \<int\>       | 90000                 | --TicksPerSecond \<int\>  | 90000
-| --frames \<int\>            | 0                     | --FramesToBeEncoded \<int\> | 0
-| --frameskip \<int\>         | 0                     | --FrameSkip \<int\>       | 0  
-| --tiles \<cxr\>             | 1x1                   | --Tiles \<cxr\>           | 1x1
-| --output,-o \<str\>         | not set               | --BitstreamFile,-b \<str\> | not set
-| --qp,-q \<int\>             | 32                    | --QP \<int\>              | 32
-| --bitrate,-b \<int\>        | 0                     | --TargetBitrate \<int\>   | 0
-| --maxrate,-m \<int\>        | 0                     | --MaxBitrate \<int\>      | 0
-| --passes,-p \<int\>         | -1                    | --NumPasses \<int\>       | -1
-| --pass \<int\>              | -1                    | --Pass \<int\>            | -1
-| --rcstatsfile \<str\>       | -                     | --RCStatsFile \<str\>     | -
-| --qpa \<int\>               | 1                     | --PerceptQPA,-qpa \<int\> | 0
-| --refreshtype,-rt \<str\>   | cra                   | --DecodingRefreshType \<str\> | cra
-| --refreshsec,rs \<int\>     | 1                     | --RefreshSec \<int\>       | 1
-| --threads,-t \<int\>        | size >= 1280x720: <br> 8, else: 4 | --Threads,-t \<int\>    | 0
-| --hdr \<str\>              | off                    | --Hdr \<str\>            | off
-| --profile \<str\>          | auto                   | --Profile \<str\>        | auto
-| --level \<str\>            | auto                   | --Level \<str\>          | auto
-| --tier \<str\>             | auto                   | --Tier \<str\>           | auto
-| --accessunitdelimiter,-aud \<int\> | auto           | --AccessUnitDelimiter,-aud \<int\>   | auto
-| --vuiparameterspresent,-vui \<int\> | auto          | --VuiParametersPresent,-vui \<int\>  | auto
-| --hrdparameterspresent,-hrd \<int\> | auto          | --HrdParametersPresent,-hrd \<int\>  | auto
-| --decodedpicturehash,-dph \<int\> | off             | --SEIDecodedPictureHash,-dph \<int\> | off
+VVenC can be used in different configurations:
+* Constant Quality Mode (constant/fix QP)
+* Constant Quality Factor (constant QP mode + subjecte optimization + maximum Bitrate)
+* Rate control (RC) with Variable Bitrate (VBR)
 
-## Example vvencapp vs. vvencFFapp
+### Constant Quality Mode (fix QP)
 
-Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x144 pixels,  
-the following calls will encode the input file with the medium speedup preset with 1Mbit/s  
-by using Two pass rate control.  
-Both calls will produce the same output.
+For constant Quality the quantization parameter (QP) has to be specified in the range of 0-63.  
+where the default QP of 32 will give an average good quality. The higher the QP the less bitrate and the worse the quality of the compressed video. The lower the QP the more bitrate and better the video quality gets. Good results can be received in the range between QP 21 and 47.  
 
-**Standard encoder:**
+The following example takes the medium preset and uses the QP 30:  
+`vvencapp --preset medium -i input.yuv -s 1920x1080 --fps 50/1 -q 30 -o str.266`
 
-`vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -b 1000000 -p 2 -o str.266`
+### Constant Quality Factor (CQF)
 
-**Full featured expert mode encoder:**
+The Constant Quality Factor mode takes a given quantization parameter (QP) to predefine a quality and optimizes the subjective (perceived) video quality with a maximum bitrate.  
+The maximum bitrate option can also be used in the constant bitrate mode.  
 
-`vvencFFapp --preset medium --InputFile BUS_176x144_75@15.yuv -s 176x144 -fr 15 -TargetBitrate 1000000 --NumPasses 2 -qpa 1 -t -1 -b str.266`
+The following example takes the medium preset and uses the QP 27 with a maximum bitrate of 5Mbit/s:  
+`vvencapp --preset medium -i input.yuv -s 1920x1080 -q 27 --qpa 1 -m 5M -o str.266`
+
+### Variable Bitrate Mode (VBR) with rate control
+When talking about rate control the Constant Bitrate Mode (CBR) comes in mind first.  
+In comparisson to CBR the VBR mode tries to achieve the lowest possible file size at the highest possible quality by a given bitrate. This results in a compressed bitstream that scores in the defined bitrate in average but will distribute the bits depending on the given content.  
+To prevent bitrate peaks the maximum bitrate option can be used which must be at least 1.5x the given target bitrate.  
+VVenC can be uses in single-pass or two-pass rate control mode.
+
+In the following some examples of different rate control modes are shown.
+
+* Single-pass rate control with maximum bitrate:  
+`vvencapp -i input.y4m -b 2M -m 5M -p 1 -o str.266`
+
+* Tow-pass rate control with subjective optimization maximum bitrate:  
+`vvencapp -i input.y4m -b 2M -m 5M -p 2 --qpa 1 -o str.266`
+
+The encoder application will run the two passes internally one after another.  
+Both passes can be executed individually by defining the current pass.  
+The intermediate results are written into a json file which must be defined
+by using the option `--rcstatsfile`.  
+
+This example runs each pass individually by using for each run the same options but the pass number:  
+`vvencapp -i input.y4m -b 2M -m 5M -p 1 --pass 1 --rcstatsfile stats.json -o str.266`  
+`vvencapp -i input.y4m -b 2M -m 5M -p 2 --pass 2 --rcstatsfile stats.json -o str.266`  
+
+When using the second pass with other options then used in the first pass unpredictable results and errors may occur.
+
+### Special use cases with rate control
+
+#### Chunk based encoding (e.g. for Dynamic Adaptive Streaming over HTTP (DASH))  
+
+`vvencapp -i input_3840x2160.y4m -b 4M -m 8M -rt cra_cre -rs 4 --additional MaxPicSize=3840x2160 -o str_3840x2160.266`  
+`vvencapp -i input_1920x1080.y4m -b 2M -m 4M -rt cra_cre -rs 4 --additional MaxPicSize=3840x2160 -o str_1920x1080.266`  
+`vvencapp -i input_1280x720.y4m  -b 1M -m 2M -rt cra_cre -rs 4 --additional MaxPicSize=3840x2160 -o str_1280x720.266`  
+The refresh type defines the RASL encoding contraint and RPR.  
+The chunk size is given as Intra period in seconds (4 seconds in this example).  
+The MaxPicSize constraint defines the maximal possible resolution which is signalized in the SPS.
+
 
 # Library
 
@@ -200,6 +202,78 @@ vvenc_encoder_close( encoder );
 vvenc_YUVBuffer_free( yuvbuf, true  ); // release storage and payload memory
 vvenc_accessUnit_free( au, true ); // release storage and payload memory
 ```
+
+# How to use the full featured expert mode encoder?
+
+The expert mode encoder (vvencFFapp) is based on the VTM configuration scheme. Most of the
+parameters have been kept similar to VTM, but for some parameters, additional modes are
+available. Furthermore, not supported options have been removed.  
+Example configuration files for the expert mode encoder can be found in the cfg sub-directory as seen in the following table.  
+Nevertheless the expert mode encoder application is not installed per default anymore.
+
+| **Configuration File** | **Description**  |
+| --- | --- |
+| sequence.cfg |  Sequence specific configuration parameters. Must be always adapted to the input sequence.
+| randomaccess_[faster, fast, medium, slow, slower].cfg | Random access configuration for different presets. Each configuration file corresponds to one of the 5 preset modes.
+| qpa.cfg | Perceptually optimized QPA configuration file.
+| rc1p.cfg | Single pass rate control configuration, overriding default fix QP setup.
+| rc2p.cfg | Two pass rate control configuration, overriding default fix QP setup.
+
+## Example usage of vvencFFapp
+In order to start your first experiments with the expert mode encoder, adapt the
+sequence.cfg configuration file to your input YUV source file and use the following command:
+`vvencFFapp -c randomaccess_medium.cfg -c sequence.cfg`
+
+# How to map command line parameters of the standard encoder into the full featured expert mode encoder?
+The export mode encoder (**vvencFFapp**) can be used in the same manner as the standard encoder (**vvencapp**) by using the adapted expert option names. Be aware of that some options have different default values. The following table shows only expert options that differs from the standard encoder:
+
+| **Option(standard)**        | **Default**           | **Option(full feature)**  | **Default** |
+| ---                         | ---                   | ---                       | ---
+| --input,-i \<str\>          | -                     | --InputFile \<str\>       | -    
+| --size,-s \<wxh\>           | 1920x1080             | --Size,-s \<wxh\>         | 0x0  
+|                             |                       | --SourceWidth \<int\> --SourceHeight \<int\> | 0
+| --format,-c \<str\>         | yuv420                | --InputBitDepth \<int\>   | 8
+| --internal-bitdepth \<int\> | 10                    | --InternalBitDepth \<int\> | 10
+| --framerate,-r \<int\>      | 60                    | --FrameRate,-fr \<int\>   | 0
+| --framescale \<int\>        | 1                     | --FrameScale \<int\>      | 1
+| --tickspersec \<int\>       | 90000                 | --TicksPerSecond \<int\>  | 90000
+| --frames \<int\>            | 0                     | --FramesToBeEncoded \<int\> | 0
+| --frameskip \<int\>         | 0                     | --FrameSkip \<int\>       | 0  
+| --tiles \<cxr\>             | 1x1                   | --Tiles \<cxr\>           | 1x1
+| --output,-o \<str\>         | not set               | --BitstreamFile,-b \<str\> | not set
+| --qp,-q \<int\>             | 32                    | --QP \<int\>              | 32
+| --bitrate,-b \<int\>        | 0                     | --TargetBitrate \<int\>   | 0
+| --maxrate,-m \<int\>        | 0                     | --MaxBitrate \<int\>      | 0
+| --passes,-p \<int\>         | -1                    | --NumPasses \<int\>       | -1
+| --pass \<int\>              | -1                    | --Pass \<int\>            | -1
+| --rcstatsfile \<str\>       | -                     | --RCStatsFile \<str\>     | -
+| --qpa \<int\>               | 1                     | --PerceptQPA,-qpa \<int\> | 0
+| --refreshtype,-rt \<str\>   | cra                   | --DecodingRefreshType \<str\> | cra
+| --refreshsec,rs \<int\>     | 1                     | --RefreshSec \<int\>       | 1
+| --threads,-t \<int\>        | size >= 1280x720: <br> 8, else: 4 | --Threads,-t \<int\>    | 0
+| --hdr \<str\>              | off                    | --Hdr \<str\>            | off
+| --profile \<str\>          | auto                   | --Profile \<str\>        | auto
+| --level \<str\>            | auto                   | --Level \<str\>          | auto
+| --tier \<str\>             | auto                   | --Tier \<str\>           | auto
+| --accessunitdelimiter,-aud \<int\> | auto           | --AccessUnitDelimiter,-aud \<int\>   | auto
+| --vuiparameterspresent,-vui \<int\> | auto          | --VuiParametersPresent,-vui \<int\>  | auto
+| --hrdparameterspresent,-hrd \<int\> | auto          | --HrdParametersPresent,-hrd \<int\>  | auto
+| --decodedpicturehash,-dph \<int\> | off             | --SEIDecodedPictureHash,-dph \<int\> | off
+
+## Example vvencapp vs. vvencFFapp
+
+Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x144 pixels,  
+the following calls will encode the input file with the medium speedup preset with 1Mbit/s  
+by using Two pass rate control.  
+Both calls will produce the same output.
+
+**Standard encoder:**
+
+`vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -b 1000000 -p 2 -o str.266`
+
+**Full featured expert mode encoder:**
+
+`vvencFFapp --preset medium --InputFile BUS_176x144_75@15.yuv -s 176x144 -fr 15 -TargetBitrate 1000000 --NumPasses 2 -qpa 1 -t -1 -b str.266`
 
 # References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
