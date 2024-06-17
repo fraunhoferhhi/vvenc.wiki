@@ -39,7 +39,7 @@ This section describes how VVenC can be enabled into the current mast and older 
 7. Check if FFmpeg supports VVC  
 `ffmpeg -hide_banner -codecs | grep vvc`  
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (encoders: libvvenc)`
-If libvvdec is also enabled, it should be shown in the codecs list as well:
+If libvvdec is also enabled, it should be shown in the codecs list as well:  
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (decoders: libvvdec ) (encoders: libvvenc )`   
 
 In case you want to revert all changes the master can be cleaned up to origin/master by using:  
