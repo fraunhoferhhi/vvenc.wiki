@@ -217,7 +217,7 @@ Run FFmpeg help to see available options for encoder and decoder:
 `ffmpeg -h encoder=libvvenc`
 
 `Encoder libvvenc [H.266 / VVC Encoder VVenC]:`  
-`    General capabilities: delay threads`  
+`    General capabilities: dr1 delay threads`  
 `    Threading capabilities: other`  
 `    Supported pixel formats: yuv420p10le`  
 
