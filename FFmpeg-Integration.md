@@ -1,14 +1,13 @@
-Currently for VVC FFmpeg supports a decoder only. The VVC decoder is almost feature complete and still optimized but not as fast and realtime capable as VVdeC.  
-Fortunately community patches have been submitted for VVdeC and VVenC support which are currently reviewed.  
+VVenC is officially supported in FFmpeg since 15th June 2024 (revision c75940db29).  
+The VVC decoder is almost feature complete and is still being optimized but not as fast and realtime capable as VVdeC.  
 
-The submitted patch series is called ['Add support for H266/VVC'](https://patchwork.ffmpeg.org/project/ffmpeg/list/?series=11673) and adds support for VVdeC and VVenC to FFmpeg.
-The latest patchset does apply to the current master and the latest tag 7.0.  
-The current working revision '1b41631185' or release 7.0.
+This section describes how VVenC can be enabled into the current mast and older FFmpeg version and how VVdeC can be added to FFmpeg.
 
 * To build FFmpeg the general compilation guide is needed:  
 [https://trac.ffmpeg.org/wiki/CompilationGuide](https://trac.ffmpeg.org/wiki/CompilationGuide)
-
 * To patch FFmpeg for VVenC and VVdeC support follow the guide depending on your operating system.
+
+* VVenC can be enabled in FFmpeg by setting '--enable-libvvenc' in the configure step
 
 # Linux
 
@@ -19,32 +18,29 @@ The current working revision '1b41631185' or release 7.0.
 1. Clone FFmpeg and to into the downloaded folder  
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
-2. Checkout the master, latest working FFmpeg version or use the latest tag 7.0)
-  * for latest working version: `git checkout 1b41631185`  
-  * for latest tag: `git checkout release/7.0`  
-3. Download the latest VVC patchset from ffmpeg patchwork  
-* `wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/11673/mbox/`  
-4. Patch FFmpeg with the downloaded patch file for VVC support  
-* `git apply --check Add-support-for-H266-VVC.patch`  
-* `git apply Add-support-for-H266-VVC.patch`  
+2. Checkout the master   
+   Additional: If you are using a FFmpeg version before 15th June 2024 or the latest FFmpeg tag 7.0, the latest VVenC patch have to be applied manually:
+   * `wget -O libvvenc.patch https://patchwork.ffmpeg.org/series/12059/mbox/`  
+   * `git apply --check libvvenc.patch`  
+   * `git apply libvvenc.patch`  
+3. Additional: If you need VVdeC as an additional VVC decoder, download and patch with the latest VVdeC Patch from the FFmpeg patchwork:
+   * `wget -O libvvdec.patch https://patchwork.ffmpeg.org/series/11760/mbox/`  
+   * `git apply --check libvvdec.patch`  
+   * `git apply libvvdec.patch`  
 
-  If any issues occur, please use latest working revision `1b41631185`  
-  clean the master, checkout and apply patch:  
-  `git reset --hard`  
-  `git clean -df`  
-  `git checkout 1b41631185`  
-  `git apply Add-support-for-H266-VVC.patch` 
-   
+  
 5. Configure and build FFmpeg  
-* `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`  
+* `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvenc` 
+  * if you have applied the libvvdec patch, VVdeC can be enabled by adding: `--enable-libvvdec`
   * Add more options to your configure command to enable all needed tools and codecs
 * `make`   (use `make -j` to compile multi-threaded)
 6. Install ffmpeg (optional step)  
 * `sudo make install`   
 7. Check if FFmpeg supports VVC  
 `ffmpeg -hide_banner -codecs | grep vvc`  
+`DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (encoders: libvvenc)`
+If libvvdec is also enabled, it should be shown in the codecs list as well:
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (decoders: libvvdec ) (encoders: libvvenc )`   
-* if libvvdec and libvvenc are not listed, something went wrong
 
 In case you want to revert all changes the master can be cleaned up to origin/master by using:  
 `git reset --hard`  
@@ -56,8 +52,10 @@ Checkout ffmpeg 7.0, download latest patchset and apply:
 `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
 `cd ffmpeg`  
 `git checkout release/7.0`  
-`wget -O Add-support-for-H266-VVC.patch https://patchwork.ffmpeg.org/series/11673/mbox/`  
-`git apply Add-support-for-H266-VVC.patch` 
+`wget -O libvvenc.patch https://patchwork.ffmpeg.org/series/12059/mbox/`  
+`git apply libvvenc.patch` 
+`wget -O libvvdec.patch https://patchwork.ffmpeg.org/series/11760/mbox/`  
+`git apply libvvdec.patch`
 
 # MacOS
 
@@ -79,8 +77,12 @@ Alternatively install via Homebrew: `brew install vvdec`
 2. Build and install VVenC:  
 `sudo make g=ninja install install-prefix=/usr/local`  
 Alternatively install via Homebrew: `brew install vvenc`  
-3. configure and build FFmpeg (after patch has been applied):  
-`./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvdec --enable-libvvenc`
+3. configure and build FFmpeg:  
+  * VVenC and VVdeC support:
+`./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvenc --enable-libvvdec`
+  * VVenC support: 
+`./configure --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=arm64 --enable-demuxer=dash --enable-libxml2 --enable-libvvenc`
+
 
 # Windows
 
@@ -126,11 +128,9 @@ do_changeFFmpegConfig "$license"
 ```
 * Go into next line and insert the following code to apply the patchset:  
 ```sh
-if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-2-chris10317h5@gmail.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-3-chris10317h5@gmail.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+if [[ $bits = 64bit ]] && enabled_any libvvdec; then
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec"
 fi
 ```
 * Save and close the file `media-autobuild_suite/build/media-suite_compile.sh`
@@ -164,11 +164,13 @@ do_changeFFmpegConfig "$license"
 ```
 * Go into next line and insert the following code to apply the patchset:  
 ```sh
-if [[ $bits = 64bit ]] && enabled_any libvvdec libvvenc; then
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-2-chris10317h5@gmail.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
-	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240506170319.43685-3-chris10317h5@gmail.com/mbox/" am  ||
-          do_removeOptions "--enable-libvvdec --enable-libvvenc"
+if [[ $bits = 64bit ]] && enabled_any libvvenc; then
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240605195146.11763-2-chris10317h5@gmail.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvenc"
+fi
+if [[ $bits = 64bit ]] && enabled_any libvvdec; then
+	  do_patch "https://patchwork.ffmpeg.org/project/ffmpeg/patch/20240514150936.39657-3-chris10317h5@gmail.com/mbox/" am  ||
+          do_removeOptions "--enable-libvvdec"
 fi
 ```
 
@@ -220,33 +222,19 @@ Run FFmpeg help to see available options for encoder and decoder:
 `    Supported pixel formats: yuv420p10le`  
 
 `libvvenc-vvc encoder AVOptions:`  
-`  -preset            <int>        E..V....... set encoding preset(0: faster - 4: slower (from 0 to 4) (default medium)`  
+`  -preset            <int>        E..V....... set encoding preset(from 0 to 4) (default medium)`  
 `     faster          0            E..V....... 0`  
 `     fast            1            E..V....... 1`  
 `     medium          2            E..V....... 2`  
 `     slow            3            E..V....... 3`  
 `     slower          4            E..V....... 4`  
 `  -qp                <int>        E..V....... set quantization (from 0 to 63) (default 32)`  
+`  -qpa               <boolean>    E..V....... set subjective (perceptually motivated) optimization (default true)`  
+`  -passlogfile       <string>     E..V....... Filename for 2 pass stats`  
+`  -stats             <string>     E..V....... Filename for 2 pass stats`  
 `  -period            <int>        E..V....... set (intra) refresh period in seconds (from 1 to INT_MAX) (default 1)`  
-`  -subjopt           <boolean>    E..V....... set subjective (perceptually motivated) optimization (default true)`  
-`  -bitdepth8         <boolean>    E..V....... set 8bit coding mode (default false)`  
 `  -vvenc-params      <dictionary> E..V....... set the vvenc configuration using a :-separated list of key=value parameters`  
-`  -levelidc          <int>        E..V....... vvc level_idc (from 0 to 105) (default 0)`  
-`     0               0            E..V....... auto`  
-`     1               16           E..V....... 1`  
-`     2               32           E..V....... 2`  
-`     2.1             35           E..V....... 2.1`  
-`     3               48           E..V....... 3`  
-`     3.1             51           E..V....... 3.1`  
-`     4               64           E..V....... 4`  
-`     4.1             67           E..V....... 4.1`  
-`     5               80           E..V....... 5`  
-`     5.1             83           E..V....... 5.1`  
-`     5.2             86           E..V....... 5.2`  
-`     6               96           E..V....... 6`  
-`     6.1             99           E..V....... 6.1`  
-`     6.2             102          E..V....... 6.2`  
-`     6.3             105          E..V....... 6.3`  
+`  -level             <string>     E..V....... Specify level (as defined by Annex A)`  
 `  -tier              <int>        E..V....... set vvc tier (from 0 to 1) (default main)`  
 `     main            0            E..V....... main`  
 `     high            1            E..V....... high`  
@@ -264,56 +252,50 @@ The decoder doen´t have any additional options. Capabilities can be shown by:
 ## Basic 
 
 * Encode a RAW video file with VVenC into mp4:  
-`ffmpeg -f rawvideo -vcodec rawvideo -s 1920x1080 -framerate 25 -pix_fmt yuv420p -i file_1080p_25Hz_420_8bit.yuv -an -vcodec vvc output.mp4`
+`ffmpeg -f rawvideo -vcodec rawvideo -s 1920x1080 -framerate 25 -pix_fmt yuv420p -i file_1080p_25Hz_420_8bit.yuv -an -vcodec libvvenc output.mp4`
 
 * Encode with VVenC by using a preset and bitrate:  
-`ffmpeg -i <input> -c:v vvc -b:v 2600k -preset faster <output>`
+`ffmpeg -i <input> -c:v libvvenc -b:v 2600k -preset faster <output>`
 > available presets: faster,fast,medium,slow,slower
 
 * Set thread count (default: auto detection)  
-`ffmpeg -i <input> -an -vcodec vvc -threads 6 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -threads 6 <output>`
 
 ## Encoder specific parameter (vvenc-params)
 
 * Set any available VVenC parameter via -vvenc-params (separated by :) e.g.  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params bitrate=1M:passes=2:pass=1 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params intraperiod=64:decodingrefreshtype=idr:poc0idr=1:internalbitdepth=8 <output>`
 
 * Combines command with all available VVenC options:  
-`ffmpeg -i <input> -an -vcodec vvc -b:v 2M -subjopt 0 -period 2 -preset medium -vvenc-params passes=2:pass=1 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -b:v 2M -qpa 0 -period 2 -preset medium -vvenc-params internalbitdepth=8:decodingrefreshtype=idr <output>`
 
 ### Special options via vvenc-params
 * using low decoder energy preset (preset must be set to medium)  
-`ffmpeg -i <input> -an -vcodec vvc -preset medium -vvenc-params "NumRefPics=2:DeblockLastTLayers=1:MaxMTTDepth=332222:MaxMTTDepthI=3:Affine=3:ALFSpeed=1:BCW=2:BIO=0:DMVR=0:ISP=0:LFNST=0:LMCSEnable=0:MIP=0:FastMIP=0:SAO=2:SbTMVP=0:FastMrg=2" <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -preset medium -vvenc-params "NumRefPics=2:DeblockLastTLayers=1:MaxMTTDepth=332222:MaxMTTDepthI=3:Affine=3:ALFSpeed=1:BCW=2:BIO=0:DMVR=0:ISP=0:LFNST=0:LMCSEnable=0:MIP=0:FastMIP=0:SAO=2:SbTMVP=0:FastMrg=2" <output>`
 
 ## Rate control (VBR mode)
 
 * Set target bitrate (VBR mode) (default: 200kbit/s)  
-`ffmpeg -i <input> -an -vcodec vvc -b:v 2000k <output>`  
-`ffmpeg -i <input> -an -vcodec vvc -b:v 2M <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -b:v 2000k <output>`  
+`ffmpeg -i <input> -an -vcodec libvvenc -b:v 2M <output>`
 
 * the maxrate option is available since VVenC v1.9.0 and must be at least 1.5x of the target rate  
-`ffmpeg -i <input> -an -vcodec vvc -b:v 2M -maxrate 3M <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -b:v 2M -maxrate 3M <output>`
 
 * Set 2-pass encoding (default: single pass)  
 1. run 1st pass:  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params passes=2:pass=1:rcstatsfile=stats.json -b:v 2M -f null /dev/null`  
+`ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M -f null /dev/null`  
 1. run 2nd pass:  
-`ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params passes=2:pass=2:rcstatsfile=stats.json -b:v 2M <output>` 
+`ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -b:v 2M <output>` 
 
 combined call:
 ```sh
-ffmpeg -i <input> -an          -vcodec vvc -vvenc-params passes=2:pass=1:rcstatsfile=stats.json -b:v 2M -f null /dev/null &&  
-ffmpeg -i <input> -acodec copy -vcodec vvc -vvenc-params passes=2:pass=2:rcstatsfile=stats.json -b:v 2M <output>  
+ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M -f null /dev/null &&  
+ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M <output>  
 ```  
 
-> * rcstatsfile defines a json files where the statistics of the 1st pass are written to.  
-> * If not given a default statsfile 'vvenc-rcstats.json' is used.  
-> * Be aware to use  unique statfiles when running several ffmpeg instances!  
-> * If they are not unique all instances writes into the same file which leads to encoder failures  
-> * As first pass does not output anything, you can set a filename or `-f null /dev/null` (windows: `-f null NUL`)
-
 * Set fix qp mode (default: off)  
-`ffmpeg -i <input> -an -vcodec vvc -b:v 0 -qp 25 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -b:v 0 -qp 25 <output>`
 
 ## PSNR based encoding
 
@@ -322,30 +304,27 @@ That means the encoder will perform for better subjective quality and better MS-
 When this setting is disabled the encoder performs for better PSRN and VMAF results.  
 
 * Disable perceptual optimization for better PSNR and VMAF ( default: enabled )  
-`ffmpeg -i <input> -an -vcodec vvc -subjopt 0 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -qpa 0 <output>`
 
 ## Intra Period (also known as GOP or keyframe interval) and decoding refresh types
 
 * Set intra period (keyframe interval) to 2 seconds ( default: 1sec )  
-`ffmpeg -i <input> -an -vcodec vvc -period 2 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -period 2 <output>`
 
 * Set intra period (keyframe interval) in frames to 64  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params intraperiod=64 <output>`
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params intraperiod=64 <output>`
 
 * Set decoding refreshtype ( idr,cra,idr2,cra_cre, default: cra )  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "decodingrefreshtype=idr" <output>`  
-> idr : closed GOP  
-> cra : open GOP  
-> cra_cre : open GOP for streaming  
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params "decodingrefreshtype=idr" <output>`  
+  * idr : closed GOP  
+  * cra : open GOP  
+  * cra_cre : open GOP for streaming  
 
 
 ## 8-bit coding
 Be aware of that this feature is only working for VVenC version >= v1.9.1.  
 Please be also aware of, the input content is always converted to `yuv420p10le` as the VVenC library only supports 10-bit input.  
-`ffmpeg -i <input> -an -vcodec vvc -bitdepth8 1 <output>`  
-
-This feature can also be used via -vvenc-params:  
-`ffmpeg -i <input> -an -vcodec vvc -vvenc-params "InternalBitDepth=8" <output>`  
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params InternalBitDepth=8 <output>`  
 
 ## HDR and SDR signalization for RAW input
 * signalization is only needed when input does not contain specific information  
@@ -356,12 +335,12 @@ This feature can also be used via -vvenc-params:
 ## Special Encoding options
 
 * Tile encoding for faster multithreading when using more than 8 threads  
-`ffmpeg -i <input> -an -vcodec vvc -threads 16 -vvenc-params wavefrontsynchro=1:tiles=2x2 <output>`  
+`ffmpeg -i <input> -an -vcodec libvvenc -threads 16 -vvenc-params wavefrontsynchro=1:tiles=2x2 <output>`  
 
 ## Transcoding 
 
 * Transcode Transport stream file with VVC into ISOBMFF file format:  
-`ffmpeg -i input.ts -an -vcodec vvc output.mp4`
+`ffmpeg -i input.ts -an -vcodec libvvenc output.mp4`
 
 * Extract RAW ES from mp4:  
 `ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
@@ -398,10 +377,7 @@ All test bitstreams from JVET can be found at:
 https://www.itu.int/wftp3/av-arch/jvet-site/bitstream_exchange/VVC/draft_conformance/draft6/
 
 # Disclaimer
-This installation guide will only work as long as the patch series can be merged with the FFmpeg master.  
-The used patchset is an community submitted patch and not merged into the master nor checked by the developer team.  
-This guide was tested with FFmpeg commit `9413bdc381` and patchset v7.
-
+The used libvvdec patchset is an community submitted patch and not merged into the master nor checked by the developer team.  
 
 
 
