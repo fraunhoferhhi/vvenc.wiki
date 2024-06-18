@@ -31,16 +31,6 @@ This section describes how VVenC can be enabled and used in FFmpeg.
 `ffmpeg -hide_banner -codecs | grep vvc`  
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (encoders: libvvenc)`
 
-
-## Using latest FFmpeg release 7.0 ("Dijkstra")
-
-Checkout ffmpeg 7.0, download latest patchset for libvvenc support and apply:  
-`git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`  
-`cd ffmpeg`  
-`git checkout release/7.0`  
-`wget -O libvvenc.patch https://patchwork.ffmpeg.org/series/12059/mbox/`  
-`git apply libvvenc.patch` 
-
 # MacOS
 
 In general you can follow the guidelines for Linux when build on MacOS.  
