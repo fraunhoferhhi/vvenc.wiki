@@ -172,7 +172,7 @@ Run FFmpeg help to see available options for encoder and decoder:
 * Set any available VVenC parameter via -vvenc-params (separated by :) e.g.  
 `ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params intraperiod=64:decodingrefreshtype=idr:poc0idr=1:internalbitdepth=8 <output>`
 
-* Combines command with all available VVenC options:  
+* Combines command with some available VVenC options:  
 `ffmpeg -i <input> -an -vcodec libvvenc -b:v 2M -qpa 0 -period 2 -preset medium -vvenc-params internalbitdepth=8:decodingrefreshtype=idr <output>`
 
 * using low decoder energy preset (preset must be set to medium)  
