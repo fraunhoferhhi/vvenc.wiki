@@ -1,6 +1,8 @@
 In the following, key publications (including standardization input documents) regarding VVenC, its development and implementation aspects are listed:
 
 For general referencing of VVenC, please use:
+* A. Henkel et al., "**Fast First Pass in Two-Pass Video Encoding Using Sub-Sampling**," 2024 Picture Coding Symposium (PCS), Taichung, Taiwan, 2024, pp. 1-5, doi: 10.1109/PCS60826.2024.10566444.
+
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
