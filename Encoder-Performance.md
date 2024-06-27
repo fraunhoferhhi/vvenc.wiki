@@ -225,26 +225,6 @@ for VVenC v1.11.0 with perceptually optimized QPA enabled._
   </tr>
 </table>
 
-# Multi-Threading
-
-In _Figure 5_ the multi-threading performance scaling is shown for the _faster_, _fast _and _medium _presets for up to 16 threads for HD and UHD test sequences respectively (for version 1.6.0). It is apparent, that the threading performance is better with the _fast_ and _faster _presets when utilizing more than 8 cores for HD or 12 for UHD.
-
-![VVenC MT HD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0_mt_HD.png)
-![VVenC MT UHD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0_mt_UHD.png)
-
-_Figure 5: Multi-threading speedup dependent on the number of used threads for version 1.6.0. The tests were performed on high-performance computer with an AMD EPYC 7502P 32-core processor._
-
-While the current multi-threading approach has only minimal influence on the compression performance of around 0.5% bit-rate increase for the same visual quality, there are additional options allowing to significantly increase the multi-threading performance.
-
-When operating the encoder in an area where the speedup curve saturates, the multi-threading performance can be improved by setting some additional parameters. For all presets Wavefront Parallel Processing (WPP) can be enabled by **--WaveFrontSynchro=1**, which reduces the encoding lag of Coding Tree Unit (CTU) lines within a picture. Additionally, for medium, slow and slower presets, **--CTUSize=64** can be set, allowing it to achieve a scaling similar to the faster and fast presets. Both options are only available in the expert app and come with a gain trade-off. The latter option is enabled by default for the fast and faster presets. Since version 1.3.0, tile parallelism can be enabled by adding **--Tiles=CxR** to the full featured encoder command line or **--tiles CxR** to the simple encoder command line. C and R specify the number of tile columns and rows, respectively. Tile parallelism can be beneficial when the threading speedup saturates, especially for small CTU sizes and large resolutions, but it also comes at an efficiency trade-off.
-
-Enabling both WPP and tiles increases the multi-threading scaling as show in _Figure 6_ at a cost of 3-5% bitrate increase for the same visual quality, depending on the resolution and preset.
-
-![VVenC MT HD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0_mt_HD_wpp_tiles.png)
-![VVenC MT UHD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0_mt_UHD_wpp_tiles.png)
-
-_Figure 6: Multi-threading speedup dependent on the number of used threads for version 1.6.0 when using WPP and a 2x2 tile configuration. The tests were performed on high-performance computer with an AMD EPYC 7502P 32-core processor._
-
 # Rate Control
 
 To support encoding with a predefined target rate instead of a fixed QP in which the final bitrate is generally unknown beforehand, VVenC includes one- and two-pass rate control <sup>[16](#ref16),[17](#ref17)</sup>. The one-pass (GOP-wise) rate control uses a short look-ahead window to collect information on-the-fly by fast encoding all frames in the group of pictures (GOP) covered by the window. It is intended for applications that cannot perform a full first pass through the entire sequence. The two-pass (sequence-wise) rate control includes a first, fast encoding pass in which the statistics for the entire sequence are collected in advance. This information is then used in the second pass to improve the rate control performance at the cost of increased encoding time. In addition, rate capping by means of a maximum rate parameter is supported in one- and two-pass mode <sup>[18](#ref18)</sup>.
