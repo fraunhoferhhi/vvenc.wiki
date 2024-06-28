@@ -33,9 +33,12 @@ A list of the main encoder command line parameters is shown in the table.
 | --rcstatsfile <str>    | not set | Rate control statistics file, to store or load first pass rate control statistics data.
 | --qpa <int>            | 1  | Perceptual QP adaptation (QPA) to improve subjective video quality (0: off, 1: on)
 | --refreshsec,-rs <int> | 1  | Intra period/refresh in seconds
+| --refreshtype,-rt <str> | cra  | intra refresh type (idr, cra, cra_cre: CRA, constrained RASL picture encoding)
 | --hdr <str>            | off  | HDR mode of the input signal: SDR (`off`), HDR10 with PQ transfer function and BT.709 color primaries (`pq` or `hdr10`) or BT.2020 color primaries (`pq_2020` or `hdr10_2020`), HLG transfer function and BT.709 color primaries (`hlg`) or BT.2020 color primaries (`hlg_2020`)
 | --sdr <str>            | off  | SDR mode of the input signal: SDR (`off`), SDR with BT.709, BT.2020 or BT.470BG (`sdr_709`,`sdr_2020`,`sdr_470bg`)
 | --threads,-t <int>     | Size ≥ 720p: 8 else: 4  | Number of threads (1..N)
+| --mtprofile  <int>     | auto | enable automatic multi-threading setting (enables tiles, IFP and WPP automatically depending on the number of threads)
+| --ifp        <int>     | auto | inter-frame parallelization(IFP) (0: off, 1: on, with sync. offset of two CTU lines)
 | --additional <str>     | not set  | additional options as string (e.g: "bitrate=1000000:passes=1")
 
 ## Example usage of vvencapp
