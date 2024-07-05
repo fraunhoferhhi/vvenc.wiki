@@ -196,7 +196,7 @@ Run FFmpeg help to see available options for encoder and decoder:
 combined call:
 ```sh
 ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M -f null /dev/null &&  
-ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M <output>  
+ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -b:v 2M <output>  
 ```  
 
 ## Fix QP mode
