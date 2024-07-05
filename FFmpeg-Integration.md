@@ -178,7 +178,7 @@ Run FFmpeg help to see available options for encoder and decoder:
 * using low decoder energy preset (preset must be set to medium)  
 `ffmpeg -i <input> -an -vcodec libvvenc -preset medium -vvenc-params "NumRefPics=2:DeblockLastTLayers=1:MaxMTTDepth=332222:MaxMTTDepthI=3:Affine=3:ALFSpeed=1:BCW=2:BIO=0:DMVR=0:ISP=0:LFNST=0:LMCSEnable=0:MIP=0:FastMIP=0:SAO=2:SbTMVP=0:FastMrg=2" <output>`
 
-## Rate control (VBR mode)
+## VBR Rate control ([Variable Bitrate Mode](https://github.com/fraunhoferhhi/vvenc/wiki/Usage#variable-bitrate-mode-vbr-with-rate-control))
 
 * Set target bitrate (VBR mode) (default: 200kbit/s)  
 `ffmpeg -i <input> -an -vcodec libvvenc -b:v 2000k <output>`  
@@ -199,7 +199,7 @@ ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M -f null /dev/nul
 ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -b:v 2M <output>  
 ```  
 
-## Fix QP mode
+## Fix QP mode ([Constant Quality Mode](https://github.com/fraunhoferhhi/vvenc/wiki/Usage#constant-quality-mode-fix-qp))
 * libvvenc runs in fix QP mode per default, when a bitrate is not defined  
 `ffmpeg -i <input> -an -vcodec libvvenc -qp 25 <output>`  
 
