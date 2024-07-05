@@ -203,6 +203,10 @@ ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -b:v 2M <output>
 * libvvenc runs in fix QP mode per default, when a bitrate is not defined  
 `ffmpeg -i <input> -an -vcodec libvvenc -qp 25 <output>`  
 
+## CQF mode ([Constant Quality Factor](https://github.com/fraunhoferhhi/vvenc/wiki/Usage#constant-quality-factor-cqf))
+* this mode is available since vvenc v1.12.0
+`ffmpeg -i <input> -an -vcodec libvvenc -qp 25 -maxrate 10M <output>`  
+
 ## PSNR based encoding
 
 The parameter `-qpa` enabled per default and will tune the encoder for perceptual quality.  
