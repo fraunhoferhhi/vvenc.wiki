@@ -7,13 +7,13 @@ Other Publications:
 
 * A. Henkel et al., "**Fast First Pass in Two-Pass Video Encoding Using Sub-Sampling**," 2024 Picture Coding Symposium (PCS), Taichung, Taiwan, 2024, pp. 1-5, doi: 10.1109/PCS60826.2024.10566444.
 
-* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl and D. Marpe, "**Inter-Frame Parallelization in an Open Optimized VVC Encoder**," Proceedings of the 15th ACM Multimedia Systems Conference, Bari, Italy, pp. 202–209, April 2024, doi: 10.1145/3625468.3647624.
+* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl and D. Marpe, "**Inter-Frame Parallelization in an Open Optimized VVC Encoder**," Proceedings of the 15th ACM Multimedia Systems Conference, Bari, Italy, pp. 202–209, April 2024, doi: 10.1145/3625468.3647624. (open-access :white_check_mark:)
 
-* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross and D. Marpe, "**Efficient VVC Encoding Using Hierarchical Parallelization: A Comprehensive Analysis**," International Journal of Semantic Computing, vol. 18, no 02, pp. 175-204, Feb. 2024, doi: 10.1142/S1793351X2450003X.
+* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross and D. Marpe, "**Efficient VVC Encoding Using Hierarchical Parallelization: A Comprehensive Analysis**," International Journal of Semantic Computing, vol. 18, no 02, pp. 175-204, Feb. 2024, doi: 10.1142/S1793351X2450003X. (open-access :white_check_mark:)
 
-* V. Menon, A. Wieckowski, J. Brandenburg, B. Bross, T. Schierl and D. Marpe, "**Gain of Grain: A Film Grain Handling Toolchain for VVC-based Open Implementations**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 47–53, February 2024, doi: 10.1145/3638036.3640805.
+* V. Menon, A. Wieckowski, J. Brandenburg, B. Bross, T. Schierl and D. Marpe, "**Gain of Grain: A Film Grain Handling Toolchain for VVC-based Open Implementations**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 47–53, February 2024, doi: 10.1145/3638036.3640805. (open-access :white_check_mark:)
 
-* A. Wieckowski, A. Henkel, B. Bross, H. Schwarz and D. Marpe, "**Review and evaluation of VVC fast partitioning search methods using a common baseline**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 41–46, February 2024, doi: 10.1145/3638036.3640804.
+* A. Wieckowski, A. Henkel, B. Bross, H. Schwarz and D. Marpe, "**Review and evaluation of VVC fast partitioning search methods using a common baseline**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 41–46, February 2024, doi: 10.1145/3638036.3640804. (open-access :white_check_mark:)
 
 * C. R. Helmrich, C. Bartnik, J. Brandenburg, A. Wieckowski, B. Bross and D. Marpe, "**A Constrained Variable Bit Rate (CVBR) Algorithm for VVenC, an Open VVC Encoder Implementation**," 2023 IEEE International Conference on Visual Communications and Image Processing (VCIP), Jeju, Korea, Republic of, 2023, pp. 1-5, doi: 10.1109/VCIP59821.2023.10402647.
 
@@ -21,7 +21,7 @@ Other Publications:
 
 * V. V. Menon et al., "**All-Intra Rate Control Using Low Complexity Video Features for Versatile Video Coding**," 2023 IEEE International Conference on Image Processing (ICIP), Kuala Lumpur, Malaysia, 2023, pp. 2760-2764, doi: 10.1109/ICIP49359.2023.10222792.
 
-* B. Bross, C. Lehmann, G. Hege, A. Wieckowski, and D. Marpe, "**Open and optimized VVC Implementations on ARM Architectures**," 2nd Conference on Mile-High Video (MHV '23), Denver, CO, USA, ACM, May 2023, pp. 34–38, doi: 10.1145/3588444.3591001.
+* B. Bross, C. Lehmann, G. Hege, A. Wieckowski, and D. Marpe, "**Open and optimized VVC Implementations on ARM Architectures**," 2nd Conference on Mile-High Video (MHV '23), Denver, CO, USA, ACM, May 2023, pp. 34–38, doi: 10.1145/3588444.3591001. (open-access :white_check_mark:)
 
 * V. George et al., "**Efficient Multi-Threading Strategies in VVenC, an Open and Optimized VVC Encoder Implementation**," 2022 IEEE International Symposium on Multimedia (ISM), Italy, 2022, pp. 18-25, doi: 10.1109/ISM55400.2022.00009.
 
@@ -31,7 +31,7 @@ Other Publications:
 
 * M. Kränzler et al., "**Optimized Decoding-Energy-Aware Encoding In Practical VVC Implementations**," 2022 IEEE International Conference on Image Processing (ICIP), 2022, pp. 1536-1540, doi: 10.1109/ICIP46576.2022.9897896.
 
-* A. Wieckowski, J. Brandenburg, B. Bross and D. Marpe, "**VVC Search Space Analysis Including an Open, Optimized Implementation**," in IEEE Transactions on Consumer Electronics, vol. 68, no. 2, pp. 127-138, May 2022, doi: 10.1109/TCE.2022.3148813.
+* A. Wieckowski, J. Brandenburg, B. Bross and D. Marpe, "**VVC Search Space Analysis Including an Open, Optimized Implementation**," in IEEE Transactions on Consumer Electronics, vol. 68, no. 2, pp. 127-138, May 2022, doi: 10.1109/TCE.2022.3148813. (open-access :white_check_mark:)
 
 * A. Wieckowski, G. Hege, C. Lehmann, B. Bross, D. Marpe, C. Feldmann, and M. Smole, "**VVC in the cloud and browser playback: It works**," 1st Conference on Mile-High Video (MHV '22), Denver, CO, USA, ACM, March 2022, pp. 19–24. doi: 10.1145/3510450.3517305.
 
@@ -39,7 +39,7 @@ Other Publications:
 
 * C. R. Helmrich, I. Zupancic, J. Brandenburg, V. George, A. Wieckowski, B. Bross, "**Visually Optimized Two-Pass Rate Control for Video Coding Using the Low-Complexity XPSNR Model**," Proceedings of the IEEE International Conference on Visual Communications and Image Processing (VCIP), Munich, Germany, IEEE, December 2021, doi: 10.1109/VCIP53242.2021.9675364.
 
-* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, "**A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard**," 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320.
+* A. Wieckowski, C. Lehmann, B. Bross, D. Marpe, T. Biatek, M. Raulet, and J. Le Feuvre, "**A Complete End-To-End Open Source Toolchain for the Versatile Video Coding (VVC) Standard**," 29th ACM International Conference on Multimedia (MM’21), 2021. doi: 10.1145/3474085.3478320. (open-access :white_check_mark:)
 
 * A. Wieckowski, C. Stoffers, B. Bross, D. Marpe, "**VVenC, an open optimized VVC encoder, in versatile application scenarios,**" Proc. SPIE 11842, Applications of Digital Image Processing XLIV, 118420H (1 August 2021), doi: 10.1117/12.2595360.
 
