@@ -1,12 +1,15 @@
 In the following, key publications (including standardization input documents) regarding VVenC, its development and implementation aspects are listed:
 
 For general referencing of VVenC, please use:
-* A. Henkel et al., "**Fast First Pass in Two-Pass Video Encoding Using Sub-Sampling**," 2024 Picture Coding Symposium (PCS), Taichung, Taiwan, 2024, pp. 1-5, doi: 10.1109/PCS60826.2024.10566444.
-
 * A. Wieckowski et al., "**VVenC: An Open And Optimized VVC Encoder Implementation**," 2021 IEEE International Conference on Multimedia & Expo Workshops (ICMEW), Shenzhen, China, IEEE, July 2021, pp. 1-2, doi: 10.1109/ICMEW53276.2021.9455944.
 
 Other Publications:
+
+* A. Henkel et al., "**Fast First Pass in Two-Pass Video Encoding Using Sub-Sampling**," 2024 Picture Coding Symposium (PCS), Taichung, Taiwan, 2024, pp. 1-5, doi: 10.1109/PCS60826.2024.10566444.
+
 * V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl and D. Marpe, "**Inter-Frame Parallelization in an Open Optimized VVC Encoder**," Proceedings of the 15th ACM Multimedia Systems Conference, Bari, Italy, pp. 202–209, April 2024, doi: 10.1145/3625468.3647624.
+
+* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross and D. Marpe, "**Efficient VVC Encoding Using Hierarchical Parallelization: A Comprehensive Analysis**," International Journal of Semantic Computing, vol. 18, no 02, pp. 175-204, Feb. 2024, doi: 10.1142/S1793351X2450003X.
 
 * V. Menon, A. Wieckowski, J. Brandenburg, B. Bross, T. Schierl and D. Marpe, "**Gain of Grain: A Film Grain Handling Toolchain for VVC-based Open Implementations**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 47–53, February 2024, doi: 10.1145/3638036.3640805.
 
