@@ -255,6 +255,12 @@ Please be also aware of, the input content is always converted to `yuv420p10le` 
 * Extract RAW ES from mp4:  
 `ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
 
+## Additional Information
+To reproduce encodings from ffmpeg(libvvenc) with vvencapp the option  
+`-aud 1` respectively `--accessunitdelimiter 1`  
+must be set in vvencapp as it always enabled in libvvenc.
+
+
 
 
 
