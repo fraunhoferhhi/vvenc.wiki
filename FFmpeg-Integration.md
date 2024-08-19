@@ -22,7 +22,7 @@ This section describes how VVenC can be enabled and used in FFmpeg.
    * `git apply --check libvvenc.patch`  
    * `git apply libvvenc.patch`   
 3. Configure and build FFmpeg  
-* add '--enable-libvvenc' to enable VVenC as VVC encoderfor instance:
+* add '--enable-libvvenc' to enable VVenC as VVC encoder. For instance:
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvenc` 
 * Add more options to your configure command to enable all needed tools and codecs
 * `make`   (use `make -j` to compile multi-threaded)
