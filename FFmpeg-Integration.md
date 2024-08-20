@@ -56,8 +56,8 @@ Alternatively install via Homebrew: `brew install vvenc`
 # Windows
 
 As building FFmpeg for Windows can be tricky, we recommend the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite).  
-VVenC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg. 
-To enable VVenC follow the instructions given by the script and enable VVenC when asked.
+VVenC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.  
+To enable VVenC follow the instructions given by the script and enable VVenC when asked.  
 
 ## Troubleshooting: Media Autobuild Suite
 
