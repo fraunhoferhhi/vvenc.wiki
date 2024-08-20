@@ -17,10 +17,6 @@ This section describes how VVenC can be enabled and used in FFmpeg.
 * `git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg`
 * `cd ffmpeg`
 2. Checkout the master   
-   Additional: If you are using a FFmpeg version before 15th June 2024 or the latest FFmpeg tag 7.0, the latest VVenC patch have to be applied manually:
-   * `wget -O libvvenc.patch https://patchwork.ffmpeg.org/series/12059/mbox/`  
-   * `git apply --check libvvenc.patch`  
-   * `git apply libvvenc.patch`   
 3. Configure and build FFmpeg  
 * add '--enable-libvvenc' to enable VVenC as VVC encoder. For instance:
 * `./configure  --enable-pthreads --enable-pic --enable-shared --enable-rpath --arch=amd64 --enable-demuxer=dash --enable-libxml2 --enable-libvvenc` 
@@ -31,6 +27,14 @@ This section describes how VVenC can be enabled and used in FFmpeg.
 5. Check if FFmpeg supports VVC  
 `ffmpeg -hide_banner -codecs | grep vvc`  
 `DEV.L. vvc                  H.266 / VVC (Versatile Video Coding) (encoders: libvvenc)`
+
+
+## Patching FFmpeg tag 7.0 or versions before 15th June 2024
+When using a FFmpeg version without VVenC support, the latest VVenC patch have to be applied manually before running the configure step  
+* `wget -O libvvenc.patch https://patchwork.ffmpeg.org/series/12059/mbox/`  
+* `git apply --check libvvenc.patch`  
+* `git apply libvvenc.patch`   
+
 
 # MacOS
 
