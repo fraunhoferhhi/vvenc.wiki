@@ -56,40 +56,8 @@ Alternatively install via Homebrew: `brew install vvenc`
 # Windows
 
 As building FFmpeg for Windows can be tricky, we recommend the [Media Autobuild Suite](https://github.com/m-ab-s/media-autobuild_suite).  
-VVenC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg.
-
-Follow the guide given in the Media Autobuild Suite to build FFmpeg.
-
-1. Clone the media-autobuild_suite  
-* `git clone https://github.com/m-ab-s/media-autobuild_suite`  
-* `cd media-autobuild_suite`  
-2. Patch media-autobuild_suite to enable ffmpeg with vvc support  
-*  Open the file `media-autobuild_suite/build/media-suite_compile.sh` in your favorite Editor
-* Search for line `lib/cmake/vvenc/vvencConfig.cmake)`:
-```sh
-if [[ $bits = 64bit && $vvenc = y ]] &&
-     do_vcs "$SOURCE_REPO_LIBVVENC"; then
- # vvenc implementation
-fi
-```
-*  change the line `fi` to following code:
-```sh
-else
-    pc_exists libvvenc || do_removeOption "--enable-libvvenc"
-fi
-```
-* Save and close the file `media-autobuild_suite/build/media-suite_compile.sh`
-* Open the file `media-autobuild_suite/media-autobuild_suite.bat` in your favorite Editor
-* Search for the line:  
-    `libdav1d libaom --disable-debug libfdk-aac`
-* Change the line to:  
-    `libdav1d libaom --disable-debug libfdk-aac libvvenc`
-* Save and close the file `media-autobuild_suite/media-autobuild_suite.bat`
-
-3. Open the Windows PowerShell and run:  
-`media-autobuild_suite.bat`
-
-4. Follow the instructions given by the script and enable VVenC when asked
+VVenC is already part of the suite and must be enabled during the script setup to get VVC support in FFmpeg. 
+To enable VVenC follow the instructions given by the script and enable VVenC when asked.
 
 ## Troubleshooting: Media Autobuild Suite
 
