@@ -5,6 +5,8 @@ For general referencing of VVenC, please use:
 
 Other Publications:
 
+* A. Henkel et al., "**Optimizing an Open VVC Encoder for Low Delay Remote Desktop Applications**," 2024 IEEE International Conference on Multimedia and Expo Workshops (ICMEW), Niagara Falls, ON, Canada, 2024, pp. 1-6, doi: 10.1109/ICMEW63481.2024.10645432.
+
 * A. Henkel et al., "**Fast First Pass in Two-Pass Video Encoding Using Sub-Sampling**," 2024 Picture Coding Symposium (PCS), Taichung, Taiwan, 2024, pp. 1-5, doi: 10.1109/PCS60826.2024.10566444.
 
 * V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl and D. Marpe, "**Inter-Frame Parallelization in an Open Optimized VVC Encoder**," Proceedings of the 15th ACM Multimedia Systems Conference, Bari, Italy, pp. 202–209, April 2024, doi: 10.1145/3625468.3647624. (open-access :book: :white_check_mark:)
