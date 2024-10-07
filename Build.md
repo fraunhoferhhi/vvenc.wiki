@@ -102,6 +102,7 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | VVENC_ENABLE_TRACING       | enable-tracing | Off     | enable symbol tracing (debugging)
 | VVENC_USE_ADDRESS_SANITIZER | address-sanitizer | Off | enable address sanitizer in the build
 | VVENC_OVERRIDE_COMPILER_CHECK| override-compiler-check | Off | build the project even if a problematic compiler is detected (using performance impacting workarounds)
+| VVENC_ENABLE_WERROR | enable-werror | On | instructs the build process to fail if any warning are encountered
 
 Example using Makefile:  
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
