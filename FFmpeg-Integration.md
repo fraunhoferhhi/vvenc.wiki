@@ -215,6 +215,18 @@ Please be also aware of, the input content is always converted to `yuv420p10le` 
 * signalizing HDR10/PQ  : `-vvenc-params Hdr=pq`  ( BT.2020 `-vvenc-params Hdr=pq_2020`)  
 * signalizing HLG       : `-vvenc-params Hdr=hlg` (BT.2020: `-vvenc-params Hdr=hlg_2020`)  
 
+## Adding VUI and SEI options
+* video usability information (VUI)  
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params vuiparameterspresent=1 <output>`  
+ The VUI is automatically added as soon as SDR/HDR mode is set, e.g.  
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params sdr=sdr_709 <output>`  
+When the input signalizes a transfer characteristics or color primaries, the VUI is also enabled by default  
+* Decoded Picture Hash (DPH)  
+use vvenc-params seidecodedpicturehash by using 1,2,3 (1:md5, 2=crc, 3:checksum)  
+`ffmpeg -i <input> -an -vcodec libvvenc -vvenc-params seidecodedpicturehash=1 <output>`    
+
+
+
 ## Special Encoding options
 
 * Tile encoding for faster multithreading when using more than 8 threads  
