@@ -1,4 +1,4 @@
-VVenC is officially supported in FFmpeg since 15th June 2024 (revision c75940db29).  
+VVenC is officially supported in FFmpeg since 15th June 2024 (revision c75940db29), and for version larger or equal to 7.1.
 This section describes how VVenC can be enabled and used in FFmpeg.
 
 * To build FFmpeg the general compilation guide is needed:  
