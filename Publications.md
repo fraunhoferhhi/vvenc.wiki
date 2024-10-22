@@ -5,7 +5,7 @@ For general referencing of VVenC, please use:
 
 Other Publications:
 
-* C. R. Helmrich, V. George, V. V. Menon, A. Wieckowski, B. Bross and D. Marpe, "**Fast Constant-Quality Video Encoding Using VVENC With Rate Capping Based On Pre-Analysis Statistics**," 2024 IEEE International Conference on Image Processing (ICIP), Abu Dhabi, United Arab Emirates, 2024, pp. 1823-1828, doi: 10.1109/ICIP51287.2024.10647456.
+* C. R. Helmrich, V. George, V. V. Menon, A. Wieckowski, B. Bross and D. Marpe, "**Fast Constant-Quality Video Encoding Using VVenC With Rate Capping Based On Pre-Analysis Statistics**," 2024 IEEE International Conference on Image Processing (ICIP), Abu Dhabi, United Arab Emirates, 2024, pp. 1823-1828, doi: 10.1109/ICIP51287.2024.10647456.
 
 * A. Henkel et al., "**Optimizing an Open VVC Encoder for Low Delay Remote Desktop Applications**," 2024 IEEE International Conference on Multimedia and Expo Workshops (ICMEW), Niagara Falls, ON, Canada, 2024, pp. 1-6, doi: 10.1109/ICMEW63481.2024.10645432.
 
