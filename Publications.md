@@ -7,6 +7,8 @@ Other Publications:
 
 * C. R. Helmrich, V. George, V. V. Menon, A. Wieckowski, B. Bross and D. Marpe, "**Fast Constant-Quality Video Encoding Using VVenC With Rate Capping Based On Pre-Analysis Statistics**," 2024 IEEE International Conference on Image Processing (ICIP), Abu Dhabi, United Arab Emirates, 2024, pp. 1823-1828, doi: 10.1109/ICIP51287.2024.10647456.
 
+* A. Wieckowski, C. Stoffers, H. Schwarz, B. Bross and D. Marpe, "**Fast Dependent Quantization Using Trellis Pruning, Forward Context Adaptation and Vectorization**," 2024 32nd European Signal Processing Conference (EUSIPCO), Lyon, France, 2024, pp. 516-520.
+
 * A. Henkel et al., "**Optimizing an Open VVC Encoder for Low Delay Remote Desktop Applications**," 2024 IEEE International Conference on Multimedia and Expo Workshops (ICMEW), Niagara Falls, ON, Canada, 2024, pp. 1-6, doi: 10.1109/ICMEW63481.2024.10645432.
 
 * A. Henkel et al., "**Fast First Pass in Two-Pass Video Encoding Using Sub-Sampling**," 2024 Picture Coding Symposium (PCS), Taichung, Taiwan, 2024, pp. 1-5, doi: 10.1109/PCS60826.2024.10566444.
