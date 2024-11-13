@@ -73,8 +73,8 @@ After the configure step build the project:
 `cmake --build build/release-static -j`  
 
 * install (locally):  
-`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`  
-`cmake --build build/release-shared -j`  
+`cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release`  
+`cmake --build build/release-static -j`  
 `cmake --build build/release-static --target install`  
 
 * install into system( e.g. /usr/local):  
