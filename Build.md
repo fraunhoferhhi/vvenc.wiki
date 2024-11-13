@@ -72,12 +72,12 @@ After the configure step build the project:
 * build release:  
 `cmake --build build/release-static -j`  
 
-* install (locally):  
+* install (locally by using release static build type):  
 `cmake -S . -B build/release-static -DCMAKE_BUILD_TYPE=Release`  
 `cmake --build build/release-static -j`  
 `cmake --build build/release-static --target install`  
 
-* install into system( e.g. /usr/local):  
+* install into system( by using release shared build to destination /usr/local):  
 `cmake -S . -B build/release-shared -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=1`  
 `cmake --build build/release-shared -j`  
 `cmake --build build/release-shared --target install` 
