@@ -225,6 +225,7 @@ for VVenC v1.12.0 with perceptually optimized QPA enabled._
   </tr>
 </table>
 
+<!--
 # Multi-Threading
 
 In _Figure 5_ the multi-threading performance scaling is shown for the _faster_, _fast _and _medium _presets for up to 16 threads for HD and UHD test sequences respectively (for version 1.6.0). It is apparent, that the threading performance is better with the _fast_ and _faster _presets when utilizing more than 8 cores for HD or 12 for UHD.
@@ -244,6 +245,7 @@ Enabling both WPP and tiles increases the multi-threading scaling as show in _Fi
 ![VVenC MT UHD](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.6.0_mt_UHD_wpp_tiles.png)
 
 _Figure 6: Multi-threading speedup dependent on the number of used threads for version 1.6.0 when using WPP and a 2x2 tile configuration. The tests were performed on high-performance computer with an AMD EPYC 7502P 32-core processor._
+-->
 
 # Rate Control
 
