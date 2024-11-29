@@ -63,7 +63,7 @@ When using piped input the input file has to be defined as `-`.  The option `--y
 
 VVenC can be used in different configurations:
 * Constant Quality Mode (constant/fix QP)
-* Constant Quality Factor (constant QP mode + subjecte optimization + maximum Bitrate)
+* Constant Quality Factor (constant QP mode + subjective optimization + maximum Bitrate)
 * Rate control (RC) with Variable Bitrate (VBR)
 
 ### Constant Quality Mode (fix QP)
@@ -84,7 +84,7 @@ The following example takes the medium preset and uses the QP 27 with a maximum 
 
 ### Variable Bitrate Mode (VBR) with rate control
 When talking about rate control the Constant Bitrate Mode (CBR) comes in mind first.  
-In comparisson to CBR the VBR mode tries to achieve the lowest possible file size at the highest possible quality by a given bitrate. This results in a compressed bitstream that scores in the defined bitrate in average but will distribute the bits depending on the given content.  
+In comparison to CBR the VBR mode tries to achieve the lowest possible file size at the highest possible quality by a given bitrate. This results in a compressed bitstream that scores in the defined bitrate in average but will distribute the bits depending on the given content.  
 To prevent bitrate peaks the maximum bitrate option can be used which must be at least 1.5x the given target bitrate.  
 VVenC can be uses in single-pass or two-pass rate control mode.
 
@@ -93,7 +93,7 @@ In the following some examples of different rate control modes are shown.
 * Single-pass rate control with maximum bitrate:  
 `vvencapp -i input.y4m -b 2M -m 5M -p 1 -o str.266`
 
-* Tow-pass rate control with subjective optimization maximum bitrate:  
+* Two-pass rate control with subjective optimization maximum bitrate:  
 `vvencapp -i input.y4m -b 2M -m 5M -p 2 --qpa 1 -o str.266`
 
 The encoder application will run the two passes internally one after another.  
