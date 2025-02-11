@@ -177,7 +177,7 @@ ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -b:v 2M <output>
 `ffmpeg -i <input> -an -vcodec libvvenc -qp 25 <output>`  
 
 ## CQF mode ([Constant Quality Factor](https://github.com/fraunhoferhhi/vvenc/wiki/Usage#constant-quality-factor-cqf))
-* this mode is available since vvenc v1.12.0
+* this mode is available since vvenc v1.12.0  
 `ffmpeg -i <input> -an -vcodec libvvenc -qp 25 -maxrate 10M <output>`  
 
 ## PSNR based encoding
