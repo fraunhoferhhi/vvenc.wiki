@@ -172,6 +172,13 @@ ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -b:v 2M -f null /dev/nul
 ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -b:v 2M <output>  
 ```  
 
+As the 2-pass mode needs a statistics file for intermediate data, per default the file 'ffmpeg2pass-0.log' is used.  
+Especially when running several ffmpeg instances in parallel a unique statistics file must be provided. For instance:
+```sh
+ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 1 -passlogfile stats_input.json -b:v 2M -f null /dev/null &&  
+ffmpeg -i <input> -acodec copy -vcodec libvvenc -pass 2 -passlogfile stats_input.json -b:v 2M <output>  
+```  
+
 ## Fix QP mode ([Constant Quality Mode](https://github.com/fraunhoferhhi/vvenc/wiki/Usage#constant-quality-mode-fix-qp))
 * libvvenc runs in fix QP mode per default, when a bitrate is not defined  
 `ffmpeg -i <input> -an -vcodec libvvenc -qp 25 <output>`  
