@@ -97,12 +97,15 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | VVENC_INSTALL_FULLFEATURE_APP | install-ffapp | Off     | enable build and install of full feature app (vvencFFapp)
 | VVENC_ENABLE_LINK_TIME_OPT | disable-lto | LTO is On     | enable link time optimization
 | VVENC_OPT_TARGET_ARCH      | enable-arch | - | set architecture name for optimization
+| BUILD_SHARED_LIBS          | - | Off | build libvvenc as shared library
+| VVENC_LIBRARY_ONLY         | - | Off | build strictly only libvvenc
 | VVENC_ENABLE_BUILD_TYPE_POSTFIX | enable-build-type-postfix | Off | set build type postfix for apps and libs
-| VVENC_ENABLE_THIRDPARTY_JSON    | disable-json | JSON is On | enable JSON support (3rd-party lib.)
+| VVENC_ENABLE_THIRDPARTY_JSON    | enable-json | JSON is On | enable JSON support (3rd-party lib.) - use `SYSTEM` to use the system-wide installation
 | VVENC_ENABLE_TRACING       | enable-tracing | Off     | enable symbol tracing (debugging)
 | VVENC_USE_ADDRESS_SANITIZER | address-sanitizer | Off | enable address sanitizer in the build
 | VVENC_OVERRIDE_COMPILER_CHECK| override-compiler-check | Off | build the project even if a problematic compiler is detected (using performance impacting workarounds)
 | VVENC_ENABLE_WERROR | enable-werror | On | instructs the build process to fail if any warning are encountered
+| VVENC_ENABLE_UNSTABLE_API | enable-unstable-api | Off | build libvvenc with API- and/or ABI-options that are not backwards compatible to other 1.x.y releases
 
 Example using Makefile:  
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
