@@ -94,6 +94,7 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | CMAKE_VERBOSE_MAKEFILE     | verbose        | Off     | set cmake verbose mode
 | CMAKE_INSTALL_PREFIX       | install-prefix | -       | set install location
 | CMAKE_TOOLCHAIN_FILE       | toolchainfile  | -       | set special toolchain file (e.g. minGW)
+| CMAKE_SKIP_INSTALL_RPATH       | -  | Off       | do not include RPATHs in the install tree
 | VVENC_INSTALL_FULLFEATURE_APP | install-ffapp | Off     | enable build and install of full feature app (vvencFFapp)
 | VVENC_ENABLE_LINK_TIME_OPT | disable-lto | LTO is On     | enable link time optimization
 | VVENC_OPT_TARGET_ARCH      | enable-arch | - | set architecture name for optimization
