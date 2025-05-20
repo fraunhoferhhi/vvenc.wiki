@@ -235,7 +235,7 @@ sequence.cfg configuration file to your input YUV source file and use the follow
 The export mode encoder (**vvencFFapp**) can be used in the same manner as the standard encoder (**vvencapp**) by using the adapted expert option names. Be aware of that some options have different default values. The following table shows only expert options that differs from the standard encoder:
 
 | **Option(standard)**        | **Default**           | **Option(full feature)**  | **Default** |
-| ---                         | ---                   | ---                       | ---
+| ---                         | ---                   | ---                       | --- |
 | --input,-i \<str\>          | -                     | --InputFile \<str\>       | -    
 | --size,-s \<wxh\>           | 1920x1080             | --Size,-s \<wxh\>         | 0x0  
 |                             |                       | --SourceWidth \<int\> --SourceHeight \<int\> | 0
@@ -294,7 +294,7 @@ As the full featured expert application is not installed per default this sectio
 To get all available options the the fullhelp of the full featured application needs to be used:
 See section [Build](https://github.com/fraunhoferhhi/vvenc/wiki/Build) for further information. `vvencFFapp --fullhelp`
 
-| **Option** |     **Description** | **Dependencies**  | **Example**
+| **Option** |     **Description** | **Dependencies**  | **Example** |
 | ---                  | ---                 | ---               | ---  
 | **VUI** |     **Video Usability Information** | |
 | AspectRatioIdc       | Aspect ratio idc (0-16,255), default:1 0=undef, 1=1:1, 2=12:11, 3=10:11, 4=16:11, 5=40:33, 6=24:11, 7=20:11, 8=32:11, 9=80:33, 10=18:11, 11=15:11, 12=64:33, 13=160:99, 14=4:3, 15=3:2, 16=2:1 |  *VUI | --additional sdr=sdr:AspectRatioIdc=14  
