@@ -41,11 +41,15 @@ A list of the main encoder command line parameters is shown in the table.
 | --ifp        <int>     | auto | inter-frame parallelization(IFP) (0: off, 1: on, with sync. offset of two CTU lines)
 | --additional <str>     | not set  | additional options as string (e.g: "bitrate=1000000:passes=1")
 
+By using the `--additional` option all available parameter of the full featered application (**vvencFFapp**) can be used.  
+For further information see section `Using all available options in the vvencapp via option additional` .  
+The video usability information (VUI) contains particular information about the input signal like information about aspect ratio and color space. The VUI is disabled by default but will be inserted automatically if the input signal is defined by using the option `--sdr|--hdr`.
+
 ## Example usage of vvencapp
 
 Given a YUV 4:2:0 input file with a bit-depth of 8bit and a resolution of 176x144
 pixels, the following call will encode the input file with the medium speedup preset:
-`vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 -o str.266`
+`vvencapp --preset medium -i BUS_176x144_75@15.yuv -s 176x144 -r 15 --sdr sdr -o str.266`
 
 # Best Practice
 
@@ -254,6 +258,7 @@ The export mode encoder (**vvencFFapp**) can be used in the same manner as the s
 | --refreshtype,-rt \<str\>   | cra                   | --DecodingRefreshType \<str\> | cra
 | --refreshsec,rs \<int\>     | 1                     | --RefreshSec \<int\>       | 1
 | --threads,-t \<int\>        | size >= 1280x720: <br> 8, else: 4 | --Threads,-t \<int\>    | 0
+| --sdr \<str\>              | off                    | --Sdr \<str\>            | off
 | --hdr \<str\>              | off                    | --Hdr \<str\>            | off
 | --profile \<str\>          | auto                   | --Profile \<str\>        | auto
 | --level \<str\>            | auto                   | --Level \<str\>          | auto
@@ -277,6 +282,40 @@ Both calls will produce the same output.
 **Full featured expert mode encoder:**
 
 `vvencFFapp --preset medium --InputFile BUS_176x144_75@15.yuv -s 176x144 -fr 15 -TargetBitrate 1000000 --NumPasses 2 -qpa 1 -t -1 -b str.266`
+
+## Using all available options in the vvencapp via option `additional`
+
+By using the option `--additional` all available options can be set as an option string.  
+Options can be assigned by using `optionname=value`. `optionname=value` pairs can be concatenated with a colon `:` .  
+All available (long) options of the vvencFFapp as well of the vvencapp can be assigned in the additional option string.  
+Please be aware of options given in `--additional` are always parsed after all others!  
+For instance: `--additional bitrate=1M:passes=1 --bitrate=2M ` will enable single-pass rate control mode by using 1Mbps.  
+As the full featured expert application is not installed per default this section shows a subset of all available options.  
+To get all available options the the fullhelp of the full featured application needs to be used:
+See section [Build](https://github.com/fraunhoferhhi/vvenc/wiki/Build) for further information. `vvencFFapp --fullhelp`
+
+| **Option** |     **Description** | **Dependencies**  | **Example**
+| ---                  | ---                 | ---               | ---  
+| **VUI** |     **Video Usability Information** | |
+| AspectRatioIdc       | Aspect ratio idc (0-16,255), default:1 0=undef, 1=1:1, 2=12:11, 3=10:11, 4=16:11, 5=40:33, 6=24:11, 7=20:11, 8=32:11, 9=80:33, 10=18:11, 11=15:11, 12=64:33, 13=160:99, 14=4:3, 15=3:2, 16=2:1 |  *VUI | --additional sdr=sdr:AspectRatioIdc=14  
+| Sar       | Sample aspect ratio - ratio of width to height |  *VUI | --additional sdr=sdr:AspectRatioIdc=14  
+| ColourPrimaries      | color primaries (0-13): reserved, bt709, unknown, empty, bt470m, bt470bg, smpte170m, smpte240m, film, bt2020, smpte428, smpte431, smpte432  |  *VUI | --additional sdr=sdr:ColourPrimaries=bt709  
+| TransferCharacteristics | Specify opto-electronic transfer characteristics (0-18): reserved, bt709, unknown, empty, bt470m, bt470bg, smpte170m, smpte240m, linear, log100, log316, iec61966-2-4, bt1361e, iec61966-2-1, bt2020-10, bt2020-12, smpte2084, smpte428, arib-std-b67 | *VUI | --additional sdr=sdr:TransferCharacteristics=smpte2084
+| MatrixCoefficients | color matrix setting to derive luma/chroma from RGB primaries (0-14): gbr, bt709, unknown, empty, fcc, bt470bg, smpte170m, smpte240m, ycgco, bt2020nc, bt2020c, smpte2085, chroma-derived-nc, chroma-derived-c, ictcp | *VUI | --additional sdr=sdr:MatrixCoefficients=bt709  
+| ChromaSampleLocType | location of chroma samples for progressive content(-1 auto, 0-5 Chroma420LocType) |  *VUI + ChromaLocInfoPresent=1 | --additional sdr=sdr:ChromaLocInfoPresent=1:ChromaSampleLocType=2
+| OverscanAppropriate | Indicates whether conformant decoded pictures are suitable for display using overscan | *VUI | --additional sdr=sdr:OverscanAppropriate=1
+| VideoFullRange | Indicates the black level and range of luma and chroma signals | *VUI | --additional sdr=sdr:VideoFullRange=1
+| **SEI** |     **Supplemental Enhancement Information and auxiliary options** | |
+| MasteringDisplayColourVolume | SMPTE ST 2086 mastering display colour volume info SEI (HDR), vec(uint) size 10,  x,y,x,y,x,y,x,y,max,min where: "G(x,y)B(x,y)R(x,y)WP(x,y)L(max,min)"range: 0 <= GBR,WP <= 50000, 0 <= L <= uint; GBR xy coordinates in increment of 1/50000, min/max luminance in units of 1/10000 cd/m2; Example for a P3D65 1000-nits monitor, where G(x=0.265, y=0.690), B(x=0.150, y=0.060), R(x=0.680, y=0.320), WP(x=0.3127, y=0.3290), L(max=1000, min=0.0001):   13250,34500,7500,3000,34000,16000,15635,16450,10000000,1 | HDR10/PQ content | --additional hdr=pq:MasteringDisplayColourVolume=13250,34500,7500,3000,34000,16000,15635,16450,10000000,1
+| MaxContentLightLevel | Specify content light level info SEI as "cll,fall" (HDR) max. content light level, max. frame average light level, range: 1 <= cll,fall <= 65535' | HDR10/PQ content | --additional hdr=pq:MaxContentLightLevel=1000,400
+| PreferredTransferCharacteristics | Specify preferred transfer characteristics SEI and overwrite transfer entry in VUI  (0-18):reserved, bt709, unknown, empty, bt470m, bt470bg, smpte170m, smpte240m, linear, log100, log316, iec61966-2-4, bt1361e, iec61966-2-1, bt2020-10, bt2020-12, smpte2084, smpte428, arib-std-b67 | *VUI | --additional hdr=hlg:PreferredTransferCharacteristics=arib-std-b67
+| **Slice decision** |     **Slice decision options** | |
+| POC0IDR  | forcing to start encoding with POC 0 as an IDR, default is RASL | PicReordering=1 (default) | --additional hdr=POC0IDR=1
+| PicReordering  | Allow reordering of pictures (0:off, 1:on), should be disabled for low delay requirements (default:1) | - | --additional hdr=PicReordering=0
+| GOPSize | GOP size of temporal structure (16,32), default:32 | - | --additional GOPSize=16
+
+*VUI - Consider to use the `sdr`/`hdr` option to auto enable VUI and set all needed options and flags for a particular input signal.
+
 
 # References
 * <a name="ref9">[9]</a> J. Brandenburg et al., “Towards Fast and Efficient VVC Encoding”, IEEE 22nd Workshop
