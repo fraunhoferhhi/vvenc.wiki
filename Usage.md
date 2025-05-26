@@ -311,9 +311,7 @@ See section [Build](https://github.com/fraunhoferhhi/vvenc/wiki/Build) for furth
 | MaxContentLightLevel | Specify content light level info SEI as "cll,fall" (HDR) max. content light level, max. frame average light level, range: 1 <= cll,fall <= 65535' | HDR10/PQ content | --additional hdr=pq:MaxContentLightLevel=1000,400
 | PreferredTransferCharacteristics | Specify preferred transfer characteristics SEI and overwrite transfer entry in VUI  (0-18):reserved, bt709, unknown, empty, bt470m, bt470bg, smpte170m, smpte240m, linear, log100, log316, iec61966-2-4, bt1361e, iec61966-2-1, bt2020-10, bt2020-12, smpte2084, smpte428, arib-std-b67 | *VUI | --additional hdr=hlg:PreferredTransferCharacteristics=arib-std-b67
 | **Slice decision** |     **Slice decision options** | |
-| POC0IDR  | forcing to start encoding with POC 0 as an IDR, default is RASL | PicReordering=1 (default) | --additional hdr=POC0IDR=1
 | PicReordering  | Allow reordering of pictures (0:off, 1:on), should be disabled for low delay requirements (default:1) | - | --additional hdr=PicReordering=0
-| GOPSize | GOP size of temporal structure (16,32), default:32 | - | --additional GOPSize=16
 
 *VUI - Consider to use the `sdr`/`hdr` option to auto enable VUI and set all needed options and flags for a particular input signal.
 
