@@ -5,6 +5,8 @@ For general referencing of VVenC, please use:
 
 Other Publications:
 
+* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl, and D. Marpe, "**Multi-level Inter-Frame Parallelization in an Open Optimized VVC Encoder**," in ACM Trans. Multimedia Comput. Commun. Appl, June 2025, doi: 10.1145/3742869. (open-access :book: :white_check_mark:)
+
 * C. R. Helmrich, V. George, V. V. Menon, A. Wieckowski, B. Bross and D. Marpe, "**Fast Constant-Quality Video Encoding Using VVenC With Rate Capping Based On Pre-Analysis Statistics**," 2024 IEEE International Conference on Image Processing (ICIP), Abu Dhabi, United Arab Emirates, 2024, pp. 1823-1828, doi: 10.1109/ICIP51287.2024.10647456.
 
 * A. Wieckowski, C. Stoffers, H. Schwarz, B. Bross and D. Marpe, "**Fast Dependent Quantization Using Trellis Pruning, Forward Context Adaptation and Vectorization**," 2024 32nd European Signal Processing Conference (EUSIPCO), Lyon, France, 2024, pp. 516-520, doi: 10.23919/EUSIPCO63174.2024.10714991.
