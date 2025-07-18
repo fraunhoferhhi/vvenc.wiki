@@ -107,6 +107,7 @@ Some of the major options for makefile or plain cmake can be found in the follow
 | VVENC_OVERRIDE_COMPILER_CHECK| override-compiler-check | Off | build the project even if a problematic compiler is detected (using performance impacting workarounds)
 | VVENC_ENABLE_WERROR | enable-werror | On | instructs the build process to fail if any warning are encountered
 | VVENC_ENABLE_UNSTABLE_API | enable-unstable-api | Off | build libvvenc with API- and/or ABI-options that are not backwards compatible to other 1.x.y releases
+| VVENC_FFP_CONTRACT_OFF | ffp-contract-off | Off | build libvvenc with floating point operation contraction, which can results in different results on different platforms (enable for strict cross-platform bit-equality) |
 
 Example using Makefile:  
 `make release verbose=1 disable-lto=1 toolchainfile=cmake/toolchains/x86_64-w64-mingw32-gcc-posix-ubuntu2004.cmake`
