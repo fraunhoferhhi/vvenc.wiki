@@ -245,7 +245,7 @@ use vvenc-params seidecodedpicturehash by using 1,2,3 (1:md5, 2=crc, 3:checksum)
 `ffmpeg -i input.ts -an -vcodec libvvenc output.mp4`
 
 * Extract RAW ES from mp4:  
-`ffmpeg -i input.mp4 -an -vcodec copy -bsf h266_mp4toannexb output.266`
+`ffmpeg -i input.mp4 -an -vcodec copy -bsf vvc_mp4toannexb output.266`
 
 ## Additional Information
 To reproduce encodings from ffmpeg(libvvenc) with vvencapp the option  
