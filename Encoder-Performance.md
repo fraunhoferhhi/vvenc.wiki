@@ -25,7 +25,7 @@ With the faster preset and multi-threading the BD-rate gain over HM is still app
 
 As a good tradeoff between encoder runtime and BD-rate performance, we recommend the medium preset with multi-threading enabled. Here, the BD-rate gain over HM is approx. 35.8%, which is close to the slower preset and VTM CTC, but in comparison to VTM-19.2 the encoder runs 280x faster for HD4K sequences. Compared to HM-17.0 this is an encoder runtime speedup of 45x. A summary of all results is shown in _Table III_.
 
-_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences, for VVenC v1.13.0._
+_Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder speedup for HD, UHD and both test sequences, for VVenC v1.14.0._
 
 <table>
   <tr>
@@ -48,67 +48,68 @@ _Table III: PSNR<sub>YUV</sub> BD-rate and multi-threaded (8 threads) encoder sp
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">-10.9%</td>
-    <td align="right">350x</td>
-    <td align="right">2300x</td>
+    <td align="right">-11.2%</td>
+    <td align="right">360x</td>
+    <td align="right">2400x</td>
     <td align="right">-15.0%</td>
     <td align="right">400x</td>
-    <td align="right">2400x</td>
-    <td align="right">-13.2%</td>
+    <td align="right">2500x</td>
+    <td align="right">-13.3%</td>
     <td align="right">380x</td>
     <td align="right">2400x</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">-25.6%</td>
-    <td align="right">150x</td>
-    <td align="right">990x</td>
-    <td align="right">-27.1%</td>
+    <td align="right">-24.8%</td>
     <td align="right">170x</td>
-    <td align="right">1000x</td>
-    <td align="right">-26.4%</td>
-    <td align="right">160x</td>
-    <td align="right">1000x</td>
+    <td align="right">1100x</td>
+    <td align="right">-26.6%</td>
+    <td align="right">190x</td>
+    <td align="right">1200x</td>
+    <td align="right">-25.8%</td>
+    <td align="right">180x</td>
+    <td align="right">1100x</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">-34.7%</td>
-    <td align="right">41x</td>
-    <td align="right">270x</td>
-    <td align="right">-36.3%</td>
-    <td align="right">56x</td>
-    <td align="right">340x</td>
-    <td align="right">-35.6%</td>
-    <td align="right">49x</td>
-    <td align="right">310x</td>
+    <td align="right">-34.1%</td>
+    <td align="right">43x</td>
+    <td align="right">280x</td>
+    <td align="right">-36.0%</td>
+    <td align="right">62x</td>
+    <td align="right">380x</td>
+    <td align="right">-35.1%</td>
+    <td align="right">53x</td>
+    <td align="right">330x</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">-38.9%</td>
-    <td align="right">12.0x</td>
-    <td align="right">80x</td>
-    <td align="right">-40.2%</td>
-    <td align="right">17.0x</td>
-    <td align="right">100x</td>
-    <td align="right">-39.6%</td>
+    <td align="right">-38.3%</td>
+    <td align="right">11x</td>
+    <td align="right">74x</td>
+    <td align="right">-39.9%</td>
+    <td align="right">16x</td>
+    <td align="right">98x</td>
+    <td align="right">-39.1%</td>
     <td align="right">14x</td>
-    <td align="right">92x</td>
+    <td align="right">87x</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">-41.8%</td>
-    <td align="right">2.7x</td>
-    <td align="right">17x</td>
-    <td align="right">-43.1%</td>
-    <td align="right">3.8x</td>
-    <td align="right">23x</td>
-    <td align="right">-42.5%</td>
-    <td align="right">3.2x</td>
-    <td align="right">20x</td>
+    <td align="right">-41.2%</td>
+    <td align="right">02x</td>
+    <td align="right">15x</td>
+    <td align="right">-42.8%</td>
+    <td align="right">04x</td>
+    <td align="right">22x</td>
+    <td align="right">-42.1%</td>
+    <td align="right">03x</td>
+    <td align="right">19x</td>
   </tr>
 </table>
 
-![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.13.png)
+
+![VVenC MT preset history](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-0.1-1.14.png)
 
 _Figure 1: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime for VVenC in comparison to HM-17.0 and VTM (JVET HD and UHD test sequences, MCTF enabled for HM-17.0 and VTM-19.2). Results are given for the 5 preset options: faster, fast, medium, slow and slower. VVenC is running multi-threaded using 6 threads for version <= 0.2 and 8 threads for version >=1.0. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>_
 
@@ -116,7 +117,7 @@ Additionally, _Figure 2_ includes multi-threaded results for the HEVC open-sourc
 
 `--preset {0,1,2,3,…,9} --tune psnr --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
-![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.13.0.png)
+![VVenC MT preset](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.14.0.png)
 
 _Figure 2: PSNR<sub>YUV</sub> BD-rate gain and relative encoder runtime in comparison to HM-17.0 for VVenC and x265 running with 8 threads. Lower PSNR YUV BD-rate values mean a better compression for the same objective quality in terms of PSNR<sub>YUV</sub>._
 
@@ -135,14 +136,14 @@ Additionally, _Figure 4_ includes multi-threaded results for the HEVC open-sourc
 
 `--preset {0,1,2,3,…,9} --tune ssim --crf {17,22,27,32} --keyint 1s --min-keyint 1s --profile main10 --output-depth 10`
 
-![VVenC MT QPA](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.13.0_qpa.png)
+![VVenC MT QPA](https://github.com/fraunhoferhhi/vvenc/wiki/data/vvenc-1.14.0_qpa.png)
 
 _Figure 4: MS-SSIM<sub>YUV</sub> BD-rate gain and encoder runtime in comparison to HM-16.24 for VVenC with QPA enabled and x265 with --tune=ssim. Both VVenC and x265 are running with 8 threads. Lower YUV MS-SSIM YUV BD-rate values mean a better compression for the same quality in terms of MS-SSIM<sub>YUV</sub>._
 
 A summary of the MS-SSIM<sub>YUV</sub> results for PQPA is shown in _Table IV_.
 
 _Table IV: MS-SSIM<sub>YUV</sub> BD-rate gain and multi-threaded encoder speedup for HD and UHD test sequences
-for VVenC v1.12.0 with perceptually optimized QPA enabled._
+for VVenC v1.14.0 with perceptually optimized QPA enabled._
 
 <table>
   <tr>
@@ -165,63 +166,63 @@ for VVenC v1.12.0 with perceptually optimized QPA enabled._
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">-21.0%</td>
+    <td align="right">-21.5%</td>
     <td align="right">340x</td>
-    <td align="right">2300x</td>
+    <td align="right">2400x</td>
     <td align="right">-20.6%</td>
-    <td align="right">380x</td>
-    <td align="right">2600x</td>
-    <td align="right">-20.8%</td>
-    <td align="right">360x</td>
+    <td align="right">390x</td>
+    <td align="right">2700x</td>
+    <td align="right">-21.0%</td>
+    <td align="right">370x</td>
     <td align="right">2500x</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
     <td align="right">-32.4%</td>
-    <td align="right">150x</td>
-    <td align="right">1000x</td>
-    <td align="right">-31.7%</td>
-    <td align="right">170x</td>
-    <td align="right">1100x</td>
-    <td align="right">-32.0%</td>
     <td align="right">160x</td>
     <td align="right">1100x</td>
+    <td align="right">-31.4%</td>
+    <td align="right">180x</td>
+    <td align="right">1300x</td>
+    <td align="right">-31.9%</td>
+    <td align="right">170x</td>
+    <td align="right">1200x</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">-38.9%</td>
-    <td align="right">41x</td>
-    <td align="right">280x</td>
-    <td align="right">-40.0%</td>
-    <td align="right">56x</td>
-    <td align="right">390x</td>
-    <td align="right">-39.5%</td>
-    <td align="right">48x</td>
-    <td align="right">330x</td>
+    <td align="right">-38.8%</td>
+    <td align="right">43x</td>
+    <td align="right">300x</td>
+    <td align="right">-39.8%</td>
+    <td align="right">58x</td>
+    <td align="right">400x</td>
+    <td align="right">-39.4%</td>
+    <td align="right">51x</td>
+    <td align="right">350x</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
     <td align="right">-42.5%</td>
-    <td align="right">12x</td>
-    <td align="right">83x</td>
-    <td align="right">-43.8%</td>
-    <td align="right">17x</td>
-    <td align="right">120x</td>
+    <td align="right">13x</td>
+    <td align="right">87x</td>
+    <td align="right">-43.7%</td>
+    <td align="right">19x</td>
+    <td align="right">130x</td>
     <td align="right">-43.2%</td>
-    <td align="right">14x</td>
-    <td align="right">100x</td>
+    <td align="right">16x</td>
+    <td align="right">110x</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
     <td align="right">-44.8%</td>
-    <td align="right">2.6x</td>
-    <td align="right">18x</td>
-    <td align="right">-46.5%</td>
-    <td align="right">3.8x</td>
-    <td align="right">26x</td>
-    <td align="right">-45.7%</td>
-    <td align="right">3.2x</td>
-    <td align="right">22x</td>
+    <td align="right">03x</td>
+    <td align="right">19x</td>
+    <td align="right">-46.4%</td>
+    <td align="right">04x</td>
+    <td align="right">30x</td>
+    <td align="right">-45.6%</td>
+    <td align="right">04x</td>
+    <td align="right">25x</td>
   </tr>
 </table>
 
@@ -274,38 +275,38 @@ _Table V: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 2-
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">1.84%</td>
-    <td align="right">116%</td>
-    <td align="right">0.40%</td>
+    <td align="right">1.91%</td>
+    <td align="right">113%</td>
+    <td align="right">0.17%</td>
     <td align="right">118%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">2.19%</td>
-    <td align="right">107%</td>
-    <td align="right">1.02%</td>
-    <td align="right">113%</td>
+    <td align="right">2.24%</td>
+    <td align="right">106%</td>
+    <td align="right">0.91%</td>
+    <td align="right">115%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">2.27%</td>
-    <td align="right">107%</td>
-    <td align="right">1.14%</td>
-    <td align="right">109%</td>
+    <td align="right">2.25%</td>
+    <td align="right">106%</td>
+    <td align="right">1.08%</td>
+    <td align="right">110%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">2.45%</td>
-    <td align="right">106%</td>
-    <td align="right">1.25%</td>
-    <td align="right">102%</td>
+    <td align="right">2.46%</td>
+    <td align="right">105%</td>
+    <td align="right">1.26%</td>
+    <td align="right">107%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">2.57%</td>
-    <td align="right">104%</td>
-    <td align="right">1.38%</td>
-    <td align="right">105%</td>
+    <td align="right">2.77%</td>
+    <td align="right">107%</td>
+    <td align="right">1.36%</td>
+    <td align="right">107%</td>
   </tr>
 </table>
 
@@ -332,38 +333,38 @@ _Table VI: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- an
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">4.67%</td>
-    <td align="right">116%</td>
-    <td align="right">2.10%</td>
-    <td align="right">124%</td>
+    <td align="right">3.20%</td>
+    <td align="right">111%</td>
+    <td align="right">2.05%</td>
+    <td align="right">118%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">5.04%</td>
-    <td align="right">109%</td>
-    <td align="right">2.72%</td>
-    <td align="right">117%</td>
+    <td align="right">3.67%</td>
+    <td align="right">105%</td>
+    <td align="right">2.40%</td>
+    <td align="right">115%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">2.44%</td>
-    <td align="right">111%</td>
-    <td align="right">0.99%</td>
-    <td align="right">114%</td>
+    <td align="right">2.41%</td>
+    <td align="right">106%</td>
+    <td align="right">0.95%</td>
+    <td align="right">110%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">2.48%</td>
-    <td align="right">102%</td>
-    <td align="right">1.34%</td>
+    <td align="right">2.43%</td>
     <td align="right">104%</td>
+    <td align="right">1.19%</td>
+    <td align="right">105%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">2.40%</td>
-    <td align="right">96%</td>
-    <td align="right">0.96%</td>
-    <td align="right">101%</td>
+    <td align="right">2.59%</td>
+    <td align="right">104%</td>
+    <td align="right">1.34%</td>
+    <td align="right">103%</td>
   </tr>
 </table>
 
@@ -391,38 +392,38 @@ _Table VII: PSNR<sub>YUV</sub> BD-rate and relative encoding runtime for 1- and 
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">0.60%</td>
-    <td align="right">120%</td>
-    <td align="right">0.18%</td>
-    <td align="right">121%</td>
+    <td align="right">0.68%</td>
+    <td align="right">113%</td>
+    <td align="right">-0.09%</td>
+    <td align="right">117%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">1.02%</td>
-    <td align="right">108%</td>
-    <td align="right">0.59%</td>
+    <td align="right">0.85%</td>
+    <td align="right">106%</td>
+    <td align="right">0.44%</td>
     <td align="right">116%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">1.27%</td>
+    <td align="right">1.08%</td>
     <td align="right">107%</td>
-    <td align="right">0.96%</td>
-    <td align="right">108%</td>
+    <td align="right">0.91%</td>
+    <td align="right">109%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">1.40%</td>
-    <td align="right">105%</td>
-    <td align="right">0.97%</td>
-    <td align="right">102%</td>
+    <td align="right">1.19%</td>
+    <td align="right">97%</td>
+    <td align="right">1.08%</td>
+    <td align="right">97%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">1.48%</td>
+    <td align="right">1.21%</td>
     <td align="right">106%</td>
-    <td align="right">1.07%</td>
-    <td align="right">104%</td>
+    <td align="right">1.11%</td>
+    <td align="right">106%</td>
   </tr>
 </table>
 
@@ -449,38 +450,38 @@ _Table VIII: MS-SSIM<sub>YUV</sub> BD-rate and relative encoding runtime for 1- 
   </tr>
   <tr>
     <td><strong>faster</strong></td>
-    <td align="right">2.87%</td>
-    <td align="right">110%</td>
-    <td align="right">3.05%</td>
-    <td align="right">120%</td>
+    <td align="right">2.01%</td>
+    <td align="right">111%</td>
+    <td align="right">2.90%</td>
+    <td align="right">118%</td>
   </tr>
   <tr>
     <td><strong>fast</strong></td>
-    <td align="right">3.39%</td>
-    <td align="right">100%</td>
-    <td align="right">2.51%</td>
-    <td align="right">113%</td>
+    <td align="right">2.36%</td>
+    <td align="right">105%</td>
+    <td align="right">2.15%</td>
+    <td align="right">117%</td>
   </tr>
   <tr>
     <td><strong>medium</strong></td>
-    <td align="right">1.66%</td>
-    <td align="right">106%</td>
-    <td align="right">1.28%</td>
-    <td align="right">110%</td>
+    <td align="right">1.51%</td>
+    <td align="right">107%</td>
+    <td align="right">0.86%</td>
+    <td align="right">111%</td>
   </tr>
   <tr>
     <td><strong>slow</strong></td>
-    <td align="right">1.78%</td>
-    <td align="right">105%</td>
-    <td align="right">1.19%</td>
+    <td align="right">1.74%</td>
+    <td align="right">104%</td>
+    <td align="right">1.03%</td>
     <td align="right">103%</td>
   </tr>
   <tr>
     <td><strong>slower</strong></td>
-    <td align="right">1.59%</td>
-    <td align="right">107%</td>
-    <td align="right">0.93%</td>
+    <td align="right">1.79%</td>
     <td align="right">105%</td>
+    <td align="right">0.80%</td>
+    <td align="right">103%</td>
   </tr>
 </table>
 
