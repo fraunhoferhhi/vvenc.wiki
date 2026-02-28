@@ -5,7 +5,7 @@ For general referencing of VVenC, please use:
 
 Other Publications:
 
-* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl, and D. Marpe, "**Multi-level Inter-Frame Parallelization in an Open Optimized VVC Encoder**," in ACM Trans. Multimedia Comput. Commun. Appl, June 2025, doi: 10.1145/3742869. (open-access :book: :white_check_mark:)
+* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl, and D. Marpe, "**Multi-level Inter-Frame Parallelization in an Open Optimized VVC Encoder**," in ACM Trans. Multimedia Comput. Commun. Appl, vol. 22, no. 3, pp. 1-16, March 2026, doi: 10.1145/3742869. (open-access :book: :white_check_mark:)
 
 * C. R. Helmrich, V. George, V. V. Menon, A. Wieckowski, B. Bross and D. Marpe, "**Fast Constant-Quality Video Encoding Using VVenC With Rate Capping Based On Pre-Analysis Statistics**," 2024 IEEE International Conference on Image Processing (ICIP), Abu Dhabi, United Arab Emirates, 2024, pp. 1823-1828, doi: 10.1109/ICIP51287.2024.10647456.
 
@@ -17,7 +17,7 @@ Other Publications:
 
 * V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross, T. Schierl and D. Marpe, "**Inter-Frame Parallelization in an Open Optimized VVC Encoder**," Proceedings of the 15th ACM Multimedia Systems Conference, Bari, Italy, pp. 202–209, April 2024, doi: 10.1145/3625468.3647624. (open-access :book: :white_check_mark:)
 
-* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross and D. Marpe, "**Efficient VVC Encoding Using Hierarchical Parallelization: A Comprehensive Analysis**," International Journal of Semantic Computing, vol. 18, no 02, pp. 175-204, Feb. 2024, doi: 10.1142/S1793351X2450003X. (open-access :book: :white_check_mark:)
+* V. George, J. Brandenburg, G. Hege, T. Hinz, A. Wieckowski, B. Bross and D. Marpe, "**Efficient VVC Encoding Using Hierarchical Parallelization: A Comprehensive Analysis**," International Journal of Semantic Computing, vol. 18, no. 02, pp. 175-204, Feb. 2024, doi: 10.1142/S1793351X2450003X. (open-access :book: :white_check_mark:)
 
 * V. Menon, A. Wieckowski, J. Brandenburg, B. Bross, T. Schierl and D. Marpe, "**Gain of Grain: A Film Grain Handling Toolchain for VVC-based Open Implementations**," MHV '24: Proceedings of the 3rd Mile-High Video Conference, Denver, CO, USA, pp. 47–53, February 2024, doi: 10.1145/3638036.3640805. (open-access :book: :white_check_mark:)
 
