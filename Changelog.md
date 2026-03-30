@@ -1,6 +1,79 @@
 This sections shows all the changelog which includes records of major changes, new features and bug fixes.  
 All White papers can also be found for each version.
 
+# tag 1.14.0
+
+* libvvenc:
+  * public interface change:
+    * cts and dts in vvencYUVBuffer and vvencAccessUnit are now signed instead of unsigned integers
+  * deprecated LMCS (will be removed in the future)
+  * enable VUI if aspectRatioIdc, colourPrimaries, or matrixCoefficients are set
+  * many more ARM SIMD optimizations for both NEON and SVE
+  * cmake build changes:
+    * add build option VVENC_FPP_CONTRACT_OFF to ensure encoded bitstreams are bit-identical on different platforms
+    * don't require nlohmann_json in INTERFACE_LINK_LIBRARIES
+    * update nlohmann_json to v3.12.0
+    * ARM: enable SVE intrinsics by default if compiler supports it
+  * some minor memory optimizations
+  * bug fixes and cleanups
+  * fix some build issues
+
+* vvenFFapp:
+  * new config parameter:
+    * Range: set colour range: unknown, limited | mpeg | tv, full | jpeg | pc
+
+* vvencapp:
+  * new parameters:
+    * --range: set colour range: unknown, limited | mpeg | tv, full | jpeg | pc
+
+* vvenc_unit_test:
+  * add unit tests for many of the functions implemented in SIMD
+  * add --seed parameter
+  * add --testcase/-t to run a subset of unit tests
+  * add --fast parameter for faster CI runs
+  * reduce memory sizes for CI unit testing
+
+# tag 1.13.1
+
+* libvvenc:
+  * fix errors during library loading on old x86 CPUs associated with invalid instructions
+  * necessitate SSE 4.1 support for x86(_64) architectures
+  * fix rate control bug when using slice type adaptation improving accuracy
+  * fix unaligned load/stores on ARM
+  * allow usage of external nlohmann_json (set VVENC_ENABLE_THIRDPARTY_JSON=SYSTEM in CMake)
+  * added optional unstable api extension allowing passing user data with input frames (off per default, preserving API and ABI compatibility)
+
+# v1.13.0
+
+* libvvenc:
+  * many ARM SIMD optimizations for both NEON and SVE
+  * added parameters
+    * m_GOPQPA: enableed GOP adaptive QP cascade (default: on if QPA off)
+    * m_numParallelGOPs: allows to encode multiple GOPs at once, improving multi-threading for large number of threads (default: off)
+    * m_fga (experimental): enables film grain analysis and embeds FGS SEI in the encoded bitstreams (default: off)
+  * changed parameters:
+    * m_DecodingRefreshType: added a DASH optimized mode VVENC_DRT_IDR_NO_RADL * starts each intra period with an IDR frame
+                             without leading picture, allowing simple splitting into segments at each IDR.
+  * preset adjustments:
+    * 5% speedup for medium
+    * 2% speedup for slow and slower
+  * memory reduction for medium/fast/faster
+  * bugfixes
+  * cleanups
+
+* vvencFFapp:
+  * added parameters:
+    * GOPQPA: enabled GOP adaptive QP cascade (default: on if QPA off)
+    * NumParallelGOPs: allows to encode multiple GOPs at once (default: off)
+    * FGA: enables the experimental film grain analysis (default: off)
+  * changed parameters:
+    * DecodingRefreshType: now also accepts values "6" and "idr_no_radl" enabling the new DASH optimized IDR only structure.
+
+* vvencapp:
+  * changed parameters:
+    * refreshtype: now also accepts values "6" and "idr_no_radl" enabling the new DASH optimized IDR only structure.
+
+
 # v1.12.0
 
 * libvvenc:
