@@ -11,8 +11,8 @@ Please see section [Abbreviations](https://github.com/fraunhoferhhi/vvenc/wiki/A
 | **Motion Estimation**|           |          |            |          |            |
 | SearchRange        |   128      | 128      |  384       | 384      |  384       |
 | BiPredSearchRange  |     1      |   1      |    4       |   4      |  4         |
-| minSearchWindow    |    96      |  96      |   96       |  96      |  96        |
-| maxMergeCand       |     4      |   6      |    6       |   6      |    6       |
+| MinSearchWindow    |    96      |  96      |   96       |  96      |  96        |
+| MaxMergeCand       |     4      |   6      |    6       |   6      |    6       |
 | FastInterSeachMode |   MODE3    | MODE3    |  MODE3     | MODE3    |  MODE3     |
 | MotionEstSearchMethod| fastDiamond | fastDiamond | fastDiamond  |  fastDiamond | DIAMOND |
 | **Partitioning**   |           |           |            |          |            |
@@ -24,10 +24,10 @@ Please see section [Abbreviations](https://github.com/fraunhoferhhi/vvenc/wiki/A
 | MaxMTTDepth        |    0      |  0        |   1        |  2       |    333332*  |
 | MaxMTTDepthI       |    0      |  1        |   2        |  3       |    3       |
 | **Speedups**       |           |           |            |          |            |
-| qtbtt speedup      |    7      |   3       |   3        |  2       |    1       |
-| fastTTSplit        |    0      |   0       |   5        |  5       |    1       |
-| contentBasedFastQtbt |  1      |   1       |   1        |  1       |    0       |
-| fastHad            |    1      |   0       |   0        |  0       |    0       |
+| QtbttSpeedup       |    7      |   3       |   3        |  2       |    1       |
+| FastTTSplit        |    0      |   0       |   5        |  5       |    1       |
+| ContentBasedFastQtbt |  1      |   1       |   1        |  1       |    0       |
+| FastHad            |    1      |   0       |   0        |  0       |    0       |
 | PbIntraFast        |    2      |   1       |   1        |  1       |    1       |
 | FastMerge          |    3      |   3       |   2        |  3       |    1       |
 | FastLocalDualTreeMode | 1      |   1       |   1        |  1       |    1       |
@@ -37,8 +37,8 @@ Please see section [Abbreviations](https://github.com/fraunhoferhhi/vvenc/wiki/A
 | EarlyCU            |    2      |   2       |   0        |  0       |    0       |
 | IntegerET          |    1      |   0       |   0        |  0       |    0       |
 | IntraEstDecBit     |    3      |   2       |   2        |  1       |    1       |
-| numIntraModesFullRD |   1      |   1       |   -1       |  -1      |    -1      |
-| reduceIntraChromaModesFullRD |  1 | 1      |  1         |  0       |    0       |
+| NumIntraModesFullRD |   1      |   1       |   -1       |  -1      |    -1      |
+| ReduceIntraChromaModesFullRD |  1 | 1      |  1         |  0       |    0       |
 | MeReduceTap        |    2      |   2       |  2         |  2       |    2       |
 | RefPics            |    1      |   222111*  |  222221*    |  2       |    2       |
 | RefPicsSCC         |    0      |   0       |  0         |  0       |    0       |
@@ -69,17 +69,17 @@ Please see section [Abbreviations](https://github.com/fraunhoferhhi/vvenc/wiki/A
 | MRL                |    0      |  1        |  1         |   1       |    1      |
 | MTSImplicit        |    1      |  1        |  1         |   1       |           |
 | MIP                |    0      |  0        |  1         |   1       |    1      |
-| fastMIP            |    0      |  0        |  3         |   0       |    0      |
+| FastMIP            |    0      |  0        |  3         |   0       |    0      |
 | MMVD               |    0      |  0        |  3         |   3       |    1      |
 | MRL                |    0      |  0        |  1         |   1       |    1      |
 | MTS                |    0      |  0        |  1         |   1       |    1      |
 | PROF               |    0      |  1        |  1         |   1       |    1      |
 | RDOQ               |    2      |  1        |  1         |   1       |    1      |
-| selectiveRDOQ      |    2      |  0        |  0         |   0       |    0      |
+| SelectiveRDOQ      |    2      |  0        |  0         |   0       |    0      |
 | SBT                |    0      |  0        |  0         |   1       |    1      |
 | SbTMVP             |    0      |  1        |  1         |   1       |    1      |
 | SVMD               |    0      |  0        |  3         |   3       |    1      |
-| nonLinearAlfChroma |    0      |  0        |  0         |   0       |    1      |
-| nonLinearAlfLuma   |    0      |  0        |  0         |   0       |    1      |
+| NonLinearAlfChroma |    0      |  0        |  0         |   0       |    1      |
+| NonLinearAlfLuma   |    0      |  0        |  0         |   0       |    1      |
 
 \* if > 10 each digit corresponds to a specific temporal layer
