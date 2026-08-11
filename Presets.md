@@ -61,7 +61,7 @@ Please see section [Abbreviations](https://github.com/fraunhoferhhi/vvenc/wiki/A
 | JointCbCr          |    0      |  1        |  1         |   1       |    1      |
 | LFNST              |    0      |  1        |  1         |   1       |    1      |
 | LMChroma           |    1      |  2        |  1         |   1       |    1      |
-| Reshaper           |    0      |  0        |  1         |   2       |    2      |
+| ~Reshaper~\**         |   ~0~     | ~0~       | ~1~        |  ~2~      |   ~2~     |
 | MCTF               |    2      |  2        |  2         |   2       |    2      |
 | MCTF Speed         |    4      |  3        |  2         |   2       |    2      |
 | MMVD               |    0      |  3        |  3         |   3       |    1      |
@@ -83,3 +83,5 @@ Please see section [Abbreviations](https://github.com/fraunhoferhhi/vvenc/wiki/A
 | NonLinearAlfLuma   |    0      |  0        |  0         |   0       |    1      |
 
 \* if > 10 each digit corresponds to a specific temporal layer
+
+\** removed towards version v1.15.0
